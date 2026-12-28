@@ -1,0 +1,587 @@
+From 8dd0252356562a7dfe789610e977471bd1275a46 Mon Sep 17 00:00:00 2001
+From: re9-thor <re9@localhost>
+Date: Mon, 28 Dec 2026 01:19:31 -0800
+Subject: [PATCH] app: the WEIRDSTORE mark, RE9 switches built in
+
+---
+ .../assets/env-default/0400A58024718000.txt   |  14 ++++++++
+ .../dev/nxnative/android/GameActivity.java    |   8 +++++
+ .../java/dev/nxnative/android/LowerStats.java |   2 +-
+ .../dev/nxnative/android/MainActivity.java    |   2 +-
+ .../main/java/dev/nxnative/android/Ui.java    |  32 ++++--------------
+ .../res/drawable-nodpi/aster_drone_blink.png  | Bin 815 -> 0 bytes
+ .../res/drawable-nodpi/aster_drone_open.png   | Bin 833 -> 0 bytes
+ .../drawable-nodpi/ic_launcher_foreground.png | Bin 15504 -> 0 bytes
+ .../drawable-nodpi/ic_launcher_monochrome.png | Bin 14535 -> 0 bytes
+ .../res/drawable-nodpi/ic_launcher_stars.png  | Bin 17934 -> 0 bytes
+ .../res/drawable/ic_launcher_foreground.xml   |   8 +++++
+ .../main/res/drawable/ic_launcher_front.xml   |   2 +-
+ .../res/drawable/ic_launcher_monochrome.xml   |   8 +++++
+ .../app/src/main/res/drawable/ic_wes_mark.xml |   8 +++++
+ .../res/mipmap-anydpi-v26/ic_launcher.xml     |   2 +-
+ .../mipmap-anydpi-v26/ic_launcher_round.xml   |   2 +-
+ android/app/src/main/res/values/colors.xml    |   4 +--
+ .../res/drawable/ic_launcher_badge.xml        |   6 ++--
+ .../res/drawable/ic_launcher_badge_mono.xml   |   4 +--
+ 19 files changed, 63 insertions(+), 39 deletions(-)
+ create mode 100644 android/app/src/main/assets/env-default/0400A58024718000.txt
+ delete mode 100644 android/app/src/main/res/drawable-nodpi/aster_drone_blink.png
+ delete mode 100644 android/app/src/main/res/drawable-nodpi/aster_drone_open.png
+ delete mode 100644 android/app/src/main/res/drawable-nodpi/ic_launcher_foreground.png
+ delete mode 100644 android/app/src/main/res/drawable-nodpi/ic_launcher_monochrome.png
+ delete mode 100644 android/app/src/main/res/drawable-nodpi/ic_launcher_stars.png
+ create mode 100644 android/app/src/main/res/drawable/ic_launcher_foreground.xml
+ create mode 100644 android/app/src/main/res/drawable/ic_launcher_monochrome.xml
+ create mode 100644 android/app/src/main/res/drawable/ic_wes_mark.xml
+
+diff --git a/android/app/src/main/assets/env-default/0400A58024718000.txt b/android/app/src/main/assets/env-default/0400A58024718000.txt
+new file mode 100644
+index 0000000..cf588b7
+--- /dev/null
++++ b/android/app/src/main/assets/env-default/0400A58024718000.txt
+@@ -0,0 +1,14 @@
++DM_OPMODE=0
++DM_APP_POOL_MB=7168
++DM_VK_RAM_SAVER=1
++DM_VK_RAM_BUDGET_MB=5000
++DM_VK_RAM_SAVER_KEEP_FRAMES=120
++DM_VK_TEX_SOFT=0
++DM_FPS_TARGET=30
++DM_FPS_LIMIT=30
++DM_VK_HANG_S=15
++DM_VK_QUAD_BFLY=0
++DM_VK_CS_COHERENT=1
++DM_VK_CS_CAP_GROUPS=8
++DM_VK_CS_CAP_KEY=6e9beab8951c1c7f:1
++DM_VK_SPARSE_BUF=1
+diff --git a/android/app/src/main/java/dev/nxnative/android/GameActivity.java b/android/app/src/main/java/dev/nxnative/android/GameActivity.java
+index 6eecfa6..b1326b6 100644
+--- a/android/app/src/main/java/dev/nxnative/android/GameActivity.java
++++ b/android/app/src/main/java/dev/nxnative/android/GameActivity.java
+@@ -845,6 +845,13 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
+     }
+     private volatile boolean probeDone;
+ 
++    /** assets/env-default/<title ID>.txt: the switches this build starts the game with (none without the file) */
++    private List<String> defaultEnv(String id) {
++        try (java.io.InputStream in = getAssets().open("env-default/" + id + ".txt")) {
++            return envLines(new String(in.readAllBytes(), StandardCharsets.UTF_8));
++        } catch (IOException e) { return new ArrayList<>(); }
++    }
++
+     private List<String> quietEnv(File f) {
+         try { return f.isFile() ? envLines(new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8)) : new ArrayList<>(); }
+         catch (IOException | SecurityException e) { return new ArrayList<>(); }
+@@ -1205,6 +1212,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
+                 GameFonts.place(new File(getFilesDir(), "fonts"), GameFonts.EXT, Streams.readAll(fin));
+             } catch (java.io.FileNotFoundException e) {   // an APK built without fontTools: the host's [YELLOW] line says so
+             } catch (IOException e) { unknownNotes.add("[nxlaunch] the button-icon font is not placed (" + e.getMessage() + "): button icons in game text draw as '?'"); }
++            env.addAll(defaultEnv(id));   // the build's own switches for this game: before the settings and the user's lines, which win
+             String gpuNote = settingsEnv(id, env);
+             cheatsEnv(id, pack, packDir, env);
+             // The 3D scene (Game settings › Resolution, ResPresets; Advanced › 3D scene, SceneRes): the chosen RomFS overlay in the pack, made by the pack step from the player's files,
+diff --git a/android/app/src/main/java/dev/nxnative/android/LowerStats.java b/android/app/src/main/java/dev/nxnative/android/LowerStats.java
+index c4949fb..6907131 100644
+--- a/android/app/src/main/java/dev/nxnative/android/LowerStats.java
++++ b/android/app/src/main/java/dev/nxnative/android/LowerStats.java
+@@ -51,7 +51,7 @@ final class LowerStats extends LinearLayout {
+         LinearLayout header = Ui.row(c);
+         addView(header, new LayoutParams(LayoutParams.MATCH_PARENT, px(62)));
+         ImageView drone = new ImageView(c);
+-        drone.setImageDrawable(Ui.pixelArt(c, R.drawable.aster_drone_open));
++        drone.setImageResource(R.drawable.ic_wes_mark);
+         header.addView(drone, px(58), px(46));
+         LinearLayout title = column(header, 1);
+         title.setPaddingRelative(px(10), 0, px(10), 0);
+diff --git a/android/app/src/main/java/dev/nxnative/android/MainActivity.java b/android/app/src/main/java/dev/nxnative/android/MainActivity.java
+index c0778d2..6f739d6 100644
+--- a/android/app/src/main/java/dev/nxnative/android/MainActivity.java
++++ b/android/app/src/main/java/dev/nxnative/android/MainActivity.java
+@@ -480,7 +480,7 @@ public final class MainActivity extends Activity {
+         overlayRow = null;
+         selectedTile = null;
+         LinearLayout top = Ui.row(this);   // the logo at the left and the dock in the top right corner
+-        ImageView logo = Ui.drone(this, 36);   // about as tall as the dock's buttons
++        ImageView logo = Ui.mark(this, 24);
+         logo.setContentDescription(getString(R.string.app_name));
+         logo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
+         top.addView(logo);
+diff --git a/android/app/src/main/java/dev/nxnative/android/Ui.java b/android/app/src/main/java/dev/nxnative/android/Ui.java
+index 1275f41..fd4b1c8 100644
+--- a/android/app/src/main/java/dev/nxnative/android/Ui.java
++++ b/android/app/src/main/java/dev/nxnative/android/Ui.java
+@@ -613,37 +613,17 @@ final class Ui {
+         return r;
+     }
+ 
+-    static final int DRONE_BLINK_EVERY_MS = 5000, DRONE_BLINK_MS = 125;
+-
+-    /**
+-     * The drone (Home's header): its open-eye frame, and while the system's animations are on one blink frame every 5 s (drawable-nodpi/aster_drone_*.png,
+-     * 33 x 29 sprite pixels). Drawn at a whole number of screen pixels per sprite pixel, about heightDp tall, with no smoothing, so it stays crisp pixel art
+-     */
+-    static ImageView drone(Context c, int heightDp) {
++    /** The W mark (Home's header), heightDp tall */
++    static ImageView mark(Context c, int heightDp) {
+         ImageView v = new ImageView(c);
+-        android.graphics.drawable.BitmapDrawable open = pixelArt(c, R.drawable.aster_drone_open), blink = pixelArt(c, R.drawable.aster_drone_blink);
+-        int scale = Math.max(1, Math.round(dp(c, heightDp) / (float) open.getIntrinsicHeight()));
+-        android.graphics.drawable.AnimationDrawable eye = new android.graphics.drawable.AnimationDrawable();
+-        eye.addFrame(open, DRONE_BLINK_EVERY_MS - DRONE_BLINK_MS);
+-        eye.addFrame(blink, DRONE_BLINK_MS);
+-        eye.setOneShot(false);
+-        v.setImageDrawable(eye);
+-        v.setScaleType(ImageView.ScaleType.FIT_XY);
+-        v.setLayoutParams(new LinearLayout.LayoutParams(open.getIntrinsicWidth() * scale, open.getIntrinsicHeight() * scale));
++        v.setImageResource(R.drawable.ic_wes_mark);
++        v.setScaleType(ImageView.ScaleType.FIT_CENTER);
++        v.setLayoutParams(new LinearLayout.LayoutParams(Math.round(dp(c, heightDp) * 672f / 258f), dp(c, heightDp)));
+         v.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+-        if (android.animation.ValueAnimator.areAnimatorsEnabled()) v.post(eye::start);   // animations off: the open eye only
+         return v;
+     }
+ 
+-    /** A nodpi sprite bitmap that scales by repeating pixels (no filtering) */
+-    static android.graphics.drawable.BitmapDrawable pixelArt(Context c, int res) {
+-        android.graphics.drawable.BitmapDrawable d = (android.graphics.drawable.BitmapDrawable) c.getDrawable(res).mutate();
+-        d.setFilterBitmap(false);
+-        d.setAntiAlias(false);
+-        return d;
+-    }
+-
+-    /** "wescomplie" in the wordmark's pixel font (res/font/bitcount_prop_single.ttf at weight 500). A screen reader skips it: the drone beside it says the name */
++    /** "wescomplie" in the wordmark's pixel font (res/font/bitcount_prop_single.ttf at weight 500). A screen reader skips it: the mark beside it says the name */
+     static TextView wordmark(Context c, float sp) {
+         TextView t = text(c, "wescomplie", sp, R.color.bn_text, 500);
+         t.setTypeface(c.getResources().getFont(R.font.bitcount_prop_single));
+diff --git a/android/app/src/main/res/drawable-nodpi/aster_drone_blink.png b/android/app/src/main/res/drawable-nodpi/aster_drone_blink.png
+deleted file mode 100644
+index 68a3be418abe8f8bfec0796b85b867aab19fc97a..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 815
+zcmV+~1JL}5P)<h;3K|Lk000e1NJLTq001EX0012b1^@s6BwPi#00001b5ch_0Itp)
+z=>Px#IAvH#W=%~1DgXcg2mk?xX#fNO00031000^Q000000-yo_1ONa40RR91A)o^Q
+z1ONa40RR919RL6T08v@@y#N3LrAb6VR7efIS3PeNK@goqsX{?(n(!My3JnqxmXM$T
+z$`rx;5kp7*2#|sjBm@$Ykw7#=f`VU=6d^4IsSwA!@xAeQZ_mEFL|Mt+-T8R)_TBFK
+zEHZDEcKBRm^P1_-_O2KIbg&;uq&PXJvDebN4v9ilG|+R7go=e@9j>-WBnEP<z31#c
+zdg<o<HxrEAM@MOa^wkSZOoF|tu0Iy}uE5i&j6WVScB!XAzn)eyx^*gYZ&Oa5i5wgq
+z$-@`dEVixi?5_Iv_C#(>B>i}WSgU_2R7kbM0xcmp<FI=FM@Ijq(IgLkP6fo;niJ4~
+zNC5Fs3FcSYY&^cH%7g|LKwzoWN<`b$=SgxkX5Vb(lIG$s)s0FJN8>a`C5z1od{H@9
+zw9&hXDZ<C*p?CxZ0`M;}@`U-I;>N?KYbe0rf)aE=k%*!8V!e_Qz;FUK!6PUrknUf$
+z)uCA4s0i&fnc}8tW^0xvcraA(lR!l6K_GAW#^i~i8i-fCM$I-Q4FCA}gY{S`ik^Jk
+zw0VgD98?6wG3JpajwKhq8m#IVzr47?xSIM>DnKnvc`Q##jn$~xFf5=JKWJ~C9Gdy{
+z@6XoTM#aUJHJpDE*tv4syi}tOE!Nw}aN?8+zCQ@Oqok7Fj&{QmT?vqE1fjcNa}x`>
+zp=D5&3dB{e@UN}0HXx8H64~C`vfqsmXTzFcC;XMCBLhxx<(Y43+J^uV`;b8VS|WW3
+z3?YFWKmRrfUtN_7DT9Z&LvUhnwfhHi+WR7R+Bi9AT`V`-TrZ^Fn0@yI3ps)K^26KJ
+zogD{*NDzDWR~N0XYu3{^pdU)2P4YJT0BYS*@M4TtLF+ZeulH{0i>RSW7{Yi%>*CEE
+t{TbR>NSO5Dufc^s3a)$b-9P~J{{c#^|7;`y8I=G4002ovPDHLkV1h}GW}pB7
+
+diff --git a/android/app/src/main/res/drawable-nodpi/aster_drone_open.png b/android/app/src/main/res/drawable-nodpi/aster_drone_open.png
+deleted file mode 100644
+index 8bfb182cfa8e54eebd47c1222161329de2633e7f..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 833
+zcmV-H1HSx;P)<h;3K|Lk000e1NJLTq001EX0012b1^@s6BwPi#00001b5ch_0Itp)
+z=>Px#IAvH#W=%~1DgXcg2mk?xX#fNO00031000^Q000000-yo_1ONa40RR91A)o^Q
+z1ONa40RR919RL6T08v@@y#N3Lw@E}nR7efIS3PeNK@goqsi2@WDV*N`QqmwHVF@WI
+zfHFlezk(`;j`)W_Qc!|~f`nuw=!gVGenDJ>v=mT99P`He*5kW9+jp@tl5cnC^X=Qc
+zy|u_h3T^PaPDwSx!_B=^{L9Ia2NC>WMg3Gu>!y?_RCom~D+H7+?CWs0Ss>n#eQi_B
+z-qW{9ee}MMezMV!n;>m*qJcrs7scIYB0n_oU?9EEXY`$E$<VKtg>>%!71_Qi7q3K4
+z#$$Q%X2X2z3XdMC{op|4USGn`L-<<#8?Hi#26MCkXY}3T_>Xk{4ZKPopAH1T>LdYB
+z2M+-Lo(aYmD%S69DKk#M0szcNWWww2ybe-kWAxo-E@49cOkK|e^QfQtC}my}fNx6Y
+z9O-=Q8zWq{<ccN80Dyf4Q3{xJ3T`}Xx(Wky&M-j}81Xq&pRJc;0yz=@8(;}C41}Fq
+zHaiq63mKt4g2`^0YP3daKyn5P=}llpZ2`dErk$>7!*E#Hn0#Z%1{^hCrRJJtsCk^9
+ze=-YaN-zlkUgs!49h4FHusChVv%bE~VWrJ32WC$IjKFMOoE{njri%>F&K7{*{r;Nv
+z0`<s;yg8{*<DAlxe0Y9lY9xmsS+T!AIe1K?k9Yu)`rX?P%)$dKx@GIlTMh;!FigCw
+zpu%ut`q@1m+W|zd#N}G%a;j-}u5s!nMXrFK<sAFM8Vem30om+!Z6i8A>qdY}<<D-+
+za>6(ce&#hkjR7E_2?+Qv1k!{7B!n~tVL^3_)afl~#SdJ7@W$Y1Pd|*QZ(47ujZ;n<
+zi<Q+j)~{#doUN9_f2RHA$Lq5QYm}`(FxTi(C#}~tYpHC}wgpi~d7ZumwB<r@F~(KU
+zS`A6Z`*Pt^ueMBBhTfXi#myY;733-)jC%Li;M$jh^KN}MFag^CPmd7V`}k)g00000
+LNkvXXu0mjfm>6Z|
+
+diff --git a/android/app/src/main/res/drawable-nodpi/ic_launcher_foreground.png b/android/app/src/main/res/drawable-nodpi/ic_launcher_foreground.png
+deleted file mode 100644
+index eb0230fa850cffe17414077247fd6fe20f115086..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 15504
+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
+
+diff --git a/android/app/src/main/res/drawable-nodpi/ic_launcher_monochrome.png b/android/app/src/main/res/drawable-nodpi/ic_launcher_monochrome.png
+deleted file mode 100644
+index 5a91633639a5576d2d05f9ed13586e7c9082fc3a..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 14535
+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
+BW1|27
+
+diff --git a/android/app/src/main/res/drawable-nodpi/ic_launcher_stars.png b/android/app/src/main/res/drawable-nodpi/ic_launcher_stars.png
+deleted file mode 100644
+index a40ac8ae32ecbe3d3d55bccac9fd0230495827f8..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 17934
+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
+Z{<NwmtLJR*rTe=qBh;gY>>DJ0`#(Hbt*8J1
+
+diff --git a/android/app/src/main/res/drawable/ic_launcher_foreground.xml b/android/app/src/main/res/drawable/ic_launcher_foreground.xml
+new file mode 100644
+index 0000000..f345b75
+--- /dev/null
++++ b/android/app/src/main/res/drawable/ic_launcher_foreground.xml
+@@ -0,0 +1,8 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- The WEIRDSTORE W mark, inside the adaptive icon safe zone -->
++<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
++    <path android:fillColor="#FF982D33" android:pathData="M27.000,43.634 L31.982,43.634 L31.982,53.920 L27.000,58.901 Z" />
++    <path android:fillColor="#FF982D33" android:pathData="M45.401,43.634 L50.786,43.634 L50.786,53.920 L45.643,59.062 L45.643,50.705 L31.982,64.366 L27.000,64.366 L27.000,62.036 Z" />
++    <path android:fillColor="#FF982D33" android:pathData="M64.849,43.634 L69.911,43.634 L69.911,46.125 L50.946,64.366 L45.643,64.366 L45.643,62.036 Z" />
++    <path android:fillColor="#FF982D33" android:pathData="M75.776,43.634 L81.000,43.634 L81.000,46.045 L61.875,64.366 L56.571,64.366 L56.571,62.036 Z" />
++</vector>
+diff --git a/android/app/src/main/res/drawable/ic_launcher_front.xml b/android/app/src/main/res/drawable/ic_launcher_front.xml
+index c40ed02..3e3356c 100644
+--- a/android/app/src/main/res/drawable/ic_launcher_front.xml
++++ b/android/app/src/main/res/drawable/ic_launcher_front.xml
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<!-- The adaptive icon's front: the drone (drawable-nodpi/ic_launcher_foreground.png, over the starfield ic_launcher_stars.png) and the variant's badge
++<!-- The adaptive icon's front: the W mark (ic_launcher_foreground.xml) and the variant's badge
+      (src/variant-test or src/variant-play, picked by -PnxPlay / -PnxLive in build.gradle) -->
+ <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+     <item android:drawable="@drawable/ic_launcher_foreground" />
+diff --git a/android/app/src/main/res/drawable/ic_launcher_monochrome.xml b/android/app/src/main/res/drawable/ic_launcher_monochrome.xml
+new file mode 100644
+index 0000000..58f66b0
+--- /dev/null
++++ b/android/app/src/main/res/drawable/ic_launcher_monochrome.xml
+@@ -0,0 +1,8 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- The W mark for themed icons -->
++<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
++    <path android:fillColor="#FFFFFFFF" android:pathData="M27.000,43.634 L31.982,43.634 L31.982,53.920 L27.000,58.901 Z" />
++    <path android:fillColor="#FFFFFFFF" android:pathData="M45.401,43.634 L50.786,43.634 L50.786,53.920 L45.643,59.062 L45.643,50.705 L31.982,64.366 L27.000,64.366 L27.000,62.036 Z" />
++    <path android:fillColor="#FFFFFFFF" android:pathData="M64.849,43.634 L69.911,43.634 L69.911,46.125 L50.946,64.366 L45.643,64.366 L45.643,62.036 Z" />
++    <path android:fillColor="#FFFFFFFF" android:pathData="M75.776,43.634 L81.000,43.634 L81.000,46.045 L61.875,64.366 L56.571,64.366 L56.571,62.036 Z" />
++</vector>
+diff --git a/android/app/src/main/res/drawable/ic_wes_mark.xml b/android/app/src/main/res/drawable/ic_wes_mark.xml
+new file mode 100644
+index 0000000..a3e3ad9
+--- /dev/null
++++ b/android/app/src/main/res/drawable/ic_wes_mark.xml
+@@ -0,0 +1,8 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- The WEIRDSTORE W mark (Home header, lower screen) -->
++<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="67.2dp" android:height="25.8dp" android:viewportWidth="672" android:viewportHeight="258">
++    <path android:fillColor="#FF982D33" android:pathData="M0.000,0.000 L62.000,0.000 L62.000,128.000 L0.000,190.000 Z" />
++    <path android:fillColor="#FF982D33" android:pathData="M229.000,0.000 L296.000,0.000 L296.000,128.000 L232.000,192.000 L232.000,88.000 L62.000,258.000 L0.000,258.000 L0.000,229.000 Z" />
++    <path android:fillColor="#FF982D33" android:pathData="M471.000,0.000 L534.000,0.000 L534.000,31.000 L298.000,258.000 L232.000,258.000 L232.000,229.000 Z" />
++    <path android:fillColor="#FF982D33" android:pathData="M607.000,0.000 L672.000,0.000 L672.000,30.000 L434.000,258.000 L368.000,258.000 L368.000,229.000 Z" />
++</vector>
+diff --git a/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml b/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+index 89719e3..fe0a2f3 100644
+--- a/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
++++ b/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+-    <background android:drawable="@drawable/ic_launcher_stars" />
++    <background android:drawable="@color/ic_launcher_background" />
+     <foreground android:drawable="@drawable/ic_launcher_front" />
+     <monochrome android:drawable="@drawable/ic_launcher_front_mono" />
+ </adaptive-icon>
+diff --git a/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml b/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+index 89719e3..fe0a2f3 100644
+--- a/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
++++ b/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+-    <background android:drawable="@drawable/ic_launcher_stars" />
++    <background android:drawable="@color/ic_launcher_background" />
+     <foreground android:drawable="@drawable/ic_launcher_front" />
+     <monochrome android:drawable="@drawable/ic_launcher_front_mono" />
+ </adaptive-icon>
+diff --git a/android/app/src/main/res/values/colors.xml b/android/app/src/main/res/values/colors.xml
+index 90ba00e..ccaa1f7 100644
+--- a/android/app/src/main/res/values/colors.xml
++++ b/android/app/src/main/res/values/colors.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <!-- The icon's ground (deep violet) behind the drone -->
+-    <color name="ic_launcher_background">#FF15121D</color>
++    <!-- The icon's ground (near black) behind the W mark -->
++    <color name="ic_launcher_background">#FF0B0708</color>
+ 
+     <!-- The launcher's palette (Ui.java, themes.xml), taken from the drone sprite: violet and lilac on a pale lavender home, mint for ready, the eye's red
+          for problems. The bn_banana names are the primary colour (the "aster" violet). values-night has the dark set -->
+diff --git a/android/app/src/variant-test/res/drawable/ic_launcher_badge.xml b/android/app/src/variant-test/res/drawable/ic_launcher_badge.xml
+index 62f0371..a6361cf 100644
+--- a/android/app/src/variant-test/res/drawable/ic_launcher_badge.xml
++++ b/android/app/src/variant-test/res/drawable/ic_launcher_badge.xml
+@@ -1,7 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<!-- The test app's badge: a red-orange "T" dot at the lower right, with a ring of the icon's ground (the starfield's dark) around it -->
++<!-- No badge on the icon -->
+ <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+-    <path android:fillColor="@color/ic_launcher_background" android:pathData="M65,74 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0 Z" />
+-    <path android:fillColor="#FFE4572E" android:pathData="M67,74 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0 Z" />
+-    <path android:fillColor="#FFFFFFFF" android:pathData="M70,69.6 h8 v2.2 h-2.9 v7 h-2.2 v-7 h-2.9 z" />
++    <path android:fillColor="#00000000" android:pathData="M0,0 h1 v1 h-1 Z" />
+ </vector>
+diff --git a/android/app/src/variant-test/res/drawable/ic_launcher_badge_mono.xml b/android/app/src/variant-test/res/drawable/ic_launcher_badge_mono.xml
+index 9d22d03..a6361cf 100644
+--- a/android/app/src/variant-test/res/drawable/ic_launcher_badge_mono.xml
++++ b/android/app/src/variant-test/res/drawable/ic_launcher_badge_mono.xml
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<!-- The test badge for themed icons: a dot with the "T" cut out -->
++<!-- No badge on the icon -->
+ <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+-    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M67,74 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0 Z M70,69.6 h8 v2.2 h-2.9 v7 h-2.2 v-7 h-2.9 z" />
++    <path android:fillColor="#00000000" android:pathData="M0,0 h1 v1 h-1 Z" />
+ </vector>
+-- 
+2.43.0
+
