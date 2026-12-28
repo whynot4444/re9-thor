@@ -1,0 +1,1707 @@
+From fe4fe83f6cd864c7896ddc14b9fc0be255e4940f Mon Sep 17 00:00:00 2001
+From: re9-thor <re9@localhost>
+Date: Mon, 28 Dec 2026 01:01:45 -0800
+Subject: [PATCH] app: name it Wescomplie
+
+---
+ .../main/java/dev/nxnative/android/Ui.java    |  4 +--
+ .../app/src/main/res/values-ar/strings.xml    | 28 ++++++++---------
+ .../app/src/main/res/values-de/strings.xml    | 28 ++++++++---------
+ .../app/src/main/res/values-es/strings.xml    | 30 +++++++++----------
+ .../app/src/main/res/values-fr/strings.xml    | 28 ++++++++---------
+ .../app/src/main/res/values-in/strings.xml    | 28 ++++++++---------
+ .../app/src/main/res/values-it/strings.xml    | 30 +++++++++----------
+ .../app/src/main/res/values-ja/strings.xml    | 22 +++++++-------
+ .../app/src/main/res/values-ko/strings.xml    | 24 +++++++--------
+ .../app/src/main/res/values-pl/strings.xml    | 28 ++++++++---------
+ .../src/main/res/values-pt-rBR/strings.xml    | 28 ++++++++---------
+ .../app/src/main/res/values-ru/strings.xml    | 28 ++++++++---------
+ .../app/src/main/res/values-tr/strings.xml    | 30 +++++++++----------
+ .../app/src/main/res/values-uk/strings.xml    | 30 +++++++++----------
+ .../app/src/main/res/values-vi/strings.xml    | 28 ++++++++---------
+ .../src/main/res/values-zh-rCN/strings.xml    | 28 ++++++++---------
+ .../src/main/res/values-zh-rTW/strings.xml    | 28 ++++++++---------
+ android/app/src/main/res/values/strings.xml   | 24 +++++++--------
+ 18 files changed, 237 insertions(+), 237 deletions(-)
+
+diff --git a/android/app/src/main/java/dev/nxnative/android/Ui.java b/android/app/src/main/java/dev/nxnative/android/Ui.java
+index a3e0da9..1275f41 100644
+--- a/android/app/src/main/java/dev/nxnative/android/Ui.java
++++ b/android/app/src/main/java/dev/nxnative/android/Ui.java
+@@ -643,9 +643,9 @@ final class Ui {
+         return d;
+     }
+ 
+-    /** "asterwake" in the wordmark's pixel font (res/font/bitcount_prop_single.ttf at weight 500). A screen reader skips it: the drone beside it says the name */
++    /** "wescomplie" in the wordmark's pixel font (res/font/bitcount_prop_single.ttf at weight 500). A screen reader skips it: the drone beside it says the name */
+     static TextView wordmark(Context c, float sp) {
+-        TextView t = text(c, "asterwake", sp, R.color.bn_text, 500);
++        TextView t = text(c, "wescomplie", sp, R.color.bn_text, 500);
+         t.setTypeface(c.getResources().getFont(R.font.bitcount_prop_single));
+         t.setFontVariationSettings("'wght' 500");
+         t.setIncludeFontPadding(false);
+diff --git a/android/app/src/main/res/values-ar/strings.xml b/android/app/src/main/res/values-ar/strings.xml
+index a5e4812..1885841 100644
+--- a/android/app/src/main/res/values-ar/strings.xml
++++ b/android/app/src/main/res/values-ar/strings.xml
+@@ -265,7 +265,7 @@
+     <string name="settings_theme">السمة</string>
+     <string name="settings_this_launcher_cannot_pin_shortcuts">لا يستطيع هذا المشغّل تثبيت الاختصارات.</string>
+     <string name="settings_this_release_has_no_notes">لا توجد ملاحظات لهذا الإصدار.</string>
+-    <string name="settings_to_install_the_update_allow">لتثبيت التحديث، اسمح لـ Asterwake بتثبيت التطبيقات («تثبيت التطبيقات غير المعروفة») ثم عد.</string>
++    <string name="settings_to_install_the_update_allow">لتثبيت التحديث، اسمح لـ Wescomplie بتثبيت التطبيقات («تثبيت التطبيقات غير المعروفة») ثم عد.</string>
+     <string name="settings_ui_sounds">أصوات الواجهة</string>
+     <string name="settings_update">تحديث</string>
+     <string name="settings_updates">التحديثات</string>
+@@ -614,7 +614,7 @@
+     <string name="err_save_busy">نسخ احتياطي أو استعادة للحفظ الخاص بـ %1$s لا يزال جاريًا: «تشغيل» ينتظره.</string>
+     <string name="err_pack_busy">تصدير أو استيراد لحزمة %1$s لا يزال جاريًا: «تشغيل» ينتظره.</string>
+     <string name="err_no_app_can_open">لا يوجد تطبيق يستطيع فتح %1$s</string>
+-    <string name="settings_adb_control_warning">أثناء تفعيله، يستطيع adb وأي تطبيق آخر على هذا الهاتف إضافة الألعاب وبدء التجهيز وتثبيت تعريف GPU أو اختياره عبر مشغّل Asterwake دون سؤالك. تعريف GPU رمز يعمل داخل اللعبة. فعّله فقط أثناء استخدام adb، ثم أوقفه.</string>
++    <string name="settings_adb_control_warning">أثناء تفعيله، يستطيع adb وأي تطبيق آخر على هذا الهاتف إضافة الألعاب وبدء التجهيز وتثبيت تعريف GPU أو اختياره عبر مشغّل Wescomplie دون سؤالك. تعريف GPU رمز يعمل داخل اللعبة. فعّله فقط أثناء استخدام adb، ثم أوقفه.</string>
+     <string name="home_pick_dump_folder_again">اختر مجلد التفريغ الخاص بـ %1$s مرة أخرى</string>
+     <string name="err_no_game_in_folder">لا يحتوي %1$s على main.npdm (في base/exefs/ أو updates/&lt;version&gt;/exefs/ أو exefs/) ولا على ملف .nup ولا على مجلد لعبة. اختر مجلد اللعبة نفسه، أو ملف .nup الخاص بها، أو المجلد الذي يضم ألعابك.</string>
+     <string name="err_nup_rename">%1$s: أعد تسميته بحيث ينتهي اسمه بـ «.nup» أو «.nsp» (بأحرف صغيرة)؛ فاللعبة والأدوات تقرأ هذا الاسم فقط.</string>
+@@ -737,7 +737,7 @@
+     <string name="game_no_zip_assets">%1$s: لا توجد ملفات .zip في إصداراته</string>
+     <string name="game_not_installed_reason">لم يُثبَّت: %1$s</string>
+     <string name="game_installed_and_picked">تم تثبيت %1$s واختياره</string>
+-    <string name="settings_banana_native_version">Asterwake %1$s</string>
++    <string name="settings_banana_native_version">Wescomplie %1$s</string>
+     <string name="settings_version_is_available">الإصدار %1$s متاح</string>
+     <string name="settings_you_have_install_over">لديك %1$s. ثبّته فوقه: يبقى الحفظ والحزم والإعدادات.</string>
+     <string name="settings_apk_size_from">%1$s · %2$s · من %3$s</string>
+@@ -1216,7 +1216,7 @@
+     <string name="prepare_simulated">" (محاكاة)"</string>
+     <string name="prepare_starting">جارٍ البدء…</string>
+     <string name="prepare_name_is_ready_title">%1$s جاهزة للعب</string>
+-    <string name="prepare_open_and_tap_play">افتح Asterwake واضغط «تشغيل».</string>
++    <string name="prepare_open_and_tap_play">افتح Wescomplie واضغط «تشغيل».</string>
+     <string name="prepare_waiting_name">في الانتظار: %1$s</string>
+     <string name="prepare_could_not_prepare_name">تعذّر تجهيز %1$s</string>
+     <string name="prepare_paused_name">متوقف مؤقتًا: %1$s</string>
+@@ -1251,7 +1251,7 @@
+     <string name="game_by_touch_swipe_or_back">. باللمس: اسحب من الحافة اليمنى إلى الداخل، أو زر الرجوع</string>
+     <string name="prepare_copying_progress">جارٍ نسخ %1$s: %2$s من %3$s GiB (%4$d %%)\n%5$s\n\nأبقِ التطبيق مفتوحًا. يُنسخ إلى مساحة التطبيق الخاصة، لذا لا يحتاج إلى إذن الوصول إلى كل الملفات.</string>
+     <string name="game_aspect_native_laid_out">" (أصلي: الكاميرات والقوائم مخططة لـ %1$s)"</string>
+-    <string name="game_hold60_text">متوقف: تهبط اللعبة إلى 30 fps عندما لا تثبت على 60، كما على الجهاز الأصلي. مفعّل: تعمل اللعبة دائمًا بوضع 60 fps ولا يحجز Asterwake الإطارات، فلا تهبط إلى 30؛ ويكون معدل الإطارات أقل انتظامًا وتعمل اللعبة أبطأ قليلًا تحت 60. فقط مع حد 60 fps</string>
++    <string name="game_hold60_text">متوقف: تهبط اللعبة إلى 30 fps عندما لا تثبت على 60، كما على الجهاز الأصلي. مفعّل: تعمل اللعبة دائمًا بوضع 60 fps ولا يحجز Wescomplie الإطارات، فلا تهبط إلى 30؛ ويكون معدل الإطارات أقل انتظامًا وتعمل اللعبة أبطأ قليلًا تحت 60. فقط مع حد 60 fps</string>
+     <string name="game_present_only_note">تجريبي لهذه اللعبة: الحد يقيّد عدد مرات عرض الصورة فقط، لا اللعبة نفسها. توقّع أخطاء (مثل أن تعمل اللعبة أبطأ أو أسرع).</string>
+     <string name="prepare_save_default_earlier">" (افتراضي: حفظك من إصدار سابق، بجانب اللعبة. عند البدء التالي تنسخه اللعبة إلى مساحة التطبيق، %1$s، وتلعب منها؛ ولا يتغير هذا المجلد أبدًا)"</string>
+     <string name="prepare_save_default_in_app_copied">" (افتراضي: في مساحة التطبيق؛ نُسخ من %1$s الذي يبقى كما كان)."</string>
+@@ -1686,12 +1686,12 @@
+     <string name="nx_manage">إدارة أرشيف NX…</string>
+     <string name="nx_pick">اختيار أرشيف NX…</string>
+     <string name="nx_convert_action">التحويل إلى NX على هذا الجهاز</string>
+-    <string name="nx_convert_confirm">سينشئ Asterwake نسخة NX ويستخدمها لهذه اللعبة بعد التحقق منها. احتفظ بملف NUP الأصلي لتتمكن من الرجوع إليه في أي وقت. اترك التطبيق مفتوحًا ووفّر مساحة للملفات المؤقتة.</string>
+-    <string name="nx_convert_running">جارٍ تحويل بيانات اللعبة… أبقِ Asterwake مفتوحًا.</string>
++    <string name="nx_convert_confirm">سينشئ Wescomplie نسخة NX ويستخدمها لهذه اللعبة بعد التحقق منها. احتفظ بملف NUP الأصلي لتتمكن من الرجوع إليه في أي وقت. اترك التطبيق مفتوحًا ووفّر مساحة للملفات المؤقتة.</string>
++    <string name="nx_convert_running">جارٍ تحويل بيانات اللعبة… أبقِ Wescomplie مفتوحًا.</string>
+     <string name="nx_convert_space">اترك مساحة تخزين كافية للأرشيف الناتج والملفات المؤقتة.</string>
+     <string name="nx_convert_failed">لم يكتمل التحويل إلى NX.</string>
+     <string name="nx_remove_action">إزالة اختيار NX</string>
+-    <string name="nx_remove_confirm">استخدم ملفات اللعبة الأصلية واحذف نسخة NX التي أنشأها Asterwake. يبقى الأرشيف الذي اخترته من منتقي الملفات في مكانه.</string>
++    <string name="nx_remove_confirm">استخدم ملفات اللعبة الأصلية واحذف نسخة NX التي أنشأها Wescomplie. يبقى الأرشيف الذي اخترته من منتقي الملفات في مكانه.</string>
+     <string name="nx_checking">جارٍ التحقق من أرشيف NX…</string>
+     <string name="nx_pick_again">اختر أرشيف NX المطابق مرة أخرى من إعدادات التخزين الخاصة باللعبة.</string>
+     <string name="nx_single_program">يدعم التشغيل من أرشيف NX حاليًا الحزم التي تحتوي على برنامج واحد فقط.</string>
+@@ -1711,7 +1711,7 @@
+     <string name="npu_first">قبل أول لعبة</string>
+     <string name="npu_refused">إذا رُفضت جلسة DSP</string>
+     <string name="npu_kit_auto">يفتح Thor NPU Kit الموثّق عند الحاجة. أكّد التفعيل في التطبيق بعد إعادة التشغيل.</string>
+-    <string name="npu_missing">تعذّر على Asterwake التحقق من نسخة %1$s هذه. نزّل الإصدار الرسمي 0.10.0 أو أحدث من GitHub.</string>
++    <string name="npu_missing">تعذّر على Wescomplie التحقق من نسخة %1$s هذه. نزّل الإصدار الرسمي 0.10.0 أو أحدث من GitHub.</string>
+     <string name="npu_confirm">يخفي Android حالة DSP. أكّد فقط إذا عرض الجهاز «NPU on» منذ آخر إعادة تشغيل. قد يؤدي اختيار خاطئ إلى إعادة التشغيل.</string>
+     <string name="npu_stopped">توقف DSP.</string>
+     <string name="npu_local">الميزات المدمجة فقط</string>
+@@ -1720,19 +1720,19 @@
+     <string name="npu_get">تنزيل الحزمة</string>
+     <string name="npu_open">فتح الحزمة</string>
+     <string name="npu_absent">يلزم إعداد NPU\n\nلهذا الجهاز، ثبّت %1$s بالإصدار 0.10.0 أو أحدث من GitHub. التطبيق اختياري.</string>
+-    <string name="npu_switch">تم تثبيت %1$s. شغّل الفحص ثم اختر «Switch on». لا تؤكد في Asterwake إلا بعد ظهور «NPU on» في الحزمة.</string>
++    <string name="npu_switch">تم تثبيت %1$s. شغّل الفحص ثم اختر «Switch on». لا تؤكد في Wescomplie إلا بعد ظهور «NPU on» في الحزمة.</string>
+     <string name="npu_warning">احفظ لعبتك أولًا. قد يؤدي تشغيل NPU إلى إعادة تشغيل جهازك.</string>
+     <string name="npu_graphics">تم تحميل مكتبة DSP من Qualcomm. يجب التحقق من الوصول داخل اللعبة.</string>
+     <string name="npu_picture_check">اختر ميزة في %1$s. لتوليد الإطارات، راجع معالجة الحركة في لوحة اللعبة.</string>
+     <string name="npu_enable">استخدام NPU لهذه اللعبة</string>
+-    <string name="npu_enable_note">عند التشغيل، يطلب Asterwake الوصول إلى NPU للمهام المدعومة. تبقى الإعدادات محفوظة عند التعطيل.</string>
++    <string name="npu_enable_note">عند التشغيل، يطلب Wescomplie الوصول إلى NPU للمهام المدعومة. تبقى الإعدادات محفوظة عند التعطيل.</string>
+     <string name="npu_test">إعداد NPU واختباره</string>
+-    <string name="npu_builtin">يستخدم Asterwake المسرّعات المتاحة مباشرة. تحقق من الدعم أو اختر تطبيقًا مساعدًا لجميع الألعاب.</string>
++    <string name="npu_builtin">يستخدم Wescomplie المسرّعات المتاحة مباشرة. تحقق من الدعم أو اختر تطبيقًا مساعدًا لجميع الألعاب.</string>
+     <string name="npu_result">برامج تشغيل NNAPI التي اجتازت اختبار الجمع — %1$d من %2$d</string>
+-    <string name="npu_test_failed">تعذّر على Asterwake فحص برامج تشغيل مسرّعات Android.</string>
++    <string name="npu_test_failed">تعذّر على Wescomplie فحص برامج تشغيل مسرّعات Android.</string>
+     <string name="npu_no_driver">لم يُعثر على برنامج تشغيل NNAPI مخصص. قد تعمل بيئات أخرى.</string>
+     <string name="npu_test_guard">يتعذر على Android تأكيد تشغيل NPU. تم إيقاف الاختبارات مؤقتًا. اختر تطبيقًا مساعدًا متوافقًا أو واصل اللعب باستخدام CPU وGPU.</string>
+-    <string name="npu_included">يتضمن Asterwake تطبيق %1$s 0.10.0 بشكل مستقل. اسمح بالتثبيت من Asterwake عند الطلب ثم وافق في Android. يمكنك إلغاء الإذن بعد ذلك.</string>
++    <string name="npu_included">يتضمن Wescomplie تطبيق %1$s 0.10.0 بشكل مستقل. اسمح بالتثبيت من Wescomplie عند الطلب ثم وافق في Android. يمكنك إلغاء الإذن بعد ذلك.</string>
+     <string name="npu_risk">تتطلب الأداة صلاحيات الجذر وخفض حماية النظام. تابع فقط عند نجاح Check. بعد التفعيل شغّل Self-test وCheck QNN.</string>
+     <string name="npu_support_note">ثبّت دعم NPU الاختياري (%1$s) مرة واحدة لكل الألعاب. يمكنك مواصلة اللعب باستخدام GPU.</string>
+     <string name="npu_support_invalid">تعذر التحقق من Asterwake NPU. يمكنك مواصلة اللعب باستخدام GPU.</string>
+diff --git a/android/app/src/main/res/values-de/strings.xml b/android/app/src/main/res/values-de/strings.xml
+index 3dc6c8b..ccc70c0 100644
+--- a/android/app/src/main/res/values-de/strings.xml
++++ b/android/app/src/main/res/values-de/strings.xml
+@@ -261,7 +261,7 @@
+     <string name="settings_theme">Design</string>
+     <string name="settings_this_launcher_cannot_pin_shortcuts">Dieser Launcher kann keine Verknüpfungen anheften.</string>
+     <string name="settings_this_release_has_no_notes">Diese Version hat keine Hinweise.</string>
+-    <string name="settings_to_install_the_update_allow">Um das Update zu installieren, erlaube Asterwake, Apps zu installieren („Unbekannte Apps installieren“), und komm dann zurück.</string>
++    <string name="settings_to_install_the_update_allow">Um das Update zu installieren, erlaube Wescomplie, Apps zu installieren („Unbekannte Apps installieren“), und komm dann zurück.</string>
+     <string name="settings_ui_sounds">UI-Sounds</string>
+     <string name="settings_update">Update</string>
+     <string name="settings_updates">Updates</string>
+@@ -606,7 +606,7 @@
+     <string name="err_save_busy">Eine Sicherung oder Wiederherstellung des Spielstands von %1$s läuft noch: „Spielen“ wartet darauf.</string>
+     <string name="err_pack_busy">Ein Export oder Import des Pakets von %1$s läuft noch: „Spielen“ wartet darauf.</string>
+     <string name="err_no_app_can_open">Keine App kann %1$s öffnen</string>
+-    <string name="settings_adb_control_warning">Solange sie an ist, können adb und jede andere App auf diesem Handy über den Launcher von Asterwake Spiele hinzufügen, „Vorbereiten“ starten und einen GPU-Treiber installieren oder auswählen, ohne dich zu fragen. Ein GPU-Treiber ist Code, der im Spiel läuft. Schalte sie nur ein, solange du adb nutzt, und danach wieder aus.</string>
++    <string name="settings_adb_control_warning">Solange sie an ist, können adb und jede andere App auf diesem Handy über den Launcher von Wescomplie Spiele hinzufügen, „Vorbereiten“ starten und einen GPU-Treiber installieren oder auswählen, ohne dich zu fragen. Ein GPU-Treiber ist Code, der im Spiel läuft. Schalte sie nur ein, solange du adb nutzt, und danach wieder aus.</string>
+     <string name="home_pick_dump_folder_again">Wähle den Dump-Ordner von %1$s erneut</string>
+     <string name="err_no_game_in_folder">In %1$s gibt es keine main.npdm (base/exefs/, updates/&lt;version&gt;/exefs/ oder exefs/), keine .nup-Datei und keinen Spielordner. Wähle den eigenen Ordner des Spiels, seine .nup-Datei oder den Ordner mit deinen Spielen.</string>
+     <string name="err_nup_rename">%1$s: Benenne sie so um, dass der Name auf „.nup“ oder „.nsp“ (klein geschrieben) endet; das Spiel und die Tools lesen nur diesen Namen.</string>
+@@ -721,7 +721,7 @@
+     <string name="game_no_zip_assets">%1$s: keine .zip-Dateien in seinen Releases</string>
+     <string name="game_not_installed_reason">Nicht installiert: %1$s</string>
+     <string name="game_installed_and_picked">%1$s installiert und ausgewählt</string>
+-    <string name="settings_banana_native_version">Asterwake %1$s</string>
++    <string name="settings_banana_native_version">Wescomplie %1$s</string>
+     <string name="settings_version_is_available">Version %1$s ist verfügbar</string>
+     <string name="settings_you_have_install_over">Du hast %1$s. Installiere darüber: Spielstände, Pakete und Einstellungen bleiben erhalten.</string>
+     <string name="settings_apk_size_from">%1$s · %2$s · von %3$s</string>
+@@ -1184,7 +1184,7 @@
+     <string name="prepare_simulated">" (simuliert)"</string>
+     <string name="prepare_starting">Wird gestartet…</string>
+     <string name="prepare_name_is_ready_title">%1$s ist bereit zum Spielen</string>
+-    <string name="prepare_open_and_tap_play">Öffne Asterwake und tippe auf „Spielen“.</string>
++    <string name="prepare_open_and_tap_play">Öffne Wescomplie und tippe auf „Spielen“.</string>
+     <string name="prepare_waiting_name">Wartet: %1$s</string>
+     <string name="prepare_could_not_prepare_name">%1$s konnte nicht vorbereitet werden</string>
+     <string name="prepare_paused_name">Pausiert: %1$s</string>
+@@ -1219,7 +1219,7 @@
+     <string name="game_by_touch_swipe_or_back">. Per Touch: vom rechten Rand hereinwischen oder Zurück</string>
+     <string name="prepare_copying_progress">%1$s wird kopiert: %2$s von %3$s GiB (%4$d %%)\n%5$s\n\nLass die App geöffnet. Die Kopie geht in den eigenen Speicher der App, daher braucht sie keinen Zugriff auf alle Dateien.</string>
+     <string name="game_aspect_native_laid_out">" (nativ: Kameras und Menüs für %1$s ausgelegt)"</string>
+-    <string name="game_hold60_text">Aus: Das Spiel fällt auf 30 fps, wenn es 60 nicht halten kann, wie auf der Konsole. An: Das Spiel läuft immer in seinem 60-fps-Modus und Asterwake hält keine Bilder an, daher fällt es nie auf 30; die Bildrate ist ungleichmäßiger und das Spiel läuft unter 60 etwas langsamer. Nur mit dem 60-fps-Limit</string>
++    <string name="game_hold60_text">Aus: Das Spiel fällt auf 30 fps, wenn es 60 nicht halten kann, wie auf der Konsole. An: Das Spiel läuft immer in seinem 60-fps-Modus und Wescomplie hält keine Bilder an, daher fällt es nie auf 30; die Bildrate ist ungleichmäßiger und das Spiel läuft unter 60 etwas langsamer. Nur mit dem 60-fps-Limit</string>
+     <string name="game_present_only_note">Experimentell für dieses Spiel: Das Limit begrenzt nur, wie oft das Bild angezeigt wird, nicht das Spiel selbst. Rechne mit Fehlern (zum Beispiel läuft das Spiel langsamer oder schneller).</string>
+     <string name="prepare_save_default_earlier">" (Standard: dein Spielstand aus einer früheren Version, neben dem Spiel. Der nächste Start des Spiels kopiert ihn in den Speicher der App, %1$s, und spielt ihn von dort; dieser Ordner wird nie verändert)"</string>
+     <string name="prepare_save_default_in_app_copied">" (Standard: im Speicher der App; kopiert aus %1$s, das unverändert bleibt)."</string>
+@@ -1654,12 +1654,12 @@
+     <string name="nx_manage">NX-Archiv verwalten…</string>
+     <string name="nx_pick">NX-Archiv auswählen…</string>
+     <string name="nx_convert_action">Auf diesem Gerät in NX umwandeln</string>
+-    <string name="nx_convert_confirm">Asterwake erstellt eine NX-Kopie und wechselt nach der Prüfung zu NX. Bewahre die NUP-Datei auf, damit du jederzeit zurückwechseln kannst. Lass die App geöffnet und halte Platz für temporäre Dateien frei.</string>
+-    <string name="nx_convert_running">Spieldaten werden umgewandelt… Lass Asterwake geöffnet.</string>
++    <string name="nx_convert_confirm">Wescomplie erstellt eine NX-Kopie und wechselt nach der Prüfung zu NX. Bewahre die NUP-Datei auf, damit du jederzeit zurückwechseln kannst. Lass die App geöffnet und halte Platz für temporäre Dateien frei.</string>
++    <string name="nx_convert_running">Spieldaten werden umgewandelt… Lass Wescomplie geöffnet.</string>
+     <string name="nx_convert_space">Halte genügend Speicherplatz für das Archiv und temporäre Dateien frei.</string>
+     <string name="nx_convert_failed">Die NX-Umwandlung wurde nicht abgeschlossen.</string>
+     <string name="nx_remove_action">NX-Auswahl entfernen</string>
+-    <string name="nx_remove_confirm">Verwende die ursprünglichen Spieldateien und lösche die von Asterwake erstellte NX-Kopie. Ein im Dateiauswahldialog gewähltes Archiv bleibt am bisherigen Speicherort.</string>
++    <string name="nx_remove_confirm">Verwende die ursprünglichen Spieldateien und lösche die von Wescomplie erstellte NX-Kopie. Ein im Dateiauswahldialog gewähltes Archiv bleibt am bisherigen Speicherort.</string>
+     <string name="nx_checking">NX-Archiv wird geprüft…</string>
+     <string name="nx_pick_again">Wähle das passende NX-Archiv in den Speichereinstellungen des Spiels erneut aus.</string>
+     <string name="nx_single_program">Das Spielen aus einem NX-Archiv wird derzeit für Pakete mit einem einzigen Programm unterstützt.</string>
+@@ -1679,28 +1679,28 @@
+     <string name="npu_first">Vor dem ersten Spiel</string>
+     <string name="npu_refused">Bei verweigerter DSP-Sitzung</string>
+     <string name="npu_kit_auto">Öffnet bei Bedarf das geprüfte Thor NPU Kit. Nach einem Neustart die Aktivierung im Kit bestätigen.</string>
+-    <string name="npu_missing">Asterwake kann dieses %1$s nicht verifizieren. Lade die offizielle Version 0.10.0 oder neuer von GitHub.</string>
++    <string name="npu_missing">Wescomplie kann dieses %1$s nicht verifizieren. Lade die offizielle Version 0.10.0 oder neuer von GitHub.</string>
+     <string name="npu_confirm">Android verbirgt den DSP-Status. Nur bestätigen, wenn das Gerät seit dem letzten Neustart „NPU on“ meldet. Eine falsche Wahl kann einen Neustart auslösen.</string>
+     <string name="npu_stopped">Der DSP ist gestoppt.</string>
+-    <string name="npu_local">Nur Asterwake</string>
++    <string name="npu_local">Nur Wescomplie</string>
+     <string name="npu_other">Andere App…</string>
+     <string name="npu_trusted">Vertrauenswürdige NPU-App wählen</string>
+     <string name="npu_get">Kit laden</string>
+     <string name="npu_open">Kit öffnen</string>
+     <string name="npu_absent">NPU-Einrichtung erforderlich\n\nInstalliere für dieses Gerät %1$s 0.10.0 oder neuer von GitHub. Die App ist optional.</string>
+-    <string name="npu_switch">%1$s ist installiert. Starte die Prüfung und wähle „Switch on“. Bestätige in Asterwake erst, wenn das Kit „NPU on“ anzeigt.</string>
++    <string name="npu_switch">%1$s ist installiert. Starte die Prüfung und wähle „Switch on“. Bestätige in Wescomplie erst, wenn das Kit „NPU on“ anzeigt.</string>
+     <string name="npu_warning">Speichere zuerst dein Spiel. Das Einschalten der NPU kann das Gerät neu starten.</string>
+     <string name="npu_graphics">Qualcomms DSP-Bibliothek ist geladen. Das Spiel muss den Zugriff noch prüfen.</string>
+     <string name="npu_picture_check">Wähle unter %1$s eine Funktion. Bei der Frame-Generierung zeigt das Menü im Spiel, wo die Bewegung berechnet wird.</string>
+     <string name="npu_enable">NPU für dieses Spiel verwenden</string>
+     <string name="npu_enable_note">Beim Start fordert Asterwake NPU-Zugriff für unterstützte Aufgaben an. Die Einstellungen bleiben beim Ausschalten erhalten.</string>
+     <string name="npu_test">NPU einrichten und testen</string>
+-    <string name="npu_builtin">Asterwake nutzt verfügbare Beschleuniger direkt. Prüfe die Unterstützung oder wähle eine Hilfs-App für alle Spiele.</string>
++    <string name="npu_builtin">Wescomplie nutzt verfügbare Beschleuniger direkt. Prüfe die Unterstützung oder wähle eine Hilfs-App für alle Spiele.</string>
+     <string name="npu_result">NNAPI-Treiber mit bestandenem Additionstest — %1$d von %2$d</string>
+-    <string name="npu_test_failed">Asterwake konnte die Android-Beschleunigertreiber nicht prüfen.</string>
++    <string name="npu_test_failed">Wescomplie konnte die Android-Beschleunigertreiber nicht prüfen.</string>
+     <string name="npu_no_driver">Kein dedizierter NNAPI-Treiber gefunden. Andere Laufzeitumgebungen können funktionieren.</string>
+     <string name="npu_test_guard">Android kann den NPU-Status nicht bestätigen. Tests pausiert. Wähle eine kompatible App oder spiele mit CPU und GPU weiter.</string>
+-    <string name="npu_included">Asterwake enthält %1$s 0.10.0 als separate App. Erlaube bei Bedarf Installationen aus Asterwake und bestätige in Android. Du kannst die Berechtigung danach entziehen.</string>
++    <string name="npu_included">Wescomplie enthält %1$s 0.10.0 als separate App. Erlaube bei Bedarf Installationen aus Wescomplie und bestätige in Android. Du kannst die Berechtigung danach entziehen.</string>
+     <string name="npu_risk">Das Kit erfordert Root-Zugriff und verringerten Systemschutz. Nur nach erfolgreichem Check fortfahren. Nach der Aktivierung Self-test und Check QNN ausführen.</string>
+     <string name="npu_support_note">Installiere die optionale NPU-Unterstützung (%1$s) einmal für alle Spiele. Du kannst mit der GPU weiterspielen.</string>
+     <string name="npu_support_invalid">Asterwake NPU konnte nicht verifiziert werden. Du kannst mit der GPU weiterspielen.</string>
+diff --git a/android/app/src/main/res/values-es/strings.xml b/android/app/src/main/res/values-es/strings.xml
+index b7ecf81..47f0f10 100644
+--- a/android/app/src/main/res/values-es/strings.xml
++++ b/android/app/src/main/res/values-es/strings.xml
+@@ -262,7 +262,7 @@
+     <string name="settings_theme">Tema</string>
+     <string name="settings_this_launcher_cannot_pin_shortcuts">Este launcher no puede fijar accesos directos.</string>
+     <string name="settings_this_release_has_no_notes">Esta versión no tiene notas.</string>
+-    <string name="settings_to_install_the_update_allow">Para instalar la actualización, permite que Asterwake instale apps («Instalar apps desconocidas») y vuelve.</string>
++    <string name="settings_to_install_the_update_allow">Para instalar la actualización, permite que Wescomplie instale apps («Instalar apps desconocidas») y vuelve.</string>
+     <string name="settings_ui_sounds">Sonidos de la interfaz</string>
+     <string name="settings_update">Actualizar</string>
+     <string name="settings_updates">Actualizaciones</string>
+@@ -608,7 +608,7 @@
+     <string name="err_save_busy">Una copia o restauración de partidas de %1$s sigue en curso: Jugar espera.</string>
+     <string name="err_pack_busy">Una exportación o importación del paquete de %1$s sigue en curso: Jugar espera.</string>
+     <string name="err_no_app_can_open">Ninguna app puede abrir %1$s</string>
+-    <string name="settings_adb_control_warning">Mientras esté activado, adb, y cualquier otra app de este teléfono, puede añadir juegos, iniciar Preparar e instalar o elegir un controlador de GPU a través del launcher de Asterwake, sin preguntarte. Un controlador de GPU es código que se ejecuta dentro del juego. Actívalo solo mientras uses adb y desactívalo después.</string>
++    <string name="settings_adb_control_warning">Mientras esté activado, adb, y cualquier otra app de este teléfono, puede añadir juegos, iniciar Preparar e instalar o elegir un controlador de GPU a través del launcher de Wescomplie, sin preguntarte. Un controlador de GPU es código que se ejecuta dentro del juego. Actívalo solo mientras uses adb y desactívalo después.</string>
+     <string name="home_pick_dump_folder_again">Elige de nuevo la carpeta de volcado de %1$s</string>
+     <string name="err_no_game_in_folder">%1$s no contiene main.npdm (base/exefs/, updates/&lt;version&gt;/exefs/ o exefs/), ni archivo .nup, ni carpeta de juego. Elige la carpeta propia del juego, su archivo .nup o la carpeta que contiene tus juegos.</string>
+     <string name="err_nup_rename">%1$s: renómbralo para que su nombre termine en «.nup» o «.nsp» (en minúsculas); el juego y las herramientas solo leen ese nombre.</string>
+@@ -725,7 +725,7 @@
+     <string name="game_no_zip_assets">%1$s: sin archivos .zip en sus versiones</string>
+     <string name="game_not_installed_reason">No instalado: %1$s</string>
+     <string name="game_installed_and_picked">Instalado y elegido: %1$s</string>
+-    <string name="settings_banana_native_version">Asterwake %1$s</string>
++    <string name="settings_banana_native_version">Wescomplie %1$s</string>
+     <string name="settings_version_is_available">La versión %1$s está disponible</string>
+     <string name="settings_you_have_install_over">Tienes %1$s. Instala encima: las partidas, paquetes y ajustes se conservan.</string>
+     <string name="settings_apk_size_from">%1$s · %2$s · de %3$s</string>
+@@ -1192,7 +1192,7 @@
+     <string name="prepare_simulated">" (simulado)"</string>
+     <string name="prepare_starting">Iniciando…</string>
+     <string name="prepare_name_is_ready_title">%1$s está listo para jugar</string>
+-    <string name="prepare_open_and_tap_play">Abre Asterwake y toca Jugar.</string>
++    <string name="prepare_open_and_tap_play">Abre Wescomplie y toca Jugar.</string>
+     <string name="prepare_waiting_name">En espera: %1$s</string>
+     <string name="prepare_could_not_prepare_name">No se pudo preparar %1$s</string>
+     <string name="prepare_paused_name">En pausa: %1$s</string>
+@@ -1227,7 +1227,7 @@
+     <string name="game_by_touch_swipe_or_back">. Con el táctil: desliza desde el borde derecho, o Atrás</string>
+     <string name="prepare_copying_progress">Copiando %1$s: %2$s de %3$s GiB (%4$d %%)\n%5$s\n\nMantén la app abierta. La copia va al almacenamiento propio de la app, así que no necesita acceso a todos los archivos.</string>
+     <string name="game_aspect_native_laid_out">" (nativo: cámaras y menús dispuestos para %1$s)"</string>
+-    <string name="game_hold60_text">Desactivado: el juego baja a 30 fps cuando no puede mantener 60, como en la consola. Activado: el juego siempre ejecuta su modo de 60 fps y Asterwake no retiene fotogramas, así que nunca baja a 30; la tasa de fotogramas es menos uniforme y el juego va algo más lento por debajo de 60. Solo con el límite de 60 fps</string>
++    <string name="game_hold60_text">Desactivado: el juego baja a 30 fps cuando no puede mantener 60, como en la consola. Activado: el juego siempre ejecuta su modo de 60 fps y Wescomplie no retiene fotogramas, así que nunca baja a 30; la tasa de fotogramas es menos uniforme y el juego va algo más lento por debajo de 60. Solo con el límite de 60 fps</string>
+     <string name="game_present_only_note">Experimental para este juego: el límite solo limita la frecuencia con que se muestra la imagen, no el juego en sí. Espera errores (por ejemplo, el juego yendo más lento o más rápido).</string>
+     <string name="prepare_save_default_earlier">" (predeterminada: tu partida de una versión anterior, junto al juego. El próximo inicio del juego la copia al almacenamiento de la app, %1$s, y la juega desde allí; esta carpeta nunca se modifica)"</string>
+     <string name="prepare_save_default_in_app_copied">" (predeterminada: en el almacenamiento de la app; copiada de %1$s, que se conserva tal como estaba)."</string>
+@@ -1662,12 +1662,12 @@
+     <string name="nx_manage">Gestionar archivo NX…</string>
+     <string name="nx_pick">Elegir un archivo NX…</string>
+     <string name="nx_convert_action">Convertir a NX en este dispositivo</string>
+-    <string name="nx_convert_confirm">Asterwake creará una copia NX y la usará tras verificarla. Conserva el NUP original para poder volver a usarlo en cualquier momento. Deja la aplicación abierta y espacio para los archivos temporales.</string>
+-    <string name="nx_convert_running">Convirtiendo los datos del juego… Mantén Asterwake abierto.</string>
++    <string name="nx_convert_confirm">Wescomplie creará una copia NX y la usará tras verificarla. Conserva el NUP original para poder volver a usarlo en cualquier momento. Deja la aplicación abierta y espacio para los archivos temporales.</string>
++    <string name="nx_convert_running">Convirtiendo los datos del juego… Mantén Wescomplie abierto.</string>
+     <string name="nx_convert_space">Deja suficiente espacio libre para el archivo convertido y los archivos temporales.</string>
+     <string name="nx_convert_failed">No se completó la conversión a NX.</string>
+     <string name="nx_remove_action">Quitar selección NX</string>
+-    <string name="nx_remove_confirm">Usa los archivos originales del juego y elimina la copia NX creada por Asterwake. Los archivos seleccionados en el selector permanecen en su ubicación.</string>
++    <string name="nx_remove_confirm">Usa los archivos originales del juego y elimina la copia NX creada por Wescomplie. Los archivos seleccionados en el selector permanecen en su ubicación.</string>
+     <string name="nx_checking">Comprobando el archivo NX…</string>
+     <string name="nx_pick_again">Vuelve a elegir el archivo NX correspondiente en los ajustes de almacenamiento del juego.</string>
+     <string name="nx_single_program">Por ahora, solo se puede jugar desde un archivo NX con paquetes de un solo programa.</string>
+@@ -1687,28 +1687,28 @@
+     <string name="npu_first">Antes del primer juego</string>
+     <string name="npu_refused">Si se deniega la sesión DSP</string>
+     <string name="npu_kit_auto">Abre Thor NPU Kit verificado cuando hace falta. Confirma la activación en el Kit después de reiniciar.</string>
+-    <string name="npu_missing">Asterwake no puede verificar esta copia de %1$s. Descarga la versión oficial 0.10.0 o posterior de GitHub.</string>
++    <string name="npu_missing">Wescomplie no puede verificar esta copia de %1$s. Descarga la versión oficial 0.10.0 o posterior de GitHub.</string>
+     <string name="npu_confirm">Android oculta el estado del DSP. Confirma solo si el dispositivo indica «NPU on» desde el último reinicio. Un error puede reiniciar el dispositivo.</string>
+     <string name="npu_stopped">El DSP está detenido.</string>
+-    <string name="npu_local">Solo Asterwake</string>
++    <string name="npu_local">Solo Wescomplie</string>
+     <string name="npu_other">Otra app…</string>
+     <string name="npu_trusted">Elige una app de NPU de confianza</string>
+     <string name="npu_get">Obtener Kit</string>
+     <string name="npu_open">Abrir Kit</string>
+     <string name="npu_absent">Falta configurar la NPU\n\nPara este dispositivo, instala %1$s 0.10.0 o posterior desde GitHub. La app es opcional.</string>
+-    <string name="npu_switch">%1$s está instalado. Ejecuta la comprobación y pulsa «Switch on». Confirma en Asterwake solo cuando el Kit muestre «NPU on».</string>
++    <string name="npu_switch">%1$s está instalado. Ejecuta la comprobación y pulsa «Switch on». Confirma en Wescomplie solo cuando el Kit muestre «NPU on».</string>
+     <string name="npu_warning">Guarda la partida primero. Activar la NPU puede reiniciar el dispositivo.</string>
+     <string name="npu_graphics">Se cargó la biblioteca DSP de Qualcomm. El juego aún debe verificar el acceso.</string>
+     <string name="npu_picture_check">Elige una función en %1$s. Para la generación de fotogramas, comprueba el procesamiento del movimiento en el panel del juego.</string>
+     <string name="npu_enable">Usar la NPU para este juego</string>
+-    <string name="npu_enable_note">Al iniciar, Asterwake solicita acceso a la NPU para tareas compatibles. Al desactivar se conservan los ajustes.</string>
++    <string name="npu_enable_note">Al iniciar, Wescomplie solicita acceso a la NPU para tareas compatibles. Al desactivar se conservan los ajustes.</string>
+     <string name="npu_test">Configurar y probar la NPU</string>
+-    <string name="npu_builtin">Asterwake usa directamente los aceleradores disponibles. Comprueba la compatibilidad o elige una app auxiliar para todos los juegos.</string>
++    <string name="npu_builtin">Wescomplie usa directamente los aceleradores disponibles. Comprueba la compatibilidad o elige una app auxiliar para todos los juegos.</string>
+     <string name="npu_result">Controladores NNAPI que superaron la prueba de suma — %1$d de %2$d</string>
+-    <string name="npu_test_failed">Asterwake no pudo comprobar los controladores de aceleración de Android.</string>
++    <string name="npu_test_failed">Wescomplie no pudo comprobar los controladores de aceleración de Android.</string>
+     <string name="npu_no_driver">No se encontró un controlador NNAPI dedicado. Otros entornos podrían funcionar.</string>
+     <string name="npu_test_guard">Android no confirma que la NPU esté activa. Pruebas en pausa. Elige una app compatible o sigue jugando con CPU y GPU.</string>
+-    <string name="npu_included">Asterwake incluye %1$s 0.10.0 como app independiente. Si se solicita, permite instalar desde Asterwake y confirma en Android. Puedes revocar el permiso después.</string>
++    <string name="npu_included">Wescomplie incluye %1$s 0.10.0 como app independiente. Si se solicita, permite instalar desde Wescomplie y confirma en Android. Puedes revocar el permiso después.</string>
+     <string name="npu_risk">El Kit requiere acceso root y menor protección del sistema. Continúa solo si pasa Check. Tras la activación, ejecuta Self-test y Check QNN.</string>
+     <string name="npu_support_note">Instala la compatibilidad opcional con NPU (%1$s) una vez para todos los juegos. Puedes seguir jugando con la GPU.</string>
+     <string name="npu_support_invalid">No se pudo verificar Asterwake NPU. Puedes seguir jugando con la GPU.</string>
+diff --git a/android/app/src/main/res/values-fr/strings.xml b/android/app/src/main/res/values-fr/strings.xml
+index 8a45873..7500880 100644
+--- a/android/app/src/main/res/values-fr/strings.xml
++++ b/android/app/src/main/res/values-fr/strings.xml
+@@ -262,7 +262,7 @@
+     <string name="settings_theme">Thème</string>
+     <string name="settings_this_launcher_cannot_pin_shortcuts">Ce lanceur ne peut pas épingler de raccourcis.</string>
+     <string name="settings_this_release_has_no_notes">Cette version n\'a pas de notes.</string>
+-    <string name="settings_to_install_the_update_allow">Pour installer la mise à jour, autorisez Asterwake à installer des apps (« Installer des apps inconnues »), puis revenez.</string>
++    <string name="settings_to_install_the_update_allow">Pour installer la mise à jour, autorisez Wescomplie à installer des apps (« Installer des apps inconnues »), puis revenez.</string>
+     <string name="settings_ui_sounds">Sons de l\'interface</string>
+     <string name="settings_update">Mettre à jour</string>
+     <string name="settings_updates">Mises à jour</string>
+@@ -608,7 +608,7 @@
+     <string name="err_save_busy">Une sauvegarde ou une restauration des parties de %1$s est encore en cours : Jouer attend.</string>
+     <string name="err_pack_busy">Une exportation ou une importation du pack de %1$s est encore en cours : Jouer attend.</string>
+     <string name="err_no_app_can_open">Aucune app ne peut ouvrir %1$s</string>
+-    <string name="settings_adb_control_warning">Tant qu\'il est activé, adb, et toute autre app de ce téléphone, peut ajouter des jeux, lancer Préparer et installer ou choisir un pilote GPU via le lanceur de Asterwake, sans vous demander. Un pilote GPU est du code qui s\'exécute dans le jeu. Activez-le seulement pendant que vous utilisez adb, puis désactivez-le.</string>
++    <string name="settings_adb_control_warning">Tant qu\'il est activé, adb, et toute autre app de ce téléphone, peut ajouter des jeux, lancer Préparer et installer ou choisir un pilote GPU via le lanceur de Wescomplie, sans vous demander. Un pilote GPU est du code qui s\'exécute dans le jeu. Activez-le seulement pendant que vous utilisez adb, puis désactivez-le.</string>
+     <string name="home_pick_dump_folder_again">Choisissez à nouveau le dossier de dump de %1$s</string>
+     <string name="err_no_game_in_folder">%1$s ne contient ni main.npdm (base/exefs/, updates/&lt;version&gt;/exefs/ ou exefs/), ni fichier .nup, ni dossier de jeu. Choisissez le dossier du jeu lui-même, son fichier .nup, ou le dossier qui contient vos jeux.</string>
+     <string name="err_nup_rename">%1$s : renommez-le pour que son nom se termine par « .nup » ou « .nsp » (en minuscules) ; le jeu et les outils ne lisent que ce nom.</string>
+@@ -725,7 +725,7 @@
+     <string name="game_no_zip_assets">%1$s : aucun fichier .zip dans ses versions</string>
+     <string name="game_not_installed_reason">Non installé : %1$s</string>
+     <string name="game_installed_and_picked">%1$s installé et choisi</string>
+-    <string name="settings_banana_native_version">Asterwake %1$s</string>
++    <string name="settings_banana_native_version">Wescomplie %1$s</string>
+     <string name="settings_version_is_available">La version %1$s est disponible</string>
+     <string name="settings_you_have_install_over">Vous avez %1$s. Installez par-dessus : les sauvegardes de jeu, packs et paramètres sont conservés.</string>
+     <string name="settings_apk_size_from">%1$s · %2$s · depuis %3$s</string>
+@@ -1192,7 +1192,7 @@
+     <string name="prepare_simulated">" (simulé)"</string>
+     <string name="prepare_starting">Démarrage…</string>
+     <string name="prepare_name_is_ready_title">%1$s est prêt à jouer</string>
+-    <string name="prepare_open_and_tap_play">Ouvrez Asterwake et touchez Jouer.</string>
++    <string name="prepare_open_and_tap_play">Ouvrez Wescomplie et touchez Jouer.</string>
+     <string name="prepare_waiting_name">En attente : %1$s</string>
+     <string name="prepare_could_not_prepare_name">Impossible de préparer %1$s</string>
+     <string name="prepare_paused_name">En pause : %1$s</string>
+@@ -1227,7 +1227,7 @@
+     <string name="game_by_touch_swipe_or_back">. Au toucher : balayez depuis le bord droit, ou Retour</string>
+     <string name="prepare_copying_progress">Copie de %1$s : %2$s sur %3$s GiB (%4$d %%)\n%5$s\n\nGardez l\'app ouverte. La copie va dans le stockage propre de l\'app, elle n\'a donc pas besoin de l\'accès à tous les fichiers.</string>
+     <string name="game_aspect_native_laid_out">" (natif : caméras et menus disposés pour %1$s)"</string>
+-    <string name="game_hold60_text">Désactivé : le jeu descend à 30 ips quand il ne peut pas tenir 60, comme sur la console. Activé : le jeu tourne toujours en mode 60 ips et Asterwake ne retient pas d\'images, il ne descend donc jamais à 30 ; la cadence est moins régulière et le jeu va un peu plus lentement sous 60. Seulement avec la limite de 60 ips</string>
++    <string name="game_hold60_text">Désactivé : le jeu descend à 30 ips quand il ne peut pas tenir 60, comme sur la console. Activé : le jeu tourne toujours en mode 60 ips et Wescomplie ne retient pas d\'images, il ne descend donc jamais à 30 ; la cadence est moins régulière et le jeu va un peu plus lentement sous 60. Seulement avec la limite de 60 ips</string>
+     <string name="game_present_only_note">Expérimental pour ce jeu : la limite ne restreint que la fréquence d\'affichage de l\'image, pas le jeu lui-même. Attendez-vous à des bugs (par exemple le jeu plus lent ou plus rapide).</string>
+     <string name="prepare_save_default_earlier">" (par défaut : votre sauvegarde de jeu d'une version antérieure, à côté du jeu. Le prochain démarrage du jeu la copie dans le stockage de l'app, %1$s, et la joue à partir de là ; ce dossier n'est jamais modifié)"</string>
+     <string name="prepare_save_default_in_app_copied">" (par défaut : dans le stockage de l'app ; copiée depuis %1$s, qui reste telle quelle)."</string>
+@@ -1662,12 +1662,12 @@
+     <string name="nx_manage">Gérer l’archive NX…</string>
+     <string name="nx_pick">Choisir une archive NX…</string>
+     <string name="nx_convert_action">Convertir en NX sur cet appareil</string>
+-    <string name="nx_convert_confirm">Asterwake créera une copie NX et l’utilisera après vérification. Gardez le NUP d’origine pour pouvoir y revenir à tout moment. Laissez l’application ouverte et prévoyez de la place pour les fichiers temporaires.</string>
+-    <string name="nx_convert_running">Conversion des données du jeu… Laissez Asterwake ouvert.</string>
++    <string name="nx_convert_confirm">Wescomplie créera une copie NX et l’utilisera après vérification. Gardez le NUP d’origine pour pouvoir y revenir à tout moment. Laissez l’application ouverte et prévoyez de la place pour les fichiers temporaires.</string>
++    <string name="nx_convert_running">Conversion des données du jeu… Laissez Wescomplie ouvert.</string>
+     <string name="nx_convert_space">Libérez suffisamment d’espace pour l’archive convertie et les fichiers temporaires.</string>
+     <string name="nx_convert_failed">La conversion en NX ne s’est pas terminée.</string>
+     <string name="nx_remove_action">Retirer la sélection NX</string>
+-    <string name="nx_remove_confirm">Utilisez les fichiers d’origine du jeu et supprimez la copie NX créée par Asterwake. Une archive choisie dans le sélecteur reste à son emplacement.</string>
++    <string name="nx_remove_confirm">Utilisez les fichiers d’origine du jeu et supprimez la copie NX créée par Wescomplie. Une archive choisie dans le sélecteur reste à son emplacement.</string>
+     <string name="nx_checking">Vérification de l’archive NX…</string>
+     <string name="nx_pick_again">Choisissez à nouveau l’archive NX correspondante dans les paramètres de stockage du jeu.</string>
+     <string name="nx_single_program">Le lancement depuis une archive NX prend actuellement en charge les packs à un seul programme.</string>
+@@ -1690,25 +1690,25 @@
+     <string name="npu_missing">Impossible de vérifier cette copie de %1$s. Téléchargez la version officielle 0.10.0 ou ultérieure sur GitHub.</string>
+     <string name="npu_confirm">Android masque l’état du DSP. Confirmez uniquement si l’appareil indique « NPU on » depuis le dernier démarrage. Une erreur peut faire redémarrer l’appareil.</string>
+     <string name="npu_stopped">Le DSP est arrêté.</string>
+-    <string name="npu_local">Asterwake seul</string>
++    <string name="npu_local">Wescomplie seul</string>
+     <string name="npu_other">Autre appli…</string>
+     <string name="npu_trusted">Choisissez une appli NPU de confiance</string>
+     <string name="npu_get">Obtenir le Kit</string>
+     <string name="npu_open">Ouvrir le Kit</string>
+     <string name="npu_absent">Configuration du NPU requise\n\nPour cet appareil, installez %1$s 0.10.0 ou ultérieur depuis GitHub. L’application est facultative.</string>
+-    <string name="npu_switch">%1$s est installé. Lancez la vérification, puis « Switch on ». Ne confirmez dans Asterwake que si le Kit affiche « NPU on ».</string>
++    <string name="npu_switch">%1$s est installé. Lancez la vérification, puis « Switch on ». Ne confirmez dans Wescomplie que si le Kit affiche « NPU on ».</string>
+     <string name="npu_warning">Sauvegardez d’abord. L’activation du NPU peut redémarrer l’appareil.</string>
+     <string name="npu_graphics">La bibliothèque DSP de Qualcomm est chargée. Le jeu doit encore vérifier l’accès.</string>
+     <string name="npu_picture_check">Choisissez une fonction dans %1$s. Pour la génération d’images, vérifiez le traitement du mouvement dans le panneau en jeu.</string>
+     <string name="npu_enable">Utiliser le NPU pour ce jeu</string>
+-    <string name="npu_enable_note">Au lancement, Asterwake demande l’accès au NPU pour les tâches compatibles. La désactivation conserve vos réglages.</string>
++    <string name="npu_enable_note">Au lancement, Wescomplie demande l’accès au NPU pour les tâches compatibles. La désactivation conserve vos réglages.</string>
+     <string name="npu_test">Configurer et tester le NPU</string>
+-    <string name="npu_builtin">Asterwake utilise directement les accélérateurs disponibles. Vérifiez la compatibilité ou choisissez une appli pour tous les jeux.</string>
++    <string name="npu_builtin">Wescomplie utilise directement les accélérateurs disponibles. Vérifiez la compatibilité ou choisissez une appli pour tous les jeux.</string>
+     <string name="npu_result">Pilotes NNAPI ayant réussi le test d’addition — %1$d sur %2$d</string>
+-    <string name="npu_test_failed">Asterwake n’a pas pu vérifier les pilotes des accélérateurs Android.</string>
++    <string name="npu_test_failed">Wescomplie n’a pas pu vérifier les pilotes des accélérateurs Android.</string>
+     <string name="npu_no_driver">Aucun pilote NNAPI dédié détecté. D’autres moteurs peuvent fonctionner.</string>
+     <string name="npu_test_guard">Android ne confirme pas l’activation du NPU. Tests suspendus. Choisissez une appli compatible ou jouez avec le CPU et le GPU.</string>
+-    <string name="npu_included">Asterwake inclut %1$s 0.10.0 comme application distincte. Si nécessaire, autorisez les installations depuis Asterwake puis confirmez dans Android. Vous pourrez ensuite retirer ce droit.</string>
++    <string name="npu_included">Wescomplie inclut %1$s 0.10.0 comme application distincte. Si nécessaire, autorisez les installations depuis Wescomplie puis confirmez dans Android. Vous pourrez ensuite retirer ce droit.</string>
+     <string name="npu_risk">Le Kit nécessite un accès root et une protection système réduite. Continuez uniquement si Check réussit. Après activation, lancez Self-test et Check QNN.</string>
+     <string name="npu_support_note">Installez le module NPU facultatif (%1$s) une seule fois pour tous les jeux. Vous pouvez continuer à jouer avec le GPU.</string>
+     <string name="npu_support_invalid">Impossible de vérifier Asterwake NPU. Vous pouvez continuer à jouer avec le GPU.</string>
+diff --git a/android/app/src/main/res/values-in/strings.xml b/android/app/src/main/res/values-in/strings.xml
+index e0f08cf..579eada 100644
+--- a/android/app/src/main/res/values-in/strings.xml
++++ b/android/app/src/main/res/values-in/strings.xml
+@@ -260,7 +260,7 @@
+     <string name="settings_theme">Tema</string>
+     <string name="settings_this_launcher_cannot_pin_shortcuts">Peluncur ini tidak dapat menyematkan pintasan.</string>
+     <string name="settings_this_release_has_no_notes">Rilis ini tidak memiliki catatan.</string>
+-    <string name="settings_to_install_the_update_allow">Untuk menginstal pembaruan, izinkan Asterwake menginstal aplikasi (\"Instal aplikasi tidak dikenal\"), lalu kembali.</string>
++    <string name="settings_to_install_the_update_allow">Untuk menginstal pembaruan, izinkan Wescomplie menginstal aplikasi (\"Instal aplikasi tidak dikenal\"), lalu kembali.</string>
+     <string name="settings_ui_sounds">Suara antarmuka</string>
+     <string name="settings_update">Perbarui</string>
+     <string name="settings_updates">Pembaruan</string>
+@@ -518,12 +518,12 @@
+     <string name="nx_manage">Kelola arsip NX…</string>
+     <string name="nx_pick">Pilih arsip NX…</string>
+     <string name="nx_convert_action">Konversi ke NX di perangkat ini</string>
+-    <string name="nx_convert_confirm">Asterwake akan membuat salinan NX dan menggunakannya untuk game ini setelah validasi. Simpan NUP asli. Anda bisa beralih kembali kapan saja. Sisakan ruang untuk file sementara dan biarkan aplikasi terbuka.</string>
+-    <string name="nx_convert_running">Mengonversi data game… Biarkan Asterwake terbuka.</string>
++    <string name="nx_convert_confirm">Wescomplie akan membuat salinan NX dan menggunakannya untuk game ini setelah validasi. Simpan NUP asli. Anda bisa beralih kembali kapan saja. Sisakan ruang untuk file sementara dan biarkan aplikasi terbuka.</string>
++    <string name="nx_convert_running">Mengonversi data game… Biarkan Wescomplie terbuka.</string>
+     <string name="nx_convert_space">Sisakan ruang penyimpanan yang cukup untuk arsip hasil konversi dan file sementara.</string>
+     <string name="nx_convert_failed">Konversi NX tidak selesai.</string>
+     <string name="nx_remove_action">Hapus pilihan NX</string>
+-    <string name="nx_remove_confirm">Gunakan file game asli dan hapus salinan NX yang dibuat Asterwake. Arsip yang Anda pilih melalui pemilih file tetap di lokasi asalnya.</string>
++    <string name="nx_remove_confirm">Gunakan file game asli dan hapus salinan NX yang dibuat Wescomplie. Arsip yang Anda pilih melalui pemilih file tetap di lokasi asalnya.</string>
+     <string name="nx_checking">Memeriksa arsip NX…</string>
+     <string name="nx_pick_again">Pilih kembali arsip NX yang sesuai di setelan Penyimpanan game.</string>
+     <string name="nx_single_program">Saat ini NX mendukung paket dengan satu program.</string>
+@@ -638,7 +638,7 @@
+     <string name="err_save_busy">Pencadangan atau pemulihan data simpanan %1$s masih berlangsung. Mainkan menunggu hingga selesai.</string>
+     <string name="err_pack_busy">Ekspor atau impor paket %1$s masih berlangsung. Mainkan menunggu hingga selesai.</string>
+     <string name="err_no_app_can_open">Tidak ada aplikasi yang dapat membuka %1$s</string>
+-    <string name="settings_adb_control_warning">Jika aktif, adb dan aplikasi lain di ponsel ini dapat menambahkan game, memulai persiapan, serta menginstal atau memilih driver GPU melalui peluncur Asterwake tanpa meminta izin Anda. Driver GPU adalah kode yang berjalan di dalam game. Aktifkan hanya saat menggunakan adb lalu nonaktifkan kembali.</string>
++    <string name="settings_adb_control_warning">Jika aktif, adb dan aplikasi lain di ponsel ini dapat menambahkan game, memulai persiapan, serta menginstal atau memilih driver GPU melalui peluncur Wescomplie tanpa meminta izin Anda. Driver GPU adalah kode yang berjalan di dalam game. Aktifkan hanya saat menggunakan adb lalu nonaktifkan kembali.</string>
+     <string name="home_pick_dump_folder_again">Pilih kembali folder dump %1$s</string>
+     <string name="err_no_game_in_folder">%1$s tidak berisi main.npdm (base/exefs/, updates/&lt;versi&gt;/exefs/ atau exefs/), file .nup, maupun folder game. Pilih folder game, file .nup, atau folder yang berisi kumpulan game Anda.</string>
+     <string name="err_nup_rename">%1$s: ganti nama agar diakhiri dengan \".nup\" atau \".nsp\" (huruf kecil). Game dan alat hanya membaca nama tersebut.</string>
+@@ -751,7 +751,7 @@
+     <string name="game_no_zip_assets">%1$s: tidak ada file .zip dalam rilisnya</string>
+     <string name="game_not_installed_reason">Tidak diinstal: %1$s</string>
+     <string name="game_installed_and_picked">%1$s diinstal dan dipilih</string>
+-    <string name="settings_banana_native_version">Asterwake %1$s</string>
++    <string name="settings_banana_native_version">Wescomplie %1$s</string>
+     <string name="settings_version_is_available">Versi %1$s tersedia</string>
+     <string name="settings_you_have_install_over">Versi Anda %1$s. Instal langsung di atasnya untuk mempertahankan data simpanan, paket, dan setelan.</string>
+     <string name="settings_apk_size_from">%1$s · %2$s · dari %3$s</string>
+@@ -1210,7 +1210,7 @@
+     <string name="prepare_simulated">" (simulasi)"</string>
+     <string name="prepare_starting">Memulai…</string>
+     <string name="prepare_name_is_ready_title">%1$s siap dimainkan</string>
+-    <string name="prepare_open_and_tap_play">Buka Asterwake dan ketuk Mainkan.</string>
++    <string name="prepare_open_and_tap_play">Buka Wescomplie dan ketuk Mainkan.</string>
+     <string name="prepare_waiting_name">Menunggu: %1$s</string>
+     <string name="prepare_could_not_prepare_name">Gagal menyiapkan %1$s</string>
+     <string name="prepare_paused_name">Dijeda: %1$s</string>
+@@ -1245,7 +1245,7 @@
+     <string name="game_by_touch_swipe_or_back">. Dengan sentuhan: geser ke dalam dari tepi kanan atau ketuk Kembali</string>
+     <string name="prepare_copying_progress">Menyalin %1$s: %2$s dari %3$s GiB (%4$d %%)\n%5$s\n\nBiarkan aplikasi terbuka. Salinan disimpan di penyimpanan aplikasi sehingga tidak perlu akses ke semua file.</string>
+     <string name="game_aspect_native_laid_out">" (asli: kamera dan menu ditata untuk %1$s)"</string>
+-    <string name="game_hold60_text">Nonaktif: game turun ke 30 fps jika tidak mampu mempertahankan 60, seperti di konsol. Aktif: game selalu dalam mode 60 fps dan Asterwake tidak menahan frame sehingga tidak turun ke 30. Laju frame kurang stabil dan game sedikit melambat di bawah 60. Hanya untuk batas 60 fps</string>
++    <string name="game_hold60_text">Nonaktif: game turun ke 30 fps jika tidak mampu mempertahankan 60, seperti di konsol. Aktif: game selalu dalam mode 60 fps dan Wescomplie tidak menahan frame sehingga tidak turun ke 30. Laju frame kurang stabil dan game sedikit melambat di bawah 60. Hanya untuk batas 60 fps</string>
+     <string name="game_present_only_note">Eksperimental untuk game ini: batas hanya mengatur frekuensi tampilan gambar, bukan game itu sendiri. Bug mungkin terjadi, misalnya game berjalan lebih lambat atau lebih cepat.</string>
+     <string name="prepare_save_default_earlier">" (default: data simpanan versi sebelumnya di samping game. Saat dimulai lagi, game menyalinnya ke penyimpanan aplikasi, %1$s, dan menggunakannya dari sana. Folder ini tidak pernah diubah)"</string>
+     <string name="prepare_save_default_in_app_copied">" (default: di penyimpanan aplikasi, disalin dari %1$s yang tetap utuh)."</string>
+@@ -1670,7 +1670,7 @@
+     <string name="npu_first">Sebelum game pertama</string>
+     <string name="npu_refused">Jika sesi DSP ditolak</string>
+     <string name="npu_kit_auto">Membuka Thor NPU Kit terverifikasi saat diperlukan. Setelah perangkat dimulai ulang, konfirmasikan aktivasi di Kit.</string>
+-    <string name="npu_missing">Asterwake tidak dapat memverifikasi salinan %1$s ini. Unduh rilis resmi (0.10.0 atau lebih baru) dari GitHub.</string>
++    <string name="npu_missing">Wescomplie tidak dapat memverifikasi salinan %1$s ini. Unduh rilis resmi (0.10.0 atau lebih baru) dari GitHub.</string>
+     <string name="npu_confirm">Android menyembunyikan status DSP. Konfirmasikan hanya jika perangkat menampilkan “NPU on” sejak terakhir dimulai ulang. Pilihan yang salah dapat membuat perangkat dimulai ulang.</string>
+     <string name="npu_stopped">DSP berhenti.</string>
+     <string name="npu_local">Hanya bawaan</string>
+@@ -1679,19 +1679,19 @@
+     <string name="npu_get">Dapatkan Kit</string>
+     <string name="npu_open">Buka Kit</string>
+     <string name="npu_absent">NPU perlu disiapkan\n\nUntuk menggunakan NPU di perangkat ini, instal %1$s 0.10.0 atau lebih baru dari GitHub. Aplikasi ini opsional.</string>
+-    <string name="npu_switch">%1$s sudah terinstal. Jalankan pemeriksaannya, lalu pilih “Switch on”. Konfirmasikan di Asterwake hanya setelah Kit menampilkan “NPU on”.</string>
++    <string name="npu_switch">%1$s sudah terinstal. Jalankan pemeriksaannya, lalu pilih “Switch on”. Konfirmasikan di Wescomplie hanya setelah Kit menampilkan “NPU on”.</string>
+     <string name="npu_warning">Simpan game terlebih dahulu. Mengaktifkan NPU dapat membuat perangkat dimulai ulang.</string>
+     <string name="npu_graphics">Pustaka DSP Qualcomm dimuat. Game masih perlu memverifikasi akses.</string>
+     <string name="npu_picture_check">Pilih fitur di %1$s. Untuk pembuatan frame, periksa pemrosesan gerakan di panel dalam game.</string>
+     <string name="npu_enable">Gunakan NPU untuk game ini</string>
+-    <string name="npu_enable_note">Saat game dimulai, Asterwake meminta akses NPU untuk tugas yang didukung. Setelan tetap tersimpan saat dinonaktifkan.</string>
++    <string name="npu_enable_note">Saat game dimulai, Wescomplie meminta akses NPU untuk tugas yang didukung. Setelan tetap tersimpan saat dinonaktifkan.</string>
+     <string name="npu_test">Penyiapan dan pengujian NPU</string>
+-    <string name="npu_builtin">Asterwake langsung menggunakan akselerator yang tersedia. Periksa dukungan atau pilih aplikasi pendamping untuk semua game.</string>
++    <string name="npu_builtin">Wescomplie langsung menggunakan akselerator yang tersedia. Periksa dukungan atau pilih aplikasi pendamping untuk semua game.</string>
+     <string name="npu_result">%1$d dari %2$d driver NNAPI lolos uji penjumlahan</string>
+-    <string name="npu_test_failed">Asterwake tidak dapat memeriksa driver akselerator Android.</string>
++    <string name="npu_test_failed">Wescomplie tidak dapat memeriksa driver akselerator Android.</string>
+     <string name="npu_no_driver">Driver NNAPI khusus tidak ditemukan. Runtime lain mungkin masih dapat digunakan.</string>
+     <string name="npu_test_guard">Android tidak dapat memastikan NPU aktif. Pengujian dijeda. Pilih aplikasi pendamping yang kompatibel atau lanjutkan bermain dengan CPU dan GPU.</string>
+-    <string name="npu_included">Asterwake menyertakan %1$s 0.10.0 sebagai aplikasi terpisah. Jika diminta, izinkan instalasi dari Asterwake lalu setujui di Android. Izin dapat dicabut setelahnya.</string>
++    <string name="npu_included">Wescomplie menyertakan %1$s 0.10.0 sebagai aplikasi terpisah. Jika diminta, izinkan instalasi dari Wescomplie lalu setujui di Android. Izin dapat dicabut setelahnya.</string>
+     <string name="npu_risk">Kit memerlukan akses root dan perlindungan sistem yang lebih rendah. Lanjutkan hanya jika Check berhasil. Setelah aktivasi, jalankan Self-test dan Check QNN.</string>
+     <string name="npu_support_note">Instal dukungan NPU opsional (%1$s) sekali untuk semua game. Anda bisa terus bermain dengan GPU.</string>
+     <string name="npu_support_invalid">Asterwake NPU tidak dapat diverifikasi. Anda bisa terus bermain dengan GPU.</string>
+diff --git a/android/app/src/main/res/values-it/strings.xml b/android/app/src/main/res/values-it/strings.xml
+index 90e3264..926c129 100644
+--- a/android/app/src/main/res/values-it/strings.xml
++++ b/android/app/src/main/res/values-it/strings.xml
+@@ -262,7 +262,7 @@
+     <string name="settings_theme">Tema</string>
+     <string name="settings_this_launcher_cannot_pin_shortcuts">Questo launcher non può fissare collegamenti.</string>
+     <string name="settings_this_release_has_no_notes">Questa versione non ha note.</string>
+-    <string name="settings_to_install_the_update_allow">Per installare l\'aggiornamento, consenti a Asterwake di installare app («Installa app sconosciute»), poi torna qui.</string>
++    <string name="settings_to_install_the_update_allow">Per installare l\'aggiornamento, consenti a Wescomplie di installare app («Installa app sconosciute»), poi torna qui.</string>
+     <string name="settings_ui_sounds">Suoni dell\'interfaccia</string>
+     <string name="settings_update">Aggiornamento</string>
+     <string name="settings_updates">Aggiornamenti</string>
+@@ -608,7 +608,7 @@
+     <string name="err_save_busy">Un backup o un ripristino del salvataggio di %1$s è ancora in corso: «Gioca» lo aspetta.</string>
+     <string name="err_pack_busy">Un\'esportazione o un\'importazione del pacchetto di %1$s è ancora in corso: «Gioca» la aspetta.</string>
+     <string name="err_no_app_can_open">Nessuna app può aprire %1$s</string>
+-    <string name="settings_adb_control_warning">Finché è attivo, adb e qualsiasi altra app su questo telefono possono aggiungere giochi, avviare Prepara e installare o scegliere un driver GPU tramite il launcher di Asterwake, senza chiederti nulla. Un driver GPU è codice che viene eseguito dentro il gioco. Attivalo solo mentre usi adb, poi disattivalo di nuovo.</string>
++    <string name="settings_adb_control_warning">Finché è attivo, adb e qualsiasi altra app su questo telefono possono aggiungere giochi, avviare Prepara e installare o scegliere un driver GPU tramite il launcher di Wescomplie, senza chiederti nulla. Un driver GPU è codice che viene eseguito dentro il gioco. Attivalo solo mentre usi adb, poi disattivalo di nuovo.</string>
+     <string name="home_pick_dump_folder_again">Scegli di nuovo la cartella di dump di %1$s</string>
+     <string name="err_no_game_in_folder">In %1$s non ci sono main.npdm (base/exefs/, updates/&lt;version&gt;/exefs/ o exefs/), né file .nup, né cartella di gioco. Scegli la cartella del gioco stesso, il suo file .nup o la cartella che contiene i tuoi giochi.</string>
+     <string name="err_nup_rename">%1$s: rinominalo in modo che il nome termini con \".nup\" o \".nsp\" (minuscolo); il gioco e gli strumenti leggono solo quel nome.</string>
+@@ -725,7 +725,7 @@
+     <string name="game_no_zip_assets">%1$s: nessun asset .zip nelle sue release</string>
+     <string name="game_not_installed_reason">Non installato: %1$s</string>
+     <string name="game_installed_and_picked">%1$s installato e scelto</string>
+-    <string name="settings_banana_native_version">Asterwake %1$s</string>
++    <string name="settings_banana_native_version">Wescomplie %1$s</string>
+     <string name="settings_version_is_available">La versione %1$s è disponibile</string>
+     <string name="settings_you_have_install_over">Hai %1$s. Installa sopra: salvataggi, pacchetti e impostazioni vengono mantenuti.</string>
+     <string name="settings_apk_size_from">%1$s · %2$s · da %3$s</string>
+@@ -1192,7 +1192,7 @@
+     <string name="prepare_simulated">" (simulato)"</string>
+     <string name="prepare_starting">Avvio…</string>
+     <string name="prepare_name_is_ready_title">%1$s è pronto per giocare</string>
+-    <string name="prepare_open_and_tap_play">Apri Asterwake e tocca Gioca.</string>
++    <string name="prepare_open_and_tap_play">Apri Wescomplie e tocca Gioca.</string>
+     <string name="prepare_waiting_name">In attesa: %1$s</string>
+     <string name="prepare_could_not_prepare_name">Impossibile preparare %1$s</string>
+     <string name="prepare_paused_name">In pausa: %1$s</string>
+@@ -1227,7 +1227,7 @@
+     <string name="game_by_touch_swipe_or_back">. Con il tocco: scorri dal bordo destro, oppure Indietro</string>
+     <string name="prepare_copying_progress">Copia di %1$s: %2$s di %3$s GiB (%4$d %%)\n%5$s\n\nTieni aperta l\'app. La copia va nell\'archiviazione propria dell\'app, quindi non richiede l\'accesso a tutti i file.</string>
+     <string name="game_aspect_native_laid_out">" (nativo: camere e menu impostati per %1$s)"</string>
+-    <string name="game_hold60_text">No: il gioco scende a 30 fps quando non riesce a mantenere i 60, come su console. Sì: il gioco usa sempre la sua modalità a 60 fps e Asterwake non trattiene fotogrammi, quindi non scende mai a 30; il frame rate è meno regolare e il gioco va un po\' più lento sotto i 60. Solo con il limite a 60 fps</string>
++    <string name="game_hold60_text">No: il gioco scende a 30 fps quando non riesce a mantenere i 60, come su console. Sì: il gioco usa sempre la sua modalità a 60 fps e Wescomplie non trattiene fotogrammi, quindi non scende mai a 30; il frame rate è meno regolare e il gioco va un po\' più lento sotto i 60. Solo con il limite a 60 fps</string>
+     <string name="game_present_only_note">Sperimentale per questo gioco: il limite regola solo la frequenza con cui l\'immagine viene mostrata, non il gioco stesso. Aspettati dei bug (per esempio il gioco più lento o più veloce).</string>
+     <string name="prepare_save_default_earlier">" (predefinito: il tuo salvataggio di una versione precedente, accanto al gioco. Il prossimo avvio del gioco lo copia nell'archiviazione dell'app, %1$s, e lo usa da lì; questa cartella non viene mai modificata)"</string>
+     <string name="prepare_save_default_in_app_copied">" (predefinito: nell'archiviazione dell'app; copiato da %1$s, che resta com'era)."</string>
+@@ -1662,12 +1662,12 @@
+     <string name="nx_manage">Gestisci archivio NX…</string>
+     <string name="nx_pick">Scegli un archivio NX…</string>
+     <string name="nx_convert_action">Converti in NX su questo dispositivo</string>
+-    <string name="nx_convert_confirm">Asterwake creerà una copia NX e la userà dopo la verifica. Conserva il NUP originale per poterlo riutilizzare in qualsiasi momento. Lascia aperta l’app e libera spazio per i file temporanei.</string>
+-    <string name="nx_convert_running">Conversione dei dati di gioco… Tieni Asterwake aperto.</string>
++    <string name="nx_convert_confirm">Wescomplie creerà una copia NX e la userà dopo la verifica. Conserva il NUP originale per poterlo riutilizzare in qualsiasi momento. Lascia aperta l’app e libera spazio per i file temporanei.</string>
++    <string name="nx_convert_running">Conversione dei dati di gioco… Tieni Wescomplie aperto.</string>
+     <string name="nx_convert_space">Lascia spazio sufficiente per l’archivio convertito e i file temporanei.</string>
+     <string name="nx_convert_failed">La conversione in NX non è stata completata.</string>
+     <string name="nx_remove_action">Rimuovi selezione NX</string>
+-    <string name="nx_remove_confirm">Usa i file originali del gioco e rimuovi la copia NX creata da Asterwake. Un archivio scelto nel selettore resta nella sua posizione.</string>
++    <string name="nx_remove_confirm">Usa i file originali del gioco e rimuovi la copia NX creata da Wescomplie. Un archivio scelto nel selettore resta nella sua posizione.</string>
+     <string name="nx_checking">Verifica dell’archivio NX in corso…</string>
+     <string name="nx_pick_again">Seleziona di nuovo l’archivio NX corrispondente nelle impostazioni di archiviazione del gioco.</string>
+     <string name="nx_single_program">Al momento è possibile giocare da un archivio NX solo con pacchetti che contengono un unico programma.</string>
+@@ -1687,28 +1687,28 @@
+     <string name="npu_first">Prima del primo gioco</string>
+     <string name="npu_refused">Se la sessione DSP viene negata</string>
+     <string name="npu_kit_auto">Apre Thor NPU Kit verificato quando serve. Conferma l’attivazione nel Kit dopo il riavvio.</string>
+-    <string name="npu_missing">Asterwake non può verificare questa copia di %1$s. Scarica la versione ufficiale 0.10.0 o successiva da GitHub.</string>
++    <string name="npu_missing">Wescomplie non può verificare questa copia di %1$s. Scarica la versione ufficiale 0.10.0 o successiva da GitHub.</string>
+     <string name="npu_confirm">Android nasconde lo stato del DSP. Conferma solo se il dispositivo mostra “NPU on” dopo l’ultimo riavvio. Un errore può riavviare il dispositivo.</string>
+     <string name="npu_stopped">Il DSP è fermo.</string>
+-    <string name="npu_local">Solo Asterwake</string>
++    <string name="npu_local">Solo Wescomplie</string>
+     <string name="npu_other">Altra app…</string>
+     <string name="npu_trusted">Scegli un’app NPU affidabile</string>
+     <string name="npu_get">Scarica Kit</string>
+     <string name="npu_open">Apri Kit</string>
+     <string name="npu_absent">Configurazione NPU necessaria\n\nPer questo dispositivo installa %1$s 0.10.0 o successiva da GitHub. L’app è facoltativa.</string>
+-    <string name="npu_switch">%1$s è installato. Esegui il controllo e scegli «Switch on». Conferma in Asterwake solo quando il Kit mostra «NPU on».</string>
++    <string name="npu_switch">%1$s è installato. Esegui il controllo e scegli «Switch on». Conferma in Wescomplie solo quando il Kit mostra «NPU on».</string>
+     <string name="npu_warning">Prima salva la partita. Attivare la NPU può riavviare il dispositivo.</string>
+     <string name="npu_graphics">Libreria DSP Qualcomm caricata. Il gioco deve ancora verificare l’accesso.</string>
+     <string name="npu_picture_check">Scegli una funzione in %1$s. Per la generazione dei fotogrammi, verifica come viene elaborato il movimento nel pannello di gioco.</string>
+     <string name="npu_enable">Usa la NPU per questo gioco</string>
+-    <string name="npu_enable_note">All’avvio Asterwake richiede l’accesso alla NPU per le attività supportate. Disattivando questa opzione le impostazioni restano salvate.</string>
++    <string name="npu_enable_note">All’avvio Wescomplie richiede l’accesso alla NPU per le attività supportate. Disattivando questa opzione le impostazioni restano salvate.</string>
+     <string name="npu_test">Configura e prova la NPU</string>
+-    <string name="npu_builtin">Asterwake usa direttamente gli acceleratori disponibili. Verifica il supporto o scegli un’app per tutti i giochi.</string>
++    <string name="npu_builtin">Wescomplie usa direttamente gli acceleratori disponibili. Verifica il supporto o scegli un’app per tutti i giochi.</string>
+     <string name="npu_result">Driver NNAPI che hanno superato il test di addizione — %1$d su %2$d</string>
+-    <string name="npu_test_failed">Asterwake non ha potuto verificare i driver degli acceleratori Android.</string>
++    <string name="npu_test_failed">Wescomplie non ha potuto verificare i driver degli acceleratori Android.</string>
+     <string name="npu_no_driver">Nessun driver NNAPI dedicato rilevato. Altri ambienti potrebbero funzionare.</string>
+     <string name="npu_test_guard">Android non conferma l’attivazione della NPU. Test sospesi. Scegli un’app compatibile o continua con CPU e GPU.</string>
+-    <string name="npu_included">Asterwake include %1$s 0.10.0 come app separata. Se richiesto, consenti le installazioni da Asterwake e conferma in Android. Puoi revocare il permesso dopo.</string>
++    <string name="npu_included">Wescomplie include %1$s 0.10.0 come app separata. Se richiesto, consenti le installazioni da Wescomplie e conferma in Android. Puoi revocare il permesso dopo.</string>
+     <string name="npu_risk">Il Kit richiede accesso root e protezione di sistema ridotta. Procedi solo se Check riesce. Dopo l’attivazione esegui Self-test e Check QNN.</string>
+     <string name="npu_support_note">Installa il supporto NPU facoltativo (%1$s) una sola volta per tutti i giochi. Puoi continuare a giocare con la GPU.</string>
+     <string name="npu_support_invalid">Impossibile verificare Asterwake NPU. Puoi continuare a giocare con la GPU.</string>
+diff --git a/android/app/src/main/res/values-ja/strings.xml b/android/app/src/main/res/values-ja/strings.xml
+index 2c1d050..719ed0a 100644
+--- a/android/app/src/main/res/values-ja/strings.xml
++++ b/android/app/src/main/res/values-ja/strings.xml
+@@ -260,7 +260,7 @@
+     <string name="settings_theme">テーマ</string>
+     <string name="settings_this_launcher_cannot_pin_shortcuts">このランチャーではショートカットを固定できません。</string>
+     <string name="settings_this_release_has_no_notes">このリリースにノートはありません。</string>
+-    <string name="settings_to_install_the_update_allow">更新をインストールするには、Asterwakeにアプリのインストールを許可してから戻ってください（「不明なアプリのインストール」）。</string>
++    <string name="settings_to_install_the_update_allow">更新をインストールするには、Wescomplieにアプリのインストールを許可してから戻ってください（「不明なアプリのインストール」）。</string>
+     <string name="settings_ui_sounds">操作音</string>
+     <string name="settings_update">更新</string>
+     <string name="settings_updates">更新情報</string>
+@@ -518,12 +518,12 @@
+     <string name="nx_manage">NXアーカイブを管理…</string>
+     <string name="nx_pick">NXアーカイブを選択…</string>
+     <string name="nx_convert_action">この端末でNXに変換</string>
+-    <string name="nx_convert_confirm">AsterwakeがNXのコピーを作成し、検証後にこのゲームの読み込み元を切り替えます。いつでも戻せるよう元のNUPを保管してください。一時ファイル用の空き容量を確保し、アプリを開いたままにしてください。</string>
+-    <string name="nx_convert_running">ゲームデータを変換しています… Asterwakeを開いたままにしてください。</string>
++    <string name="nx_convert_confirm">WescomplieがNXのコピーを作成し、検証後にこのゲームの読み込み元を切り替えます。いつでも戻せるよう元のNUPを保管してください。一時ファイル用の空き容量を確保し、アプリを開いたままにしてください。</string>
++    <string name="nx_convert_running">ゲームデータを変換しています… Wescomplieを開いたままにしてください。</string>
+     <string name="nx_convert_space">変換後のアーカイブと一時ファイル用に十分な空き容量を確保してください。</string>
+     <string name="nx_convert_failed">NXへの変換が完了しませんでした。</string>
+     <string name="nx_remove_action">NXの選択を解除</string>
+-    <string name="nx_remove_confirm">元のゲームファイルを使用し、Asterwakeが作成したNXのコピーを削除します。ファイル選択画面で選んだアーカイブは元の場所に残ります。</string>
++    <string name="nx_remove_confirm">元のゲームファイルを使用し、Wescomplieが作成したNXのコピーを削除します。ファイル選択画面で選んだアーカイブは元の場所に残ります。</string>
+     <string name="nx_checking">NXアーカイブを確認しています…</string>
+     <string name="nx_pick_again">ゲームのストレージ設定で対応するNXアーカイブを選び直してください。</string>
+     <string name="nx_single_program">現在、NXでプレイできるのは単一プログラムのパックのみです。</string>
+@@ -638,7 +638,7 @@
+     <string name="err_save_busy">%1$sのセーブのバックアップまたは復元中です。完了後にプレイできます。</string>
+     <string name="err_pack_busy">%1$sのパックのエクスポートまたはインポート中です。完了後にプレイできます。</string>
+     <string name="err_no_app_can_open">%1$sを開けるアプリがありません</string>
+-    <string name="settings_adb_control_warning">オンにすると、adbやこの端末の他のアプリが確認なしでAsterwakeのランチャーからゲームの追加、準備の開始、GPUドライバのインストールや選択を行えます。GPUドライバはゲーム内で動作するコードです。adbを使用する間だけオンにし、使用後はオフにしてください。</string>
++    <string name="settings_adb_control_warning">オンにすると、adbやこの端末の他のアプリが確認なしでWescomplieのランチャーからゲームの追加、準備の開始、GPUドライバのインストールや選択を行えます。GPUドライバはゲーム内で動作するコードです。adbを使用する間だけオンにし、使用後はオフにしてください。</string>
+     <string name="home_pick_dump_folder_again">%1$sのダンプフォルダを選び直してください</string>
+     <string name="err_no_game_in_folder">%1$sにはmain.npdm（base/exefs/、updates/&lt;version&gt;/exefs/またはexefs/）、.nupファイル、ゲームフォルダのいずれもありません。ゲーム自体のフォルダ、.nupファイル、またはゲームをまとめたフォルダを選択してください。</string>
+     <string name="err_nup_rename">%1$s：ファイル名の末尾を小文字の「.nup」または「.nsp」に変更してください。ゲームとツールはこの名前でのみ読み込めます。</string>
+@@ -751,7 +751,7 @@
+     <string name="game_no_zip_assets">%1$s：リリースに.zipファイルがありません</string>
+     <string name="game_not_installed_reason">インストールできませんでした：%1$s</string>
+     <string name="game_installed_and_picked">%1$sをインストールして選択しました</string>
+-    <string name="settings_banana_native_version">Asterwake %1$s</string>
++    <string name="settings_banana_native_version">Wescomplie %1$s</string>
+     <string name="settings_version_is_available">バージョン%1$sを利用できます</string>
+     <string name="settings_you_have_install_over">現在は%1$sです。上書きインストールしてもセーブ、パック、設定は保持されます。</string>
+     <string name="settings_apk_size_from">%1$s · %2$s · 提供元 %3$s</string>
+@@ -1210,7 +1210,7 @@
+     <string name="prepare_simulated">" （シミュレーション）"</string>
+     <string name="prepare_starting">起動しています…</string>
+     <string name="prepare_name_is_ready_title">%1$sをプレイできます</string>
+-    <string name="prepare_open_and_tap_play">Asterwakeを開いて「プレイ」をタップしてください。</string>
++    <string name="prepare_open_and_tap_play">Wescomplieを開いて「プレイ」をタップしてください。</string>
+     <string name="prepare_waiting_name">待機中：%1$s</string>
+     <string name="prepare_could_not_prepare_name">%1$sを準備できませんでした</string>
+     <string name="prepare_paused_name">一時停止中：%1$s</string>
+@@ -1245,7 +1245,7 @@
+     <string name="game_by_touch_swipe_or_back">。タッチ操作：右端から内側にスワイプするか、戻るボタンを押します</string>
+     <string name="prepare_copying_progress">%1$sをコピーしています：%2$s / %3$s GiB（%4$d %%）\n%5$s\n\nアプリを開いたままにしてください。アプリのストレージにコピーするため「すべてのファイルへのアクセス」は不要です。</string>
+     <string name="game_aspect_native_laid_out">" （ネイティブ：カメラとメニューは%1$s用の配置）"</string>
+-    <string name="game_hold60_text">オフ：実機と同様、60 fpsを維持できない場合は30 fpsに落とします。オン：常に60 fpsモードで動作し、Asterwakeがフレームを保持しないため30 fpsに切り替わりません。フレーム間隔が不均一になり、60 fps未満ではゲームが少し遅くなります。上限60 fpsの場合のみ有効です</string>
++    <string name="game_hold60_text">オフ：実機と同様、60 fpsを維持できない場合は30 fpsに落とします。オン：常に60 fpsモードで動作し、Wescomplieがフレームを保持しないため30 fpsに切り替わりません。フレーム間隔が不均一になり、60 fps未満ではゲームが少し遅くなります。上限60 fpsの場合のみ有効です</string>
+     <string name="game_present_only_note">このゲームでは試験的な機能です。上限は映像の表示頻度のみに適用され、ゲーム自体には適用されません。ゲームが遅くなったり速くなったりするなどの不具合が予想されます。</string>
+     <string name="prepare_save_default_earlier">" （デフォルト：ゲームと同じ場所にある旧バージョンのセーブ。次回起動時にアプリのストレージ%1$sにコピーし、そこから使用します。このフォルダは変更されません）"</string>
+     <string name="prepare_save_default_in_app_copied">" （デフォルト：アプリのストレージ内。コピー元の%1$sはそのまま残ります）。"</string>
+@@ -1679,19 +1679,19 @@
+     <string name="npu_get">Kit を入手</string>
+     <string name="npu_open">Kit を開く</string>
+     <string name="npu_absent">NPU の設定が必要です\n\nこの端末で NPU を使うには GitHub から %1$s 0.10.0 以降をインストールしてください。アプリの追加は任意です。</string>
+-    <string name="npu_switch">%1$s はインストール済みです。チェックを実行し、「Switch on」を選択してください。Kit で「NPU on」と表示されてから Asterwake で確認してください。</string>
++    <string name="npu_switch">%1$s はインストール済みです。チェックを実行し、「Switch on」を選択してください。Kit で「NPU on」と表示されてから Wescomplie で確認してください。</string>
+     <string name="npu_warning">先にゲームを保存してください。NPU をオンにすると端末が再起動する場合があります。</string>
+     <string name="npu_graphics">Qualcomm の DSP ライブラリを読み込みました。ゲーム内でアクセスの確認が必要です。</string>
+     <string name="npu_picture_check">%1$sで機能を選択してください。フレーム生成時はゲーム内パネルで動きの処理を確認できます。</string>
+     <string name="npu_enable">このゲームで NPU を使用</string>
+     <string name="npu_enable_note">起動時に対応する処理で NPU の使用をリクエストします。オフにしても設定は保持されます。</string>
+     <string name="npu_test">NPU の設定とテスト</string>
+-    <string name="npu_builtin">Asterwake は利用可能なアクセラレータを直接使用します。対応状況を確認するか、全ゲーム共通の補助アプリを選択してください。</string>
++    <string name="npu_builtin">Wescomplie は利用可能なアクセラレータを直接使用します。対応状況を確認するか、全ゲーム共通の補助アプリを選択してください。</string>
+     <string name="npu_result">加算テストに合格した NNAPI ドライバは %2$d 件中 %1$d 件です</string>
+     <string name="npu_test_failed">Android のアクセラレータドライバを確認できませんでした。</string>
+     <string name="npu_no_driver">専用の NNAPI ドライバが見つかりません。他のランタイムは使用できる可能性があります。</string>
+     <string name="npu_test_guard">Android で NPU がオンか確認できないためテストを一時停止しました。対応する補助アプリを選ぶか、CPU と GPU でプレイを続けてください。</string>
+-    <string name="npu_included">Asterwake には別アプリとして %1$s 0.10.0 が含まれます。求められたら Asterwake からのインストールを許可し、Android で承認してください。権限は後で取り消せます。</string>
++    <string name="npu_included">Wescomplie には別アプリとして %1$s 0.10.0 が含まれます。求められたら Wescomplie からのインストールを許可し、Android で承認してください。権限は後で取り消せます。</string>
+     <string name="npu_risk">Kit には root 権限とシステム保護の緩和が必要です。Check に合格した場合のみ進み、有効化後に Self-test と Check QNN を実行してください。</string>
+     <string name="npu_support_note">オプションの NPU サポート（%1$s）を一度インストールすると、すべてのゲームで使えます。GPU でも引き続きプレイできます。</string>
+     <string name="npu_support_invalid">Asterwake NPU を確認できませんでした。GPU で引き続きプレイできます。</string>
+diff --git a/android/app/src/main/res/values-ko/strings.xml b/android/app/src/main/res/values-ko/strings.xml
+index 8ec31cb..17899b9 100644
+--- a/android/app/src/main/res/values-ko/strings.xml
++++ b/android/app/src/main/res/values-ko/strings.xml
+@@ -260,7 +260,7 @@
+     <string name="settings_theme">테마</string>
+     <string name="settings_this_launcher_cannot_pin_shortcuts">이 런처는 바로가기를 고정할 수 없어요.</string>
+     <string name="settings_this_release_has_no_notes">이 릴리스에는 노트가 없어요.</string>
+-    <string name="settings_to_install_the_update_allow">업데이트를 설치하려면 Asterwake에 앱 설치 권한(\"출처를 알 수 없는 앱 설치\")을 허용한 뒤 다시 돌아와 주세요.</string>
++    <string name="settings_to_install_the_update_allow">업데이트를 설치하려면 Wescomplie에 앱 설치 권한(\"출처를 알 수 없는 앱 설치\")을 허용한 뒤 다시 돌아와 주세요.</string>
+     <string name="settings_ui_sounds">UI 사운드</string>
+     <string name="settings_update">업데이트</string>
+     <string name="settings_updates">업데이트</string>
+@@ -604,7 +604,7 @@
+     <string name="err_save_busy">%1$s의 세이브 백업 또는 복원이 아직 진행 중이에요. 끝나면 플레이가 시작돼요.</string>
+     <string name="err_pack_busy">%1$s 팩의 내보내기 또는 가져오기가 아직 진행 중이에요. 끝나면 플레이가 시작돼요.</string>
+     <string name="err_no_app_can_open">%1$s을(를) 열 수 있는 앱이 없어요</string>
+-    <string name="settings_adb_control_warning">켜져 있는 동안에는 adb와 이 휴대폰의 다른 앱이 묻지 않고 Asterwake 런처를 통해 게임을 추가하고, 준비를 시작하고, GPU 드라이버를 설치하거나 선택할 수 있어요. GPU 드라이버는 게임 안에서 실행되는 코드예요. adb를 사용할 때만 켜고, 다 쓰면 다시 끄세요.</string>
++    <string name="settings_adb_control_warning">켜져 있는 동안에는 adb와 이 휴대폰의 다른 앱이 묻지 않고 Wescomplie 런처를 통해 게임을 추가하고, 준비를 시작하고, GPU 드라이버를 설치하거나 선택할 수 있어요. GPU 드라이버는 게임 안에서 실행되는 코드예요. adb를 사용할 때만 켜고, 다 쓰면 다시 끄세요.</string>
+     <string name="home_pick_dump_folder_again">%1$s의 덤프 폴더를 다시 선택하세요</string>
+     <string name="err_no_game_in_folder">%1$s 안에 main.npdm(base/exefs/, updates/&lt;version&gt;/exefs/ 또는 exefs/), .nup 파일, 게임 폴더가 없어요. 게임 자체 폴더, .nup 파일, 또는 게임들이 들어 있는 폴더를 선택하세요.</string>
+     <string name="err_nup_rename">%1$s: 이름이 \".nup\" 또는 \".nsp\"(소문자)로 끝나도록 바꿔 주세요. 게임과 도구는 그 이름만 읽어요.</string>
+@@ -717,7 +717,7 @@
+     <string name="game_no_zip_assets">%1$s: 릴리스에 .zip 파일이 없어요</string>
+     <string name="game_not_installed_reason">설치 안 됨: %1$s</string>
+     <string name="game_installed_and_picked">%1$s 설치 및 선택됨</string>
+-    <string name="settings_banana_native_version">Asterwake %1$s</string>
++    <string name="settings_banana_native_version">Wescomplie %1$s</string>
+     <string name="settings_version_is_available">%1$s 버전을 사용할 수 있어요</string>
+     <string name="settings_you_have_install_over">현재 %1$s 버전이에요. 덮어서 설치해도 세이브, 팩, 설정은 유지돼요.</string>
+     <string name="settings_apk_size_from">%1$s · %2$s · 출처: %3$s</string>
+@@ -1176,7 +1176,7 @@
+     <string name="prepare_simulated">" (시뮬레이션)"</string>
+     <string name="prepare_starting">시작하는 중…</string>
+     <string name="prepare_name_is_ready_title">%1$s 플레이 준비 완료</string>
+-    <string name="prepare_open_and_tap_play">Asterwake를 열고 플레이를 탭하세요.</string>
++    <string name="prepare_open_and_tap_play">Wescomplie를 열고 플레이를 탭하세요.</string>
+     <string name="prepare_waiting_name">대기 중: %1$s</string>
+     <string name="prepare_could_not_prepare_name">%1$s을(를) 준비하지 못했어요</string>
+     <string name="prepare_paused_name">일시 정지됨: %1$s</string>
+@@ -1211,7 +1211,7 @@
+     <string name="game_by_touch_swipe_or_back">. 터치: 오른쪽 가장자리에서 안쪽으로 스와이프하거나 뒤로</string>
+     <string name="prepare_copying_progress">%1$s 복사 중: %3$s GiB 중 %2$s GiB (%4$d %%)\n%5$s\n\n앱을 열어 두세요. 앱 자체 저장 공간으로 복사하므로 모든 파일 액세스 권한이 필요 없어요.</string>
+     <string name="game_aspect_native_laid_out">" (네이티브: 카메라와 메뉴가 %1$s에 맞춰 배치됨)"</string>
+-    <string name="game_hold60_text">끔: 본체처럼 60fps를 유지하지 못하면 30fps로 떨어져요. 켬: 게임이 항상 60fps 모드로 실행되고 Asterwake가 프레임을 유지하지 않아서 30으로 떨어지지 않아요. 대신 60 미만일 때는 프레임 레이트가 덜 균일하고 게임이 조금 느려져요. 60fps 제한일 때만 사용 가능</string>
++    <string name="game_hold60_text">끔: 본체처럼 60fps를 유지하지 못하면 30fps로 떨어져요. 켬: 게임이 항상 60fps 모드로 실행되고 Wescomplie가 프레임을 유지하지 않아서 30으로 떨어지지 않아요. 대신 60 미만일 때는 프레임 레이트가 덜 균일하고 게임이 조금 느려져요. 60fps 제한일 때만 사용 가능</string>
+     <string name="game_present_only_note">이 게임에서는 실험적 기능이에요: 제한은 게임 자체가 아니라 화면 표시 빈도만 제한해요. 버그가 있을 수 있어요(예: 게임이 더 느리거나 빠르게 실행됨).</string>
+     <string name="prepare_save_default_earlier">" (기본값: 이전 버전에서 쓰던 게임 옆의 세이브. 다음 게임 시작 때 앱 저장 공간(%1$s)으로 복사해서 거기서 플레이하며, 이 폴더는 절대 바뀌지 않아요)"</string>
+     <string name="prepare_save_default_in_app_copied">" (기본값: 앱 저장 공간. %1$s에서 복사했으며 원본은 그대로 유지돼요)."</string>
+@@ -1646,12 +1646,12 @@
+     <string name="nx_manage">NX 아카이브 관리…</string>
+     <string name="nx_pick">NX 아카이브 선택…</string>
+     <string name="nx_convert_action">이 기기에서 NX로 변환</string>
+-    <string name="nx_convert_confirm">Asterwake가 NX 복사본을 만들고 검증을 마치면 이 게임에 NX를 사용합니다. 언제든지 전환할 수 있도록 원본 NUP를 보관하세요. 앱을 열어 두고 임시 파일을 위한 공간을 확보하세요.</string>
+-    <string name="nx_convert_running">게임 데이터 변환 중… Asterwake를 열어 두세요.</string>
++    <string name="nx_convert_confirm">Wescomplie가 NX 복사본을 만들고 검증을 마치면 이 게임에 NX를 사용합니다. 언제든지 전환할 수 있도록 원본 NUP를 보관하세요. 앱을 열어 두고 임시 파일을 위한 공간을 확보하세요.</string>
++    <string name="nx_convert_running">게임 데이터 변환 중… Wescomplie를 열어 두세요.</string>
+     <string name="nx_convert_space">변환된 아카이브와 임시 파일을 저장할 공간을 확보하세요.</string>
+     <string name="nx_convert_failed">NX 변환을 완료하지 못했습니다.</string>
+     <string name="nx_remove_action">NX 선택 해제</string>
+-    <string name="nx_remove_confirm">원본 게임 파일을 사용하고 Asterwake에서 만든 NX 사본을 삭제합니다. 파일 선택기에서 고른 아카이브는 기존 위치에 남습니다.</string>
++    <string name="nx_remove_confirm">원본 게임 파일을 사용하고 Wescomplie에서 만든 NX 사본을 삭제합니다. 파일 선택기에서 고른 아카이브는 기존 위치에 남습니다.</string>
+     <string name="nx_checking">NX 아카이브 확인 중…</string>
+     <string name="nx_pick_again">게임의 저장 공간 설정에서 일치하는 NX 아카이브를 다시 선택하세요.</string>
+     <string name="nx_single_program">현재 NX 재생은 단일 프로그램 팩을 지원합니다.</string>
+@@ -1680,19 +1680,19 @@
+     <string name="npu_get">키트 받기</string>
+     <string name="npu_open">키트 열기</string>
+     <string name="npu_absent">NPU 설정 필요\n\n이 기기에서는 GitHub에서 %1$s 0.10.0 이상을 설치하세요. 앱 설치는 선택 사항입니다.</string>
+-    <string name="npu_switch">%1$s가 설치되어 있습니다. 검사를 실행한 다음 “Switch on”을 선택하세요. 키트에 “NPU on”이 표시된 후에만 Asterwake에서 확인하세요.</string>
++    <string name="npu_switch">%1$s가 설치되어 있습니다. 검사를 실행한 다음 “Switch on”을 선택하세요. 키트에 “NPU on”이 표시된 후에만 Wescomplie에서 확인하세요.</string>
+     <string name="npu_warning">먼저 게임을 저장하세요. NPU를 켜면 기기가 다시 시작될 수 있습니다.</string>
+     <string name="npu_graphics">Qualcomm DSP 라이브러리를 불러왔습니다. 게임에서 접근 가능 여부를 확인해야 합니다.</string>
+     <string name="npu_picture_check">%1$s에서 기능을 선택하세요. 프레임 생성 시 게임 내 패널에서 모션 처리 상태를 확인하세요.</string>
+     <string name="npu_enable">이 게임에서 NPU 사용</string>
+     <string name="npu_enable_note">게임을 시작할 때 지원되는 작업에 대해 NPU 사용을 요청합니다. 꺼도 설정은 유지됩니다.</string>
+     <string name="npu_test">NPU 설정 및 테스트</string>
+-    <string name="npu_builtin">Asterwake는 사용 가능한 가속기를 직접 사용합니다. 지원 여부를 확인하거나 모든 게임에 쓸 도우미를 선택하세요.</string>
++    <string name="npu_builtin">Wescomplie는 사용 가능한 가속기를 직접 사용합니다. 지원 여부를 확인하거나 모든 게임에 쓸 도우미를 선택하세요.</string>
+     <string name="npu_result">덧셈 테스트를 통과한 NNAPI 드라이버 — %2$d개 중 %1$d개</string>
+-    <string name="npu_test_failed">Asterwake에서 Android 가속기 드라이버를 확인할 수 없습니다.</string>
++    <string name="npu_test_failed">Wescomplie에서 Android 가속기 드라이버를 확인할 수 없습니다.</string>
+     <string name="npu_no_driver">전용 NNAPI 드라이버가 없습니다. 다른 런타임은 작동할 수 있습니다.</string>
+     <string name="npu_test_guard">Android에서 NPU가 켜져 있는지 확인할 수 없어 테스트를 일시 중지했습니다. 호환되는 도우미를 선택하거나 CPU와 GPU로 계속 플레이하세요.</string>
+-    <string name="npu_included">Asterwake에 %1$s 0.10.0이 별도 앱으로 포함되어 있습니다. 요청 시 Asterwake의 앱 설치를 허용한 다음 Android에서 승인하세요. 나중에 권한을 취소할 수 있습니다.</string>
++    <string name="npu_included">Wescomplie에 %1$s 0.10.0이 별도 앱으로 포함되어 있습니다. 요청 시 Wescomplie의 앱 설치를 허용한 다음 Android에서 승인하세요. 나중에 권한을 취소할 수 있습니다.</string>
+     <string name="npu_risk">Kit은 루트 권한과 시스템 보호 완화가 필요합니다. Check 통과 시에만 진행하세요. 활성화 후 Self-test와 Check QNN을 실행하세요.</string>
+     <string name="npu_support_note">선택 사항인 NPU 지원 앱(%1$s)을 한 번 설치하면 모든 게임에서 사용할 수 있습니다. GPU로 계속 플레이할 수 있습니다.</string>
+     <string name="npu_support_invalid">Asterwake NPU를 확인할 수 없습니다. GPU로 계속 플레이할 수 있습니다.</string>
+diff --git a/android/app/src/main/res/values-pl/strings.xml b/android/app/src/main/res/values-pl/strings.xml
+index c689b4d..65bea0d 100644
+--- a/android/app/src/main/res/values-pl/strings.xml
++++ b/android/app/src/main/res/values-pl/strings.xml
+@@ -263,7 +263,7 @@
+     <string name="settings_theme">Motyw</string>
+     <string name="settings_this_launcher_cannot_pin_shortcuts">Ten launcher nie potrafi przypinać skrótów.</string>
+     <string name="settings_this_release_has_no_notes">To wydanie nie ma notatek.</string>
+-    <string name="settings_to_install_the_update_allow">Aby zainstalować aktualizację, zezwól Asterwake na instalowanie aplikacji („Instaluj nieznane aplikacje”), a potem wróć.</string>
++    <string name="settings_to_install_the_update_allow">Aby zainstalować aktualizację, zezwól Wescomplie na instalowanie aplikacji („Instaluj nieznane aplikacje”), a potem wróć.</string>
+     <string name="settings_ui_sounds">Dźwięki interfejsu</string>
+     <string name="settings_update">Aktualizuj</string>
+     <string name="settings_updates">Aktualizacje</string>
+@@ -610,7 +610,7 @@
+     <string name="err_save_busy">Kopia lub przywracanie zapisu %1$s nadal trwa: Graj na nie czeka.</string>
+     <string name="err_pack_busy">Eksport lub import pakietu %1$s nadal trwa: Graj na niego czeka.</string>
+     <string name="err_no_app_can_open">Żadna aplikacja nie może otworzyć: %1$s</string>
+-    <string name="settings_adb_control_warning">Gdy jest włączone, adb i każda inna aplikacja na tym telefonie mogą dodawać gry, uruchamiać Przygotuj oraz instalować lub wybierać sterownik GPU przez launcher Asterwake, nie pytając cię. Sterownik GPU to kod działający wewnątrz gry. Włączaj tylko na czas używania adb, potem wyłącz.</string>
++    <string name="settings_adb_control_warning">Gdy jest włączone, adb i każda inna aplikacja na tym telefonie mogą dodawać gry, uruchamiać Przygotuj oraz instalować lub wybierać sterownik GPU przez launcher Wescomplie, nie pytając cię. Sterownik GPU to kod działający wewnątrz gry. Włączaj tylko na czas używania adb, potem wyłącz.</string>
+     <string name="home_pick_dump_folder_again">Wybierz ponownie folder zrzutu: %1$s</string>
+     <string name="err_no_game_in_folder">W %1$s nie ma main.npdm (base/exefs/, updates/&lt;version&gt;/exefs/ ani exefs/), pliku .nup ani folderu gry. Wybierz własny folder gry, jej plik .nup albo folder z twoimi grami.</string>
+     <string name="err_nup_rename">%1$s: zmień nazwę tak, by kończyła się na „.nup” lub „.nsp” (małymi literami); gra i narzędzia odczytują tylko taką nazwę.</string>
+@@ -729,7 +729,7 @@
+     <string name="game_no_zip_assets">%1$s: brak plików .zip w jego wydaniach</string>
+     <string name="game_not_installed_reason">Nie zainstalowano: %1$s</string>
+     <string name="game_installed_and_picked">Zainstalowano i wybrano: %1$s</string>
+-    <string name="settings_banana_native_version">Asterwake %1$s</string>
++    <string name="settings_banana_native_version">Wescomplie %1$s</string>
+     <string name="settings_version_is_available">Dostępna wersja %1$s</string>
+     <string name="settings_you_have_install_over">Masz: %1$s. Zainstaluj na wierzchu: zapisy, pakiety i ustawienia zostają.</string>
+     <string name="settings_apk_size_from">%1$s · %2$s · z %3$s</string>
+@@ -1200,7 +1200,7 @@
+     <string name="prepare_simulated">" (symulacja)"</string>
+     <string name="prepare_starting">Uruchamianie…</string>
+     <string name="prepare_name_is_ready_title">%1$s jest gotowa do gry</string>
+-    <string name="prepare_open_and_tap_play">Otwórz Asterwake i dotknij Graj.</string>
++    <string name="prepare_open_and_tap_play">Otwórz Wescomplie i dotknij Graj.</string>
+     <string name="prepare_waiting_name">Oczekiwanie: %1$s</string>
+     <string name="prepare_could_not_prepare_name">Nie udało się przygotować: %1$s</string>
+     <string name="prepare_paused_name">Wstrzymano: %1$s</string>
+@@ -1235,7 +1235,7 @@
+     <string name="game_by_touch_swipe_or_back">. Dotykiem: przesuń od prawej krawędzi do środka albo Wstecz</string>
+     <string name="prepare_copying_progress">Kopiowanie %1$s: %2$s z %3$s GiB (%4$d %%)\n%5$s\n\nPozostaw aplikację otwartą. Kopia trafia do własnej pamięci aplikacji, więc nie potrzeba dostępu do wszystkich plików.</string>
+     <string name="game_aspect_native_laid_out">" (natywny: kamery i menu ułożone dla %1$s)"</string>
+-    <string name="game_hold60_text">Wyłączone: gra spada do 30 fps, gdy nie utrzyma 60, jak na konsoli. Włączone: gra zawsze działa w trybie 60 fps, a Asterwake nie wstrzymuje klatek, więc nigdy nie spada do 30; liczba klatek jest mniej równa, a gra działa trochę wolniej poniżej 60. Tylko z limitem 60 fps</string>
++    <string name="game_hold60_text">Wyłączone: gra spada do 30 fps, gdy nie utrzyma 60, jak na konsoli. Włączone: gra zawsze działa w trybie 60 fps, a Wescomplie nie wstrzymuje klatek, więc nigdy nie spada do 30; liczba klatek jest mniej równa, a gra działa trochę wolniej poniżej 60. Tylko z limitem 60 fps</string>
+     <string name="game_present_only_note">Eksperymentalne dla tej gry: limit ogranicza tylko, jak często pokazywany jest obraz, a nie samą grę. Spodziewaj się błędów (np. gra działa wolniej lub szybciej).</string>
+     <string name="prepare_save_default_earlier">" (domyślnie: twój zapis z wcześniejszej wersji, obok gry. Następne uruchomienie gry kopiuje go do pamięci aplikacji, %1$s, i gra z niej; ten folder nigdy nie jest zmieniany)"</string>
+     <string name="prepare_save_default_in_app_copied">" (domyślnie: w pamięci aplikacji; skopiowany z %1$s, który zostaje bez zmian)."</string>
+@@ -1670,12 +1670,12 @@
+     <string name="nx_manage">Zarządzaj archiwum NX…</string>
+     <string name="nx_pick">Wybierz archiwum NX…</string>
+     <string name="nx_convert_action">Konwertuj do NX na tym urządzeniu</string>
+-    <string name="nx_convert_confirm">Asterwake utworzy kopię NX i użyje jej po weryfikacji. Zachowaj oryginalny plik NUP, aby móc do niego wrócić w każdej chwili. Nie zamykaj aplikacji i zostaw miejsce na pliki tymczasowe.</string>
+-    <string name="nx_convert_running">Konwertowanie danych gry… Pozostaw Asterwake otwarte.</string>
++    <string name="nx_convert_confirm">Wescomplie utworzy kopię NX i użyje jej po weryfikacji. Zachowaj oryginalny plik NUP, aby móc do niego wrócić w każdej chwili. Nie zamykaj aplikacji i zostaw miejsce na pliki tymczasowe.</string>
++    <string name="nx_convert_running">Konwertowanie danych gry… Pozostaw Wescomplie otwarte.</string>
+     <string name="nx_convert_space">Zapewnij miejsce na archiwum po konwersji i pliki tymczasowe.</string>
+     <string name="nx_convert_failed">Konwersja do NX nie została ukończona.</string>
+     <string name="nx_remove_action">Usuń wybór NX</string>
+-    <string name="nx_remove_confirm">Użyj oryginalnych plików gry i usuń kopię NX utworzoną przez Asterwake. Archiwum wskazane w selektorze plików pozostanie w swoim miejscu.</string>
++    <string name="nx_remove_confirm">Użyj oryginalnych plików gry i usuń kopię NX utworzoną przez Wescomplie. Archiwum wskazane w selektorze plików pozostanie w swoim miejscu.</string>
+     <string name="nx_checking">Sprawdzanie archiwum NX…</string>
+     <string name="nx_pick_again">W ustawieniach pamięci gry ponownie wybierz pasujące archiwum NX.</string>
+     <string name="nx_single_program">Uruchamianie gry z archiwum NX jest obecnie możliwe tylko w przypadku pakietów zawierających jeden program.</string>
+@@ -1698,25 +1698,25 @@
+     <string name="npu_missing">Nie można zweryfikować tej kopii %1$s. Pobierz oficjalną wersję 0.10.0 lub nowszą z GitHub.</string>
+     <string name="npu_confirm">Android ukrywa stan DSP. Potwierdź tylko wtedy, gdy od ostatniego restartu urządzenie wyświetla „NPU on”. Błąd może spowodować restart urządzenia.</string>
+     <string name="npu_stopped">DSP jest zatrzymany.</string>
+-    <string name="npu_local">Tylko Asterwake</string>
++    <string name="npu_local">Tylko Wescomplie</string>
+     <string name="npu_other">Inna aplikacja…</string>
+     <string name="npu_trusted">Wybierz zaufaną aplikację NPU</string>
+     <string name="npu_get">Pobierz Kit</string>
+     <string name="npu_open">Otwórz Kit</string>
+     <string name="npu_absent">Wymagana konfiguracja NPU\n\nDla tego urządzenia zainstaluj %1$s 0.10.0 lub nowszą wersję z GitHub. Aplikacja jest opcjonalna.</string>
+-    <string name="npu_switch">Zainstalowano %1$s. Uruchom kontrolę i wybierz „Switch on”. Potwierdź w Asterwake dopiero po wyświetleniu „NPU on”.</string>
++    <string name="npu_switch">Zainstalowano %1$s. Uruchom kontrolę i wybierz „Switch on”. Potwierdź w Wescomplie dopiero po wyświetleniu „NPU on”.</string>
+     <string name="npu_warning">Najpierw zapisz grę. Włączenie NPU może zrestartować urządzenie.</string>
+     <string name="npu_graphics">Wczytano bibliotekę DSP Qualcomm. Gra musi jeszcze sprawdzić dostęp.</string>
+     <string name="npu_picture_check">Wybierz funkcję w sekcji %1$s. Przy generowaniu klatek sprawdź przetwarzanie ruchu w panelu gry.</string>
+     <string name="npu_enable">Używaj NPU w tej grze</string>
+-    <string name="npu_enable_note">Przy uruchomieniu Asterwake prosi o dostęp do NPU dla obsługiwanych zadań. Wyłączenie zachowuje ustawienia.</string>
++    <string name="npu_enable_note">Przy uruchomieniu Wescomplie prosi o dostęp do NPU dla obsługiwanych zadań. Wyłączenie zachowuje ustawienia.</string>
+     <string name="npu_test">Konfiguracja i test NPU</string>
+-    <string name="npu_builtin">Asterwake używa dostępnych akceleratorów bezpośrednio. Sprawdź zgodność lub wybierz aplikację dla wszystkich gier.</string>
++    <string name="npu_builtin">Wescomplie używa dostępnych akceleratorów bezpośrednio. Sprawdź zgodność lub wybierz aplikację dla wszystkich gier.</string>
+     <string name="npu_result">Sterowniki NNAPI, które przeszły test dodawania — %1$d z %2$d</string>
+-    <string name="npu_test_failed">Asterwake nie może sprawdzić sterowników akceleratorów systemu Android.</string>
++    <string name="npu_test_failed">Wescomplie nie może sprawdzić sterowników akceleratorów systemu Android.</string>
+     <string name="npu_no_driver">Nie znaleziono dedykowanego sterownika NNAPI. Inne środowiska mogą działać.</string>
+     <string name="npu_test_guard">Android nie potwierdza włączenia NPU. Testy wstrzymane. Wybierz zgodną aplikację lub graj z CPU i GPU.</string>
+-    <string name="npu_included">Asterwake zawiera %1$s 0.10.0 jako osobną aplikację. Na żądanie zezwól na instalację z Asterwake i potwierdź w Androidzie. Potem możesz cofnąć to uprawnienie.</string>
++    <string name="npu_included">Wescomplie zawiera %1$s 0.10.0 jako osobną aplikację. Na żądanie zezwól na instalację z Wescomplie i potwierdź w Androidzie. Potem możesz cofnąć to uprawnienie.</string>
+     <string name="npu_risk">Kit wymaga uprawnień root i obniżonej ochrony systemu. Kontynuuj tylko po pomyślnym Check. Po aktywacji uruchom Self-test i Check QNN.</string>
+     <string name="npu_support_note">Zainstaluj opcjonalną obsługę NPU (%1$s) raz dla wszystkich gier. Możesz dalej grać na GPU.</string>
+     <string name="npu_support_invalid">Nie udało się zweryfikować Asterwake NPU. Możesz dalej grać na GPU.</string>
+diff --git a/android/app/src/main/res/values-pt-rBR/strings.xml b/android/app/src/main/res/values-pt-rBR/strings.xml
+index fc201cf..b4249fc 100644
+--- a/android/app/src/main/res/values-pt-rBR/strings.xml
++++ b/android/app/src/main/res/values-pt-rBR/strings.xml
+@@ -262,7 +262,7 @@
+     <string name="settings_theme">Tema</string>
+     <string name="settings_this_launcher_cannot_pin_shortcuts">Este iniciador não permite fixar atalhos.</string>
+     <string name="settings_this_release_has_no_notes">Esta versão não tem notas.</string>
+-    <string name="settings_to_install_the_update_allow">Para instalar a atualização, permita que o Asterwake instale apps (\"Instalar apps desconhecidos\") e volte.</string>
++    <string name="settings_to_install_the_update_allow">Para instalar a atualização, permita que o Wescomplie instale apps (\"Instalar apps desconhecidos\") e volte.</string>
+     <string name="settings_ui_sounds">Sons da interface</string>
+     <string name="settings_update">Atualizar</string>
+     <string name="settings_updates">Atualizações</string>
+@@ -520,12 +520,12 @@
+     <string name="nx_manage">Gerenciar arquivo NX…</string>
+     <string name="nx_pick">Escolher arquivo NX…</string>
+     <string name="nx_convert_action">Converter para NX neste dispositivo</string>
+-    <string name="nx_convert_confirm">O Asterwake criará uma cópia em NX e passará a usá-la neste jogo após a validação. Guarde o NUP original. Você pode voltar a usá-lo a qualquer momento. Deixe espaço para arquivos temporários e mantenha o app aberto.</string>
+-    <string name="nx_convert_running">Convertendo dados do jogo… Mantenha o Asterwake aberto.</string>
++    <string name="nx_convert_confirm">O Wescomplie criará uma cópia em NX e passará a usá-la neste jogo após a validação. Guarde o NUP original. Você pode voltar a usá-lo a qualquer momento. Deixe espaço para arquivos temporários e mantenha o app aberto.</string>
++    <string name="nx_convert_running">Convertendo dados do jogo… Mantenha o Wescomplie aberto.</string>
+     <string name="nx_convert_space">Deixe espaço livre suficiente para o arquivo convertido e os arquivos temporários.</string>
+     <string name="nx_convert_failed">A conversão para NX não foi concluída.</string>
+     <string name="nx_remove_action">Remover seleção de NX</string>
+-    <string name="nx_remove_confirm">Usar os arquivos originais do jogo e remover qualquer cópia em NX criada pelo Asterwake. Um arquivo escolhido no seletor de arquivos permanece no local original.</string>
++    <string name="nx_remove_confirm">Usar os arquivos originais do jogo e remover qualquer cópia em NX criada pelo Wescomplie. Um arquivo escolhido no seletor de arquivos permanece no local original.</string>
+     <string name="nx_checking">Verificando o arquivo NX…</string>
+     <string name="nx_pick_again">Escolha novamente o arquivo NX correspondente nas configurações de Armazenamento do jogo.</string>
+     <string name="nx_single_program">No momento, só é possível jogar em NX com pacotes de um único programa.</string>
+@@ -642,7 +642,7 @@
+     <string name="err_save_busy">O backup ou a restauração dos dados salvos de %1$s ainda está em andamento. A opção Jogar aguarda a conclusão.</string>
+     <string name="err_pack_busy">A exportação ou importação do pacote de %1$s ainda está em andamento. A opção Jogar aguarda a conclusão.</string>
+     <string name="err_no_app_can_open">Nenhum app pode abrir %1$s</string>
+-    <string name="settings_adb_control_warning">Com esta opção ativada, o adb e qualquer outro app neste celular podem adicionar jogos, iniciar a preparação e instalar ou escolher um driver de GPU pelo iniciador do Asterwake sem pedir sua autorização. O driver da GPU é código executado dentro do jogo. Ative a opção apenas enquanto usa o adb e depois desative-a.</string>
++    <string name="settings_adb_control_warning">Com esta opção ativada, o adb e qualquer outro app neste celular podem adicionar jogos, iniciar a preparação e instalar ou escolher um driver de GPU pelo iniciador do Wescomplie sem pedir sua autorização. O driver da GPU é código executado dentro do jogo. Ative a opção apenas enquanto usa o adb e depois desative-a.</string>
+     <string name="home_pick_dump_folder_again">Escolha novamente a pasta do dump de %1$s</string>
+     <string name="err_no_game_in_folder">%1$s não contém main.npdm (base/exefs/, updates/&lt;versão&gt;/exefs/ ou exefs/), arquivo .nup nem pasta de jogo. Escolha a pasta do jogo, o arquivo .nup ou a pasta que contém seus jogos.</string>
+     <string name="err_nup_rename">%1$s: renomeie o arquivo para que termine em \".nup\" ou \".nsp\" (em minúsculas). O jogo e as ferramentas só leem esse nome.</string>
+@@ -759,7 +759,7 @@
+     <string name="game_no_zip_assets">%1$s: nenhum arquivo .zip nas versões publicadas</string>
+     <string name="game_not_installed_reason">Não instalado: %1$s</string>
+     <string name="game_installed_and_picked">%1$s instalado e selecionado</string>
+-    <string name="settings_banana_native_version">Asterwake %1$s</string>
++    <string name="settings_banana_native_version">Wescomplie %1$s</string>
+     <string name="settings_version_is_available">A versão %1$s está disponível</string>
+     <string name="settings_you_have_install_over">Você tem a versão %1$s. Instale por cima para manter dados salvos, pacotes e configurações.</string>
+     <string name="settings_apk_size_from">%1$s · %2$s · de %3$s</string>
+@@ -1226,7 +1226,7 @@
+     <string name="prepare_simulated">" (simulado)"</string>
+     <string name="prepare_starting">Iniciando…</string>
+     <string name="prepare_name_is_ready_title">%1$s está pronto para jogar</string>
+-    <string name="prepare_open_and_tap_play">Abra o Asterwake e toque em Jogar.</string>
++    <string name="prepare_open_and_tap_play">Abra o Wescomplie e toque em Jogar.</string>
+     <string name="prepare_waiting_name">Aguardando: %1$s</string>
+     <string name="prepare_could_not_prepare_name">Não foi possível preparar %1$s</string>
+     <string name="prepare_paused_name">Em pausa: %1$s</string>
+@@ -1261,7 +1261,7 @@
+     <string name="game_by_touch_swipe_or_back">. Por toque: deslize da borda direita para dentro ou use Voltar</string>
+     <string name="prepare_copying_progress">Copiando %1$s: %2$s de %3$s GiB (%4$d %%)\n%5$s\n\nMantenha o app aberto. A cópia vai para o armazenamento do próprio app e dispensa o acesso a todos os arquivos.</string>
+     <string name="game_aspect_native_laid_out">" (nativa: câmeras e menus ajustados para %1$s)"</string>
+-    <string name="game_hold60_text">Desativado: o jogo cai para 30 fps quando não consegue manter 60, como no console. Ativado: o jogo permanece no modo de 60 fps e o Asterwake não retém quadros, evitando a queda para 30. A taxa de quadros fica menos estável e o jogo fica um pouco mais lento abaixo de 60. Apenas com o limite de 60 fps</string>
++    <string name="game_hold60_text">Desativado: o jogo cai para 30 fps quando não consegue manter 60, como no console. Ativado: o jogo permanece no modo de 60 fps e o Wescomplie não retém quadros, evitando a queda para 30. A taxa de quadros fica menos estável e o jogo fica um pouco mais lento abaixo de 60. Apenas com o limite de 60 fps</string>
+     <string name="game_present_only_note">Experimental neste jogo: o limite controla apenas a frequência de exibição da imagem, sem limitar o jogo em si. Podem ocorrer erros, como o jogo ficar mais lento ou mais rápido.</string>
+     <string name="prepare_save_default_earlier">" (padrão: dados salvos de uma versão anterior, junto ao jogo. Na próxima inicialização, o jogo os copiará para o armazenamento do app, %1$s, e os usará de lá. Esta pasta nunca será alterada)"</string>
+     <string name="prepare_save_default_in_app_copied">" (padrão: no armazenamento do app, copiados de %1$s, que permanece intacta)."</string>
+@@ -1686,7 +1686,7 @@
+     <string name="npu_first">Antes do primeiro jogo</string>
+     <string name="npu_refused">Se a sessão do DSP for recusada</string>
+     <string name="npu_kit_auto">Abre o Thor NPU Kit verificado quando necessário. Após reiniciar, confirme a ativação no Kit.</string>
+-    <string name="npu_missing">O Asterwake não conseguiu verificar esta cópia de %1$s. Baixe a versão oficial 0.10.0 ou mais recente no GitHub.</string>
++    <string name="npu_missing">O Wescomplie não conseguiu verificar esta cópia de %1$s. Baixe a versão oficial 0.10.0 ou mais recente no GitHub.</string>
+     <string name="npu_confirm">O Android oculta o estado do DSP. Só confirme se o dispositivo indicou “NPU on” desde a última reinicialização. Uma escolha incorreta pode reiniciar o dispositivo.</string>
+     <string name="npu_stopped">O DSP está parado.</string>
+     <string name="npu_local">Apenas recursos integrados</string>
+@@ -1695,19 +1695,19 @@
+     <string name="npu_get">Baixar Kit</string>
+     <string name="npu_open">Abrir Kit</string>
+     <string name="npu_absent">É preciso configurar a NPU\n\nPara usar a NPU neste dispositivo, instale %1$s 0.10.0 ou mais recente pelo GitHub. O app é opcional.</string>
+-    <string name="npu_switch">%1$s já está instalado. Execute a verificação e escolha “Switch on”. Só confirme no Asterwake quando o Kit mostrar “NPU on”.</string>
++    <string name="npu_switch">%1$s já está instalado. Execute a verificação e escolha “Switch on”. Só confirme no Wescomplie quando o Kit mostrar “NPU on”.</string>
+     <string name="npu_warning">Salve o jogo primeiro. Ativar a NPU pode reiniciar o dispositivo.</string>
+     <string name="npu_graphics">Biblioteca do DSP da Qualcomm carregada. O jogo ainda precisa verificar o acesso.</string>
+     <string name="npu_picture_check">Escolha um recurso em %1$s. Para a geração de quadros, verifique o processamento de movimento no painel do jogo.</string>
+     <string name="npu_enable">Usar a NPU neste jogo</string>
+-    <string name="npu_enable_note">Ao iniciar, o Asterwake solicita acesso à NPU para tarefas compatíveis. Desativar mantém as configurações.</string>
++    <string name="npu_enable_note">Ao iniciar, o Wescomplie solicita acesso à NPU para tarefas compatíveis. Desativar mantém as configurações.</string>
+     <string name="npu_test">Configuração e teste da NPU</string>
+-    <string name="npu_builtin">O Asterwake usa diretamente os aceleradores disponíveis. Confira a compatibilidade ou escolha um app auxiliar para todos os jogos.</string>
++    <string name="npu_builtin">O Wescomplie usa diretamente os aceleradores disponíveis. Confira a compatibilidade ou escolha um app auxiliar para todos os jogos.</string>
+     <string name="npu_result">%1$d de %2$d drivers NNAPI passaram no teste de adição</string>
+-    <string name="npu_test_failed">O Asterwake não conseguiu verificar os drivers de aceleração do Android.</string>
++    <string name="npu_test_failed">O Wescomplie não conseguiu verificar os drivers de aceleração do Android.</string>
+     <string name="npu_no_driver">Nenhum driver NNAPI dedicado encontrado. Outros ambientes de execução ainda podem funcionar.</string>
+     <string name="npu_test_guard">O Android não consegue confirmar se a NPU está ativa. Testes pausados. Escolha um app auxiliar compatível ou continue jogando com a CPU e a GPU.</string>
+-    <string name="npu_included">O Asterwake inclui o %1$s 0.10.0 como app separado. Se necessário, permita instalações pelo Asterwake e confirme no Android. Depois, você pode revogar a permissão.</string>
++    <string name="npu_included">O Wescomplie inclui o %1$s 0.10.0 como app separado. Se necessário, permita instalações pelo Wescomplie e confirme no Android. Depois, você pode revogar a permissão.</string>
+     <string name="npu_risk">O Kit exige acesso root e proteção reduzida do sistema. Só prossiga se passar no Check. Após ativar, execute Self-test e Check QNN.</string>
+     <string name="npu_support_note">Instale o suporte opcional à NPU (%1$s) uma só vez para todos os jogos. Você pode continuar jogando com a GPU.</string>
+     <string name="npu_support_invalid">Não foi possível verificar o Asterwake NPU. Você pode continuar jogando com a GPU.</string>
+diff --git a/android/app/src/main/res/values-ru/strings.xml b/android/app/src/main/res/values-ru/strings.xml
+index 684f934..5f1e61b 100644
+--- a/android/app/src/main/res/values-ru/strings.xml
++++ b/android/app/src/main/res/values-ru/strings.xml
+@@ -263,7 +263,7 @@
+     <string name="settings_theme">Тема</string>
+     <string name="settings_this_launcher_cannot_pin_shortcuts">Эта оболочка не поддерживает закрепление ярлыков.</string>
+     <string name="settings_this_release_has_no_notes">У этого выпуска нет описания.</string>
+-    <string name="settings_to_install_the_update_allow">Чтобы установить обновление, разрешите Asterwake устанавливать приложения («Установка неизвестных приложений») и вернитесь.</string>
++    <string name="settings_to_install_the_update_allow">Чтобы установить обновление, разрешите Wescomplie устанавливать приложения («Установка неизвестных приложений») и вернитесь.</string>
+     <string name="settings_ui_sounds">Звуки интерфейса</string>
+     <string name="settings_update">Обновить</string>
+     <string name="settings_updates">Обновления</string>
+@@ -521,12 +521,12 @@
+     <string name="nx_manage">Управление архивом NX…</string>
+     <string name="nx_pick">Выбрать архив NX…</string>
+     <string name="nx_convert_action">Преобразовать в NX на этом устройстве</string>
+-    <string name="nx_convert_confirm">Asterwake создаст копию в NX и после проверки переключит игру на неё. Сохраните исходный NUP. Вернуться к нему можно в любой момент. Оставьте место для временных файлов и не закрывайте приложение.</string>
+-    <string name="nx_convert_running">Преобразование данных игры… Не закрывайте Asterwake.</string>
++    <string name="nx_convert_confirm">Wescomplie создаст копию в NX и после проверки переключит игру на неё. Сохраните исходный NUP. Вернуться к нему можно в любой момент. Оставьте место для временных файлов и не закрывайте приложение.</string>
++    <string name="nx_convert_running">Преобразование данных игры… Не закрывайте Wescomplie.</string>
+     <string name="nx_convert_space">Оставьте достаточно места для итогового архива и временных файлов.</string>
+     <string name="nx_convert_failed">Преобразование в NX не завершено.</string>
+     <string name="nx_remove_action">Отменить выбор NX</string>
+-    <string name="nx_remove_confirm">Использовать исходные файлы игры и удалить копию NX, созданную Asterwake. Архив, выбранный через диалог выбора файлов, останется на месте.</string>
++    <string name="nx_remove_confirm">Использовать исходные файлы игры и удалить копию NX, созданную Wescomplie. Архив, выбранный через диалог выбора файлов, останется на месте.</string>
+     <string name="nx_checking">Проверка архива NX…</string>
+     <string name="nx_pick_again">Снова выберите подходящий архив NX в разделе «Хранилище» в настройках игры.</string>
+     <string name="nx_single_program">Запуск в NX пока поддерживается для пакетов с одной программой.</string>
+@@ -644,7 +644,7 @@
+     <string name="err_save_busy">Ещё идёт копирование или восстановление сохранения %1$s. Запуск игры отложен до завершения.</string>
+     <string name="err_pack_busy">Ещё идёт экспорт или импорт пакета %1$s. Запуск игры отложен до завершения.</string>
+     <string name="err_no_app_can_open">Нет приложения для открытия %1$s</string>
+-    <string name="settings_adb_control_warning">Пока управление включено, adb и любое приложение на телефоне могут без вашего согласия добавлять игры, запускать подготовку, устанавливать и выбирать драйвер GPU через меню Asterwake. Драйвер GPU — это код, выполняемый внутри игры. Включайте эту настройку только на время работы с adb, затем отключайте.</string>
++    <string name="settings_adb_control_warning">Пока управление включено, adb и любое приложение на телефоне могут без вашего согласия добавлять игры, запускать подготовку, устанавливать и выбирать драйвер GPU через меню Wescomplie. Драйвер GPU — это код, выполняемый внутри игры. Включайте эту настройку только на время работы с adb, затем отключайте.</string>
+     <string name="home_pick_dump_folder_again">Снова выберите папку дампа %1$s</string>
+     <string name="err_no_game_in_folder">В %1$s нет ни main.npdm (base/exefs/, updates/&lt;версия&gt;/exefs/ или exefs/), ни файла .nup, ни папки игры. Выберите папку самой игры, её файл .nup или папку со своими играми.</string>
+     <string name="err_nup_rename">%1$s: переименуйте файл, чтобы имя оканчивалось на \".nup\" или \".nsp\" (строчными буквами). Игра и инструменты распознают только такое имя.</string>
+@@ -763,7 +763,7 @@
+     <string name="game_no_zip_assets">%1$s: в выпусках нет файлов .zip</string>
+     <string name="game_not_installed_reason">Не установлено: %1$s</string>
+     <string name="game_installed_and_picked">Установлен и выбран %1$s</string>
+-    <string name="settings_banana_native_version">Asterwake %1$s</string>
++    <string name="settings_banana_native_version">Wescomplie %1$s</string>
+     <string name="settings_version_is_available">Доступна версия %1$s</string>
+     <string name="settings_you_have_install_over">У вас %1$s. Установите поверх текущей версии, чтобы сохранить сохранения, пакеты и настройки.</string>
+     <string name="settings_apk_size_from">%1$s · %2$s · из %3$s</string>
+@@ -1234,7 +1234,7 @@
+     <string name="prepare_simulated">" (имитация)"</string>
+     <string name="prepare_starting">Запуск…</string>
+     <string name="prepare_name_is_ready_title">Можно играть в %1$s</string>
+-    <string name="prepare_open_and_tap_play">Откройте Asterwake и нажмите «Играть».</string>
++    <string name="prepare_open_and_tap_play">Откройте Wescomplie и нажмите «Играть».</string>
+     <string name="prepare_waiting_name">Ожидание: %1$s</string>
+     <string name="prepare_could_not_prepare_name">Не удалось подготовить %1$s</string>
+     <string name="prepare_paused_name">Приостановлено: %1$s</string>
+@@ -1269,7 +1269,7 @@
+     <string name="game_by_touch_swipe_or_back">. На сенсорном экране проведите от правого края к центру или нажмите «Назад»</string>
+     <string name="prepare_copying_progress">Копирование %1$s: %2$s из %3$s ГиБ (%4$d %%)\n%5$s\n\nНе закрывайте приложение. Копия помещается в хранилище приложения, поэтому доступ ко всем файлам не требуется.</string>
+     <string name="game_aspect_native_laid_out">" (исходное: камеры и меню рассчитаны на %1$s)"</string>
+-    <string name="game_hold60_text">Выкл.: если не удаётся удержать 60 кадр/с, игра переходит на 30, как на консоли. Вкл.: игра всегда работает в режиме 60 кадр/с, а Asterwake не задерживает кадры, поэтому перехода на 30 нет. Частота менее стабильна, ниже 60 игра немного замедляется. Только при ограничении 60 кадр/с</string>
++    <string name="game_hold60_text">Выкл.: если не удаётся удержать 60 кадр/с, игра переходит на 30, как на консоли. Вкл.: игра всегда работает в режиме 60 кадр/с, а Wescomplie не задерживает кадры, поэтому перехода на 30 нет. Частота менее стабильна, ниже 60 игра немного замедляется. Только при ограничении 60 кадр/с</string>
+     <string name="game_present_only_note">Экспериментально для этой игры: ограничена только частота вывода изображения, сама игра не ограничена. Возможны ошибки, например замедление или ускорение игры.</string>
+     <string name="prepare_save_default_earlier">" (по умолчанию: сохранение предыдущей версии рядом с игрой. При следующем запуске игра скопирует его в хранилище приложения, %1$s, и будет использовать оттуда. Эта папка никогда не изменяется)"</string>
+     <string name="prepare_save_default_in_app_copied">" (по умолчанию: в хранилище приложения, скопировано из %1$s без изменения исходной папки)."</string>
+@@ -1694,7 +1694,7 @@
+     <string name="npu_first">Перед первой игрой</string>
+     <string name="npu_refused">При отказе в доступе к DSP</string>
+     <string name="npu_kit_auto">При необходимости открывает проверенное приложение Thor NPU Kit. После перезагрузки подтвердите активацию в нём.</string>
+-    <string name="npu_missing">Asterwake не удалось проверить эту копию %1$s. Скачайте официальную версию 0.10.0 или новее с GitHub.</string>
++    <string name="npu_missing">Wescomplie не удалось проверить эту копию %1$s. Скачайте официальную версию 0.10.0 или новее с GitHub.</string>
+     <string name="npu_confirm">Android скрывает состояние DSP. Подтверждайте только в том случае, если после последней перезагрузки устройство показало «NPU on». Ошибка может привести к перезагрузке устройства.</string>
+     <string name="npu_stopped">DSP остановлен.</string>
+     <string name="npu_local">Только встроенные средства</string>
+@@ -1703,19 +1703,19 @@
+     <string name="npu_get">Скачать Kit</string>
+     <string name="npu_open">Открыть Kit</string>
+     <string name="npu_absent">Нужна настройка NPU\n\nДля работы NPU на этом устройстве установите %1$s версии 0.10.0 или новее с GitHub. Установка необязательна.</string>
+-    <string name="npu_switch">Приложение %1$s установлено. Запустите проверку и выберите «Switch on». Подтверждайте в Asterwake, только когда в Kit появится «NPU on».</string>
++    <string name="npu_switch">Приложение %1$s установлено. Запустите проверку и выберите «Switch on». Подтверждайте в Wescomplie, только когда в Kit появится «NPU on».</string>
+     <string name="npu_warning">Сначала сохраните игру. Включение NPU может привести к перезагрузке устройства.</string>
+     <string name="npu_graphics">Библиотека DSP Qualcomm загружена. Игре ещё нужно проверить доступ.</string>
+     <string name="npu_picture_check">Выберите функцию в разделе «%1$s». При генерации кадров проверьте обработку движения на игровой панели.</string>
+     <string name="npu_enable">Использовать NPU в этой игре</string>
+-    <string name="npu_enable_note">При запуске Asterwake запрашивает доступ к NPU для поддерживаемых задач. При отключении настройки сохраняются.</string>
++    <string name="npu_enable_note">При запуске Wescomplie запрашивает доступ к NPU для поддерживаемых задач. При отключении настройки сохраняются.</string>
+     <string name="npu_test">Настройка и проверка NPU</string>
+-    <string name="npu_builtin">Asterwake напрямую использует доступные ускорители. Проверьте совместимость или выберите вспомогательное приложение для всех игр.</string>
++    <string name="npu_builtin">Wescomplie напрямую использует доступные ускорители. Проверьте совместимость или выберите вспомогательное приложение для всех игр.</string>
+     <string name="npu_result">Проверку сложения прошли %1$d из %2$d драйверов NNAPI</string>
+-    <string name="npu_test_failed">Asterwake не удалось проверить драйверы ускорителей Android.</string>
++    <string name="npu_test_failed">Wescomplie не удалось проверить драйверы ускорителей Android.</string>
+     <string name="npu_no_driver">Выделенный драйвер NNAPI не найден. Другие среды выполнения могут работать.</string>
+     <string name="npu_test_guard">Android не может подтвердить включение NPU. Проверки приостановлены. Выберите совместимое приложение или продолжите игру на CPU и GPU.</string>
+-    <string name="npu_included">%1$s 0.10.0 входит в Asterwake как отдельное приложение. При запросе разрешите установку из Asterwake и подтвердите её в Android. Затем разрешение можно отозвать.</string>
++    <string name="npu_included">%1$s 0.10.0 входит в Wescomplie как отдельное приложение. При запросе разрешите установку из Wescomplie и подтвердите её в Android. Затем разрешение можно отозвать.</string>
+     <string name="npu_risk">Kit требует root-доступа и снижения защиты системы. Продолжайте только при успешном Check. После активации запустите Self-test и Check QNN.</string>
+     <string name="npu_support_note">Установите дополнительную поддержку NPU (%1$s) один раз для всех игр. Вы можете продолжать играть на GPU.</string>
+     <string name="npu_support_invalid">Не удалось проверить Asterwake NPU. Вы можете продолжать играть на GPU.</string>
+diff --git a/android/app/src/main/res/values-tr/strings.xml b/android/app/src/main/res/values-tr/strings.xml
+index 5d2fc3e..4676c08 100644
+--- a/android/app/src/main/res/values-tr/strings.xml
++++ b/android/app/src/main/res/values-tr/strings.xml
+@@ -261,7 +261,7 @@
+     <string name="settings_theme">Tema</string>
+     <string name="settings_this_launcher_cannot_pin_shortcuts">Bu başlatıcı kısayol sabitleyemiyor.</string>
+     <string name="settings_this_release_has_no_notes">Bu sürümün notu yok.</string>
+-    <string name="settings_to_install_the_update_allow">Güncellemeyi kurmak için Asterwake\'in uygulama kurmasına izin verin (\"Bilinmeyen uygulamaları yükle\"), sonra geri dönün.</string>
++    <string name="settings_to_install_the_update_allow">Güncellemeyi kurmak için Wescomplie\'in uygulama kurmasına izin verin (\"Bilinmeyen uygulamaları yükle\"), sonra geri dönün.</string>
+     <string name="settings_ui_sounds">Arayüz sesleri</string>
+     <string name="settings_update">Güncelle</string>
+     <string name="settings_updates">Güncellemeler</string>
+@@ -606,7 +606,7 @@
+     <string name="err_save_busy">%1$s için bir kayıt yedeği veya geri yükleme hâlâ çalışıyor: Oyna bunu bekler.</string>
+     <string name="err_pack_busy">%1$s paketinin bir dışa veya içe aktarımı hâlâ çalışıyor: Oyna bunu bekler.</string>
+     <string name="err_no_app_can_open">Hiçbir uygulama açamıyor: %1$s</string>
+-    <string name="settings_adb_control_warning">Açıkken adb ve bu telefondaki diğer tüm uygulamalar, Asterwake\'in başlatıcısı üzerinden size sormadan oyun ekleyebilir, Hazırla\'yı başlatabilir, GPU sürücüsü kurabilir veya seçebilir. GPU sürücüsü, oyunun içinde çalışan koddur. Yalnızca adb kullanırken açın, sonra yeniden kapatın.</string>
++    <string name="settings_adb_control_warning">Açıkken adb ve bu telefondaki diğer tüm uygulamalar, Wescomplie\'in başlatıcısı üzerinden size sormadan oyun ekleyebilir, Hazırla\'yı başlatabilir, GPU sürücüsü kurabilir veya seçebilir. GPU sürücüsü, oyunun içinde çalışan koddur. Yalnızca adb kullanırken açın, sonra yeniden kapatın.</string>
+     <string name="home_pick_dump_folder_again">%1$s dökümünün klasörünü yeniden seçin</string>
+     <string name="err_no_game_in_folder">%1$s içinde main.npdm (base/exefs/, updates/&lt;version&gt;/exefs/ veya exefs/), .nup dosyası ve oyun klasörü yok. Oyunun kendi klasörünü, .nup dosyasını veya oyunlarınızı barındıran klasörü seçin.</string>
+     <string name="err_nup_rename">%1$s: adı \".nup\" veya \".nsp\" ile (küçük harf) bitecek şekilde yeniden adlandırın; oyun ve araçlar yalnızca bu adı okur.</string>
+@@ -721,7 +721,7 @@
+     <string name="game_no_zip_assets">%1$s: sürümlerinde .zip eki yok</string>
+     <string name="game_not_installed_reason">Kurulmadı: %1$s</string>
+     <string name="game_installed_and_picked">Kuruldu ve seçildi: %1$s</string>
+-    <string name="settings_banana_native_version">Asterwake %1$s</string>
++    <string name="settings_banana_native_version">Wescomplie %1$s</string>
+     <string name="settings_version_is_available">Sürüm %1$s hazır</string>
+     <string name="settings_you_have_install_over">Sizde şu var: %1$s. Üzerine kurun: kayıtlar, paketler ve ayarlar korunur.</string>
+     <string name="settings_apk_size_from">%1$s · %2$s · kaynak: %3$s</string>
+@@ -1184,7 +1184,7 @@
+     <string name="prepare_simulated">" (simüle)"</string>
+     <string name="prepare_starting">Başlıyor…</string>
+     <string name="prepare_name_is_ready_title">%1$s oynamaya hazır</string>
+-    <string name="prepare_open_and_tap_play">Asterwake\'i açın ve Oyna\'ya dokunun.</string>
++    <string name="prepare_open_and_tap_play">Wescomplie\'i açın ve Oyna\'ya dokunun.</string>
+     <string name="prepare_waiting_name">Bekliyor: %1$s</string>
+     <string name="prepare_could_not_prepare_name">Hazırlanamadı: %1$s</string>
+     <string name="prepare_paused_name">Duraklatıldı: %1$s</string>
+@@ -1219,7 +1219,7 @@
+     <string name="game_by_touch_swipe_or_back">. Dokunmatikle: sağ kenardan içeri kaydırın veya Geri</string>
+     <string name="prepare_copying_progress">%1$s kopyalanıyor: %2$s / %3$s GiB (%4$d %%)\n%5$s\n\nUygulamayı açık tutun. Kopya uygulamanın kendi depolamasına gider, bu yüzden Tüm dosyalara erişim gerekmez.</string>
+     <string name="game_aspect_native_laid_out">" (yerel: kameralar ve menüler %1$s için düzenlenmiş)"</string>
+-    <string name="game_hold60_text">Kapalı: oyun 60\'ı tutamadığında konsoldaki gibi 30 fps\'e düşer. Açık: oyun her zaman 60 fps modunda çalışır ve Asterwake kare tutmaz, bu yüzden hiç 30\'a düşmez; kare hızı daha az düzgün olur ve oyun 60\'ın altındayken biraz yavaş çalışır. Yalnızca 60 fps sınırıyla</string>
++    <string name="game_hold60_text">Kapalı: oyun 60\'ı tutamadığında konsoldaki gibi 30 fps\'e düşer. Açık: oyun her zaman 60 fps modunda çalışır ve Wescomplie kare tutmaz, bu yüzden hiç 30\'a düşmez; kare hızı daha az düzgün olur ve oyun 60\'ın altındayken biraz yavaş çalışır. Yalnızca 60 fps sınırıyla</string>
+     <string name="game_present_only_note">Bu oyun için deneysel: sınır yalnızca görüntünün ne sıklıkla gösterildiğini sınırlar, oyunun kendisini değil. Hatalar bekleyin (örneğin oyunun daha yavaş veya daha hızlı çalışması).</string>
+     <string name="prepare_save_default_earlier">" (varsayılan: oyunun yanındaki, önceki bir sürümden kaydınız. Oyunun bir sonraki başlatması onu uygulamanın depolamasına, %1$s, kopyalar ve oradan oynar; bu klasör asla değişmez)"</string>
+     <string name="prepare_save_default_in_app_copied">" (varsayılan: uygulamanın depolamasında; %1$s konumundan kopyalandı, o olduğu gibi kalır)."</string>
+@@ -1654,12 +1654,12 @@
+     <string name="nx_manage">NX arşivini yönet…</string>
+     <string name="nx_pick">NX arşivi seç…</string>
+     <string name="nx_convert_action">Bu cihazda NX biçimine dönüştür</string>
+-    <string name="nx_convert_confirm">Asterwake bir NX kopyası oluşturup doğruladıktan sonra bu oyunu NX ile başlatır. İstediğiniz zaman geri dönebilmek için orijinal NUP dosyasını saklayın. Uygulamayı açık tutun ve geçici dosyalara yer ayırın.</string>
+-    <string name="nx_convert_running">Oyun verileri dönüştürülüyor… Asterwake’i açık tut.</string>
++    <string name="nx_convert_confirm">Wescomplie bir NX kopyası oluşturup doğruladıktan sonra bu oyunu NX ile başlatır. İstediğiniz zaman geri dönebilmek için orijinal NUP dosyasını saklayın. Uygulamayı açık tutun ve geçici dosyalara yer ayırın.</string>
++    <string name="nx_convert_running">Oyun verileri dönüştürülüyor… Wescomplie’i açık tut.</string>
+     <string name="nx_convert_space">Dönüştürülen arşiv ve geçici dosyalar için yeterli yer ayır.</string>
+     <string name="nx_convert_failed">NX dönüşümü tamamlanmadı.</string>
+     <string name="nx_remove_action">NX seçimini kaldır</string>
+-    <string name="nx_remove_confirm">Orijinal oyun dosyalarını kullan ve Asterwake’in oluşturduğu NX kopyasını kaldır. Dosya seçiciden seçtiğin arşiv yerinde kalır.</string>
++    <string name="nx_remove_confirm">Orijinal oyun dosyalarını kullan ve Wescomplie’in oluşturduğu NX kopyasını kaldır. Dosya seçiciden seçtiğin arşiv yerinde kalır.</string>
+     <string name="nx_checking">NX arşivi denetleniyor…</string>
+     <string name="nx_pick_again">Oyunun Depolama ayarlarından eşleşen NX arşivini yeniden seçin.</string>
+     <string name="nx_single_program">NX arşivinden oynatma şu anda yalnızca tek program içeren paketleri destekliyor.</string>
+@@ -1679,28 +1679,28 @@
+     <string name="npu_first">İlk oyundan önce</string>
+     <string name="npu_refused">DSP oturumu reddedildiğinde</string>
+     <string name="npu_kit_auto">Gerektiğinde doğrulanmış Thor NPU Kit uygulamasını açar. Yeniden başlattıktan sonra Kit içinde etkinleştirmeyi onaylayın.</string>
+-    <string name="npu_missing">Asterwake bu %1$s kopyasını doğrulayamıyor. GitHub’dan 0.10.0 veya daha yeni bir resmî sürüm indirin.</string>
++    <string name="npu_missing">Wescomplie bu %1$s kopyasını doğrulayamıyor. GitHub’dan 0.10.0 veya daha yeni bir resmî sürüm indirin.</string>
+     <string name="npu_confirm">Android DSP durumunu gizliyor. Yalnızca son yeniden başlatmadan sonra cihaz “NPU on” gösteriyorsa onaylayın. Hatalı seçim cihazı yeniden başlatabilir.</string>
+     <string name="npu_stopped">DSP durdu.</string>
+-    <string name="npu_local">Yalnızca Asterwake</string>
++    <string name="npu_local">Yalnızca Wescomplie</string>
+     <string name="npu_other">Başka uygulama…</string>
+     <string name="npu_trusted">Güvenilir bir NPU yardımcısı seçin</string>
+     <string name="npu_get">Kiti indir</string>
+     <string name="npu_open">Kiti aç</string>
+     <string name="npu_absent">NPU kurulumu gerekli\n\nBu cihaz için GitHub’dan %1$s 0.10.0 veya üstünü yükleyin. Uygulama isteğe bağlıdır.</string>
+-    <string name="npu_switch">%1$s yüklü. Kontrolü çalıştırıp “Switch on” seçeneğini seçin. Asterwake’te yalnızca Kit “NPU on” gösterdiğinde onaylayın.</string>
++    <string name="npu_switch">%1$s yüklü. Kontrolü çalıştırıp “Switch on” seçeneğini seçin. Wescomplie’te yalnızca Kit “NPU on” gösterdiğinde onaylayın.</string>
+     <string name="npu_warning">Önce oyunu kaydedin. NPU’yu açmak cihazınızı yeniden başlatabilir.</string>
+     <string name="npu_graphics">Qualcomm DSP kitaplığı yüklendi. Oyunun erişimi doğrulaması gerekiyor.</string>
+     <string name="npu_picture_check">%1$s bölümünden bir özellik seçin. Kare üretimi için oyun içi panelden hareket işlemeyi kontrol edin.</string>
+     <string name="npu_enable">Bu oyunda NPU kullan</string>
+-    <string name="npu_enable_note">Asterwake başlatıldığında desteklenen görevler için NPU erişimi ister. Kapatıldığında ayarlar korunur.</string>
++    <string name="npu_enable_note">Wescomplie başlatıldığında desteklenen görevler için NPU erişimi ister. Kapatıldığında ayarlar korunur.</string>
+     <string name="npu_test">NPU kurulumu ve testi</string>
+-    <string name="npu_builtin">Asterwake kullanılabilir hızlandırıcıları doğrudan kullanır. Desteği kontrol edin veya tüm oyunlar için bir yardımcı seçin.</string>
++    <string name="npu_builtin">Wescomplie kullanılabilir hızlandırıcıları doğrudan kullanır. Desteği kontrol edin veya tüm oyunlar için bir yardımcı seçin.</string>
+     <string name="npu_result">Toplama testini geçen NNAPI sürücüleri — %1$d / %2$d</string>
+-    <string name="npu_test_failed">Asterwake, Android hızlandırıcı sürücülerini denetleyemedi.</string>
++    <string name="npu_test_failed">Wescomplie, Android hızlandırıcı sürücülerini denetleyemedi.</string>
+     <string name="npu_no_driver">Özel bir NNAPI sürücüsü bulunamadı. Diğer çalışma ortamları çalışabilir.</string>
+     <string name="npu_test_guard">Android, NPU’nun açık olduğunu doğrulayamıyor. Testler duraklatıldı. Uyumlu bir yardımcı seçin veya CPU ve GPU ile oynayın.</string>
+-    <string name="npu_included">Asterwake, %1$s 0.10.0 sürümünü ayrı bir uygulama olarak içerir. İstenirse Asterwake üzerinden yüklemeye izin verip Android’de onaylayın. Sonra izni kaldırabilirsiniz.</string>
++    <string name="npu_included">Wescomplie, %1$s 0.10.0 sürümünü ayrı bir uygulama olarak içerir. İstenirse Wescomplie üzerinden yüklemeye izin verip Android’de onaylayın. Sonra izni kaldırabilirsiniz.</string>
+     <string name="npu_risk">Kit, root erişimi ve daha düşük sistem koruması gerektirir. Yalnızca Check başarılıysa devam edin. Etkinleştirdikten sonra Self-test ve Check QNN çalıştırın.</string>
+     <string name="npu_support_note">İsteğe bağlı NPU desteğini (%1$s) tüm oyunlar için bir kez yükleyin. GPU ile oynamaya devam edebilirsiniz.</string>
+     <string name="npu_support_invalid">Asterwake NPU doğrulanamadı. GPU ile oynamaya devam edebilirsiniz.</string>
+diff --git a/android/app/src/main/res/values-uk/strings.xml b/android/app/src/main/res/values-uk/strings.xml
+index 01a67e5..f9b690a 100644
+--- a/android/app/src/main/res/values-uk/strings.xml
++++ b/android/app/src/main/res/values-uk/strings.xml
+@@ -263,7 +263,7 @@
+     <string name="settings_theme">Тема</string>
+     <string name="settings_this_launcher_cannot_pin_shortcuts">Цей лаунчер не підтримує закріплення ярликів.</string>
+     <string name="settings_this_release_has_no_notes">Цей реліз не має приміток.</string>
+-    <string name="settings_to_install_the_update_allow">Щоб встановити оновлення, дозвольте Asterwake встановлювати додатки («Встановлення невідомих додатків»), а потім поверніться.</string>
++    <string name="settings_to_install_the_update_allow">Щоб встановити оновлення, дозвольте Wescomplie встановлювати додатки («Встановлення невідомих додатків»), а потім поверніться.</string>
+     <string name="settings_ui_sounds">Звуки інтерфейсу</string>
+     <string name="settings_update">Оновити</string>
+     <string name="settings_updates">Оновлення</string>
+@@ -610,7 +610,7 @@
+     <string name="err_save_busy">Резервне копіювання або відновлення збереження %1$s ще триває: «Грати» чекає на завершення.</string>
+     <string name="err_pack_busy">Експорт або імпорт паку %1$s ще триває: «Грати» чекає на завершення.</string>
+     <string name="err_no_app_can_open">Жоден додаток не може відкрити %1$s</string>
+-    <string name="settings_adb_control_warning">Поки цей параметр увімкнено, adb і будь-який інший додаток на цьому телефоні можуть додавати ігри, запускати підготовку та встановлювати чи обирати драйвер GPU через лаунчер Asterwake без вашого підтвердження. Драйвер GPU — це код, що виконується всередині гри. Вмикайте цю опцію лише на час роботи з adb, а потім вимикайте знову.</string>
++    <string name="settings_adb_control_warning">Поки цей параметр увімкнено, adb і будь-який інший додаток на цьому телефоні можуть додавати ігри, запускати підготовку та встановлювати чи обирати драйвер GPU через лаунчер Wescomplie без вашого підтвердження. Драйвер GPU — це код, що виконується всередині гри. Вмикайте цю опцію лише на час роботи з adb, а потім вимикайте знову.</string>
+     <string name="home_pick_dump_folder_again">Знову оберіть папку дампа для %1$s</string>
+     <string name="err_no_game_in_folder">%1$s не містить main.npdm (base/exefs/, updates/&lt;version&gt;/exefs/ або exefs/), файлу .nup чи папки гри всередині. Оберіть власну папку гри, її файл .nup або папку, у якій зберігаються ваші ігри.</string>
+     <string name="err_nup_rename">%1$s: перейменуйте файл так, щоб його назва закінчувалася на \".nup\" або \".nsp\" (малими літерами); гра та інструменти читають лише таку назву.</string>
+@@ -729,7 +729,7 @@
+     <string name="game_no_zip_assets">%1$s: у релізах немає .zip-файлів</string>
+     <string name="game_not_installed_reason">Не встановлено: %1$s</string>
+     <string name="game_installed_and_picked">Встановлено та обрано %1$s</string>
+-    <string name="settings_banana_native_version">Asterwake %1$s</string>
++    <string name="settings_banana_native_version">Wescomplie %1$s</string>
+     <string name="settings_version_is_available">Доступна версія %1$s</string>
+     <string name="settings_you_have_install_over">У вас встановлено %1$s. Встановіть поверх: збереження, паки та налаштування залишаться.</string>
+     <string name="settings_apk_size_from">%1$s · %2$s · джерело: %3$s</string>
+@@ -1200,7 +1200,7 @@
+     <string name="prepare_simulated">" (симуляція)"</string>
+     <string name="prepare_starting">Запуск…</string>
+     <string name="prepare_name_is_ready_title">%1$s готова до гри</string>
+-    <string name="prepare_open_and_tap_play">Відкрийте Asterwake та натисніть «Грати».</string>
++    <string name="prepare_open_and_tap_play">Відкрийте Wescomplie та натисніть «Грати».</string>
+     <string name="prepare_waiting_name">Очікування: %1$s</string>
+     <string name="prepare_could_not_prepare_name">Не вдалося підготувати %1$s</string>
+     <string name="prepare_paused_name">На паузі: %1$s</string>
+@@ -1235,7 +1235,7 @@
+     <string name="game_by_touch_swipe_or_back">. Дотиком: проведіть від правого краю або натисніть «Назад»</string>
+     <string name="prepare_copying_progress">Копіювання %1$s: %2$s із %3$s ГіБ (%4$d %%)\n%5$s\n\nНе закривайте додаток. Копія зберігається у власному сховищі додатка, тому доступ до всіх файлів не потрібен.</string>
+     <string name="game_aspect_native_laid_out">" (нативне: камери та меню зверстано під %1$s)"</string>
+-    <string name="game_hold60_text">Вимкнено: гра знижує частоту до 30 fps, коли не може втримати 60, як на консолі. Увімкнено: гра завжди працює в режимі 60 fps, а Asterwake не затримує кадри, тому частота ніколи не падає до 30; плавність менш рівномірна, а гра трохи сповільнюється, коли FPS нижчий за 60. Працює лише з обмеженням 60 fps</string>
++    <string name="game_hold60_text">Вимкнено: гра знижує частоту до 30 fps, коли не може втримати 60, як на консолі. Увімкнено: гра завжди працює в режимі 60 fps, а Wescomplie не затримує кадри, тому частота ніколи не падає до 30; плавність менш рівномірна, а гра трохи сповільнюється, коли FPS нижчий за 60. Працює лише з обмеженням 60 fps</string>
+     <string name="game_present_only_note">Експериментально для цієї гри: обмеження лімітує лише частоту виведення зображення на екран, а не саму гру. Можливі баги (наприклад, сповільнення або прискорення гри).</string>
+     <string name="prepare_save_default_earlier">" (за замовчуванням: ваше збереження з попередньої версії поруч із грою. Під час наступного запуску гри воно скопіюється у сховище додатка, %1$s, і використовуватиметься звідти; ця папка ніколи не змінюється)"</string>
+     <string name="prepare_save_default_in_app_copied">" (за замовчуванням: у сховищі додатка; скопійовано з %1$s, яку залишено без змін)."</string>
+@@ -1670,12 +1670,12 @@
+     <string name="nx_manage">Керувати архівом NX…</string>
+     <string name="nx_pick">Вибрати архів NX…</string>
+     <string name="nx_convert_action">Перетворити на NX на цьому пристрої</string>
+-    <string name="nx_convert_confirm">Asterwake створить копію NX і перемкне гру на неї після перевірки. Збережіть оригінал NUP, щоб будь-коли повернутися до нього. Залиште застосунок відкритим і звільніть місце для тимчасових файлів.</string>
+-    <string name="nx_convert_running">Перетворення даних гри… Залиште Asterwake відкритим.</string>
++    <string name="nx_convert_confirm">Wescomplie створить копію NX і перемкне гру на неї після перевірки. Збережіть оригінал NUP, щоб будь-коли повернутися до нього. Залиште застосунок відкритим і звільніть місце для тимчасових файлів.</string>
++    <string name="nx_convert_running">Перетворення даних гри… Залиште Wescomplie відкритим.</string>
+     <string name="nx_convert_space">Звільніть достатньо місця для перетвореного архіву й тимчасових файлів.</string>
+     <string name="nx_convert_failed">Перетворення на NX не завершилося.</string>
+     <string name="nx_remove_action">Скасувати вибір NX</string>
+-    <string name="nx_remove_confirm">Використовуйте оригінальні файли гри й видаліть копію NX, створену Asterwake. Архів, вибраний у вікні вибору файлів, залишиться на місці.</string>
++    <string name="nx_remove_confirm">Використовуйте оригінальні файли гри й видаліть копію NX, створену Wescomplie. Архів, вибраний у вікні вибору файлів, залишиться на місці.</string>
+     <string name="nx_checking">Перевірка архіву NX…</string>
+     <string name="nx_pick_again">Знову виберіть відповідний архів NX у налаштуваннях сховища гри.</string>
+     <string name="nx_single_program">Наразі запуск з архіву NX підтримує лише пакети з однією програмою.</string>
+@@ -1695,28 +1695,28 @@
+     <string name="npu_first">Перед першою грою</string>
+     <string name="npu_refused">Якщо сеанс DSP відхилено</string>
+     <string name="npu_kit_auto">За потреби відкриває перевірений Thor NPU Kit. Після перезапуску підтвердьте активацію в Kit.</string>
+-    <string name="npu_missing">Asterwake не може перевірити цю копію %1$s. Завантажте офіційну версію 0.10.0 або новішу з GitHub.</string>
++    <string name="npu_missing">Wescomplie не може перевірити цю копію %1$s. Завантажте офіційну версію 0.10.0 або новішу з GitHub.</string>
+     <string name="npu_confirm">Android приховує стан DSP. Підтверджуйте, лише якщо після останнього перезапуску пристрій показує «NPU on». Помилка може спричинити перезапуск.</string>
+     <string name="npu_stopped">DSP зупинено.</string>
+-    <string name="npu_local">Лише Asterwake</string>
++    <string name="npu_local">Лише Wescomplie</string>
+     <string name="npu_other">Інша програма…</string>
+     <string name="npu_trusted">Виберіть надійну програму для NPU</string>
+     <string name="npu_get">Завантажити Kit</string>
+     <string name="npu_open">Відкрити Kit</string>
+     <string name="npu_absent">Потрібне налаштування NPU\n\nДля цього пристрою встановіть %1$s 0.10.0 або новішу версію з GitHub. Програма необов’язкова.</string>
+-    <string name="npu_switch">%1$s встановлено. Запустіть перевірку та виберіть «Switch on». Підтверджуйте в Asterwake, лише коли Kit показує «NPU on».</string>
++    <string name="npu_switch">%1$s встановлено. Запустіть перевірку та виберіть «Switch on». Підтверджуйте в Wescomplie, лише коли Kit показує «NPU on».</string>
+     <string name="npu_warning">Спершу збережіть гру. Увімкнення NPU може перезапустити пристрій.</string>
+     <string name="npu_graphics">Бібліотеку DSP Qualcomm завантажено. Гра ще має перевірити доступ.</string>
+     <string name="npu_picture_check">Виберіть функцію в розділі «%1$s». Під час генерації кадрів перевірте обробку руху на ігровій панелі.</string>
+     <string name="npu_enable">Використовувати NPU для цієї гри</string>
+-    <string name="npu_enable_note">Під час запуску Asterwake запитує доступ до NPU для підтримуваних завдань. Після вимкнення налаштування зберігаються.</string>
++    <string name="npu_enable_note">Під час запуску Wescomplie запитує доступ до NPU для підтримуваних завдань. Після вимкнення налаштування зберігаються.</string>
+     <string name="npu_test">Налаштування й тест NPU</string>
+-    <string name="npu_builtin">Asterwake безпосередньо використовує доступні прискорювачі. Перевірте підтримку або виберіть програму для всіх ігор.</string>
++    <string name="npu_builtin">Wescomplie безпосередньо використовує доступні прискорювачі. Перевірте підтримку або виберіть програму для всіх ігор.</string>
+     <string name="npu_result">Драйвери NNAPI, що пройшли тест додавання — %1$d з %2$d</string>
+-    <string name="npu_test_failed">Asterwake не вдалося перевірити драйвери прискорювачів Android.</string>
++    <string name="npu_test_failed">Wescomplie не вдалося перевірити драйвери прискорювачів Android.</string>
+     <string name="npu_no_driver">Спеціалізований драйвер NNAPI не знайдено. Інші середовища можуть працювати.</string>
+     <string name="npu_test_guard">Android не може підтвердити роботу NPU. Тести призупинено. Виберіть сумісну програму або грайте з CPU та GPU.</string>
+-    <string name="npu_included">Asterwake містить %1$s 0.10.0 як окремий застосунок. За запитом дозвольте встановлення з Asterwake і підтвердьте в Android. Потім дозвіл можна відкликати.</string>
++    <string name="npu_included">Wescomplie містить %1$s 0.10.0 як окремий застосунок. За запитом дозвольте встановлення з Wescomplie і підтвердьте в Android. Потім дозвіл можна відкликати.</string>
+     <string name="npu_risk">Kit потребує root-доступу і зниження захисту системи. Продовжуйте лише після успішного Check. Після активації запустіть Self-test і Check QNN.</string>
+     <string name="npu_support_note">Установіть додаткову підтримку NPU (%1$s) один раз для всіх ігор. Можна продовжити гру на GPU.</string>
+     <string name="npu_support_invalid">Не вдалося перевірити Asterwake NPU. Можна продовжити гру на GPU.</string>
+diff --git a/android/app/src/main/res/values-vi/strings.xml b/android/app/src/main/res/values-vi/strings.xml
+index ac766a3..94bada0 100644
+--- a/android/app/src/main/res/values-vi/strings.xml
++++ b/android/app/src/main/res/values-vi/strings.xml
+@@ -260,7 +260,7 @@
+     <string name="settings_theme">Chủ đề</string>
+     <string name="settings_this_launcher_cannot_pin_shortcuts">Trình khởi chạy này không thể ghim lối tắt.</string>
+     <string name="settings_this_release_has_no_notes">Bản phát hành này không có ghi chú.</string>
+-    <string name="settings_to_install_the_update_allow">Để cài bản cập nhật, hãy cho phép Asterwake cài ứng dụng (\"Cài đặt ứng dụng không xác định\") rồi quay lại.</string>
++    <string name="settings_to_install_the_update_allow">Để cài bản cập nhật, hãy cho phép Wescomplie cài ứng dụng (\"Cài đặt ứng dụng không xác định\") rồi quay lại.</string>
+     <string name="settings_ui_sounds">Âm thanh giao diện</string>
+     <string name="settings_update">Cập nhật</string>
+     <string name="settings_updates">Bản cập nhật</string>
+@@ -518,12 +518,12 @@
+     <string name="nx_manage">Quản lý tệp lưu trữ NX…</string>
+     <string name="nx_pick">Chọn tệp lưu trữ NX…</string>
+     <string name="nx_convert_action">Chuyển sang NX trên thiết bị này</string>
+-    <string name="nx_convert_confirm">Asterwake sẽ tạo một bản sao NX, xác minh rồi chuyển trò chơi sang dùng bản này. Hãy giữ NUP gốc để có thể chuyển lại bất cứ lúc nào. Chừa đủ chỗ cho tệp tạm và giữ ứng dụng mở.</string>
+-    <string name="nx_convert_running">Đang chuyển đổi dữ liệu trò chơi… Hãy giữ Asterwake mở.</string>
++    <string name="nx_convert_confirm">Wescomplie sẽ tạo một bản sao NX, xác minh rồi chuyển trò chơi sang dùng bản này. Hãy giữ NUP gốc để có thể chuyển lại bất cứ lúc nào. Chừa đủ chỗ cho tệp tạm và giữ ứng dụng mở.</string>
++    <string name="nx_convert_running">Đang chuyển đổi dữ liệu trò chơi… Hãy giữ Wescomplie mở.</string>
+     <string name="nx_convert_space">Hãy chừa đủ dung lượng trống cho tệp lưu trữ sau khi chuyển đổi và các tệp tạm.</string>
+     <string name="nx_convert_failed">Chuyển đổi sang NX chưa hoàn tất.</string>
+     <string name="nx_remove_action">Bỏ chọn NX</string>
+-    <string name="nx_remove_confirm">Dùng tệp trò chơi gốc và xóa mọi bản sao NX do Asterwake tạo. Tệp lưu trữ bạn chọn bằng trình chọn tệp vẫn ở nguyên vị trí.</string>
++    <string name="nx_remove_confirm">Dùng tệp trò chơi gốc và xóa mọi bản sao NX do Wescomplie tạo. Tệp lưu trữ bạn chọn bằng trình chọn tệp vẫn ở nguyên vị trí.</string>
+     <string name="nx_checking">Đang kiểm tra tệp lưu trữ NX…</string>
+     <string name="nx_pick_again">Chọn lại tệp lưu trữ NX phù hợp trong cài đặt Bộ nhớ của trò chơi.</string>
+     <string name="nx_single_program">Hiện chỉ có thể chơi bằng NX với gói chứa một chương trình.</string>
+@@ -638,7 +638,7 @@
+     <string name="err_save_busy">Đang sao lưu hoặc khôi phục dữ liệu lưu của %1$s. Hãy đợi hoàn tất để chơi.</string>
+     <string name="err_pack_busy">Đang xuất hoặc nhập gói của %1$s. Hãy đợi hoàn tất để chơi.</string>
+     <string name="err_no_app_can_open">Không có ứng dụng nào mở được %1$s</string>
+-    <string name="settings_adb_control_warning">Khi bật, adb và mọi ứng dụng khác trên điện thoại này đều có thể thêm trò chơi, bắt đầu Chuẩn bị, cài hoặc chọn trình điều khiển GPU qua trình khởi chạy Asterwake mà không cần hỏi bạn. Trình điều khiển GPU là mã chạy bên trong trò chơi. Chỉ bật khi dùng adb, sau đó hãy tắt đi.</string>
++    <string name="settings_adb_control_warning">Khi bật, adb và mọi ứng dụng khác trên điện thoại này đều có thể thêm trò chơi, bắt đầu Chuẩn bị, cài hoặc chọn trình điều khiển GPU qua trình khởi chạy Wescomplie mà không cần hỏi bạn. Trình điều khiển GPU là mã chạy bên trong trò chơi. Chỉ bật khi dùng adb, sau đó hãy tắt đi.</string>
+     <string name="home_pick_dump_folder_again">Chọn lại thư mục bản trích xuất của %1$s</string>
+     <string name="err_no_game_in_folder">%1$s không có main.npdm (trong base/exefs/, updates/&lt;version&gt;/exefs/ hoặc exefs/), tệp .nup hay thư mục trò chơi. Hãy chọn thư mục riêng của trò chơi, tệp .nup hoặc thư mục chứa các trò chơi.</string>
+     <string name="err_nup_rename">%1$s: hãy đổi tên để kết thúc bằng \".nup\" hoặc \".nsp\" (chữ thường). Trò chơi và công cụ chỉ đọc tên như vậy.</string>
+@@ -751,7 +751,7 @@
+     <string name="game_no_zip_assets">%1$s: không có tệp .zip trong các bản phát hành</string>
+     <string name="game_not_installed_reason">Chưa cài đặt: %1$s</string>
+     <string name="game_installed_and_picked">Đã cài và chọn %1$s</string>
+-    <string name="settings_banana_native_version">Asterwake %1$s</string>
++    <string name="settings_banana_native_version">Wescomplie %1$s</string>
+     <string name="settings_version_is_available">Đã có phiên bản %1$s</string>
+     <string name="settings_you_have_install_over">Bạn đang dùng %1$s. Cài đè sẽ giữ lại dữ liệu lưu, gói và cài đặt.</string>
+     <string name="settings_apk_size_from">%1$s · %2$s · từ %3$s</string>
+@@ -1210,7 +1210,7 @@
+     <string name="prepare_simulated">" (mô phỏng)"</string>
+     <string name="prepare_starting">Đang khởi động…</string>
+     <string name="prepare_name_is_ready_title">%1$s đã sẵn sàng chơi</string>
+-    <string name="prepare_open_and_tap_play">Mở Asterwake rồi chạm Chơi.</string>
++    <string name="prepare_open_and_tap_play">Mở Wescomplie rồi chạm Chơi.</string>
+     <string name="prepare_waiting_name">Đang chờ: %1$s</string>
+     <string name="prepare_could_not_prepare_name">Không chuẩn bị được %1$s</string>
+     <string name="prepare_paused_name">Đã tạm dừng: %1$s</string>
+@@ -1245,7 +1245,7 @@
+     <string name="game_by_touch_swipe_or_back">. Thao tác cảm ứng: vuốt vào trong từ cạnh phải hoặc nhấn Quay lại</string>
+     <string name="prepare_copying_progress">Đang sao chép %1$s: %2$s / %3$s GiB (%4$d %%)\n%5$s\n\nHãy giữ ứng dụng mở. Bản sao được lưu trong bộ nhớ của ứng dụng nên không cần quyền truy cập tất cả các tệp.</string>
+     <string name="game_aspect_native_laid_out">" (gốc: camera và menu được bố trí cho %1$s)"</string>
+-    <string name="game_hold60_text">Tắt: trò chơi chuyển xuống 30 fps khi không giữ được 60, giống như trên máy chơi game. Bật: trò chơi luôn chạy ở chế độ 60 fps và Asterwake không giữ lại khung hình nên không chuyển xuống 30. Tốc độ khung hình kém ổn định hơn và trò chơi chạy chậm hơn một chút khi dưới 60. Chỉ dùng với giới hạn 60 fps</string>
++    <string name="game_hold60_text">Tắt: trò chơi chuyển xuống 30 fps khi không giữ được 60, giống như trên máy chơi game. Bật: trò chơi luôn chạy ở chế độ 60 fps và Wescomplie không giữ lại khung hình nên không chuyển xuống 30. Tốc độ khung hình kém ổn định hơn và trò chơi chạy chậm hơn một chút khi dưới 60. Chỉ dùng với giới hạn 60 fps</string>
+     <string name="game_present_only_note">Tính năng thử nghiệm cho trò chơi này: chỉ giới hạn tần suất hiển thị hình ảnh, không giới hạn tốc độ trò chơi. Có thể gặp lỗi như trò chơi chạy chậm hoặc nhanh hơn.</string>
+     <string name="prepare_save_default_earlier">" (mặc định: dữ liệu lưu của phiên bản trước, bên cạnh trò chơi. Lần khởi động tiếp theo sẽ sao chép dữ liệu vào bộ nhớ ứng dụng, %1$s, rồi dùng từ đó. Thư mục này luôn được giữ nguyên)"</string>
+     <string name="prepare_save_default_in_app_copied">" (mặc định: trong bộ nhớ ứng dụng, sao chép từ %1$s và giữ nguyên thư mục đó)."</string>
+@@ -1670,7 +1670,7 @@
+     <string name="npu_first">Trước trò chơi đầu tiên</string>
+     <string name="npu_refused">Khi phiên DSP bị từ chối</string>
+     <string name="npu_kit_auto">Mở Thor NPU Kit đã xác minh khi cần. Sau khi khởi động lại, hãy xác nhận việc kích hoạt trong Kit.</string>
+-    <string name="npu_missing">Asterwake không thể xác minh bản %1$s này. Hãy tải bản chính thức 0.10.0 trở lên từ GitHub.</string>
++    <string name="npu_missing">Wescomplie không thể xác minh bản %1$s này. Hãy tải bản chính thức 0.10.0 trở lên từ GitHub.</string>
+     <string name="npu_confirm">Android ẩn trạng thái DSP. Chỉ xác nhận nếu thiết bị đã hiển thị “NPU on” kể từ lần khởi động lại gần nhất. Chọn sai có thể khiến thiết bị khởi động lại.</string>
+     <string name="npu_stopped">DSP đã dừng.</string>
+     <string name="npu_local">Chỉ dùng tính năng tích hợp</string>
+@@ -1679,19 +1679,19 @@
+     <string name="npu_get">Tải Kit</string>
+     <string name="npu_open">Mở Kit</string>
+     <string name="npu_absent">Cần thiết lập NPU\n\nĐể dùng NPU trên thiết bị này, hãy cài %1$s 0.10.0 trở lên từ GitHub. Ứng dụng này không bắt buộc.</string>
+-    <string name="npu_switch">Đã cài đặt %1$s. Hãy chạy kiểm tra rồi chọn “Switch on”. Chỉ xác nhận trong Asterwake sau khi Kit hiển thị “NPU on”.</string>
++    <string name="npu_switch">Đã cài đặt %1$s. Hãy chạy kiểm tra rồi chọn “Switch on”. Chỉ xác nhận trong Wescomplie sau khi Kit hiển thị “NPU on”.</string>
+     <string name="npu_warning">Hãy lưu trò chơi trước. Bật NPU có thể khiến thiết bị khởi động lại.</string>
+     <string name="npu_graphics">Đã tải thư viện DSP của Qualcomm. Trò chơi vẫn cần xác minh quyền truy cập.</string>
+     <string name="npu_picture_check">Chọn một tính năng trong %1$s. Khi tạo khung hình, hãy kiểm tra cách xử lý chuyển động trong bảng điều khiển trong trò chơi.</string>
+     <string name="npu_enable">Dùng NPU cho trò chơi này</string>
+-    <string name="npu_enable_note">Khi khởi chạy, Asterwake yêu cầu quyền truy cập NPU cho các tác vụ được hỗ trợ. Khi tắt, các cài đặt vẫn được giữ lại.</string>
++    <string name="npu_enable_note">Khi khởi chạy, Wescomplie yêu cầu quyền truy cập NPU cho các tác vụ được hỗ trợ. Khi tắt, các cài đặt vẫn được giữ lại.</string>
+     <string name="npu_test">Thiết lập và kiểm tra NPU</string>
+-    <string name="npu_builtin">Asterwake trực tiếp sử dụng các bộ tăng tốc hiện có. Kiểm tra khả năng hỗ trợ hoặc chọn ứng dụng hỗ trợ cho mọi trò chơi.</string>
++    <string name="npu_builtin">Wescomplie trực tiếp sử dụng các bộ tăng tốc hiện có. Kiểm tra khả năng hỗ trợ hoặc chọn ứng dụng hỗ trợ cho mọi trò chơi.</string>
+     <string name="npu_result">%1$d trong số %2$d trình điều khiển NNAPI vượt qua bài kiểm tra phép cộng</string>
+-    <string name="npu_test_failed">Asterwake không thể kiểm tra trình điều khiển bộ tăng tốc của Android.</string>
++    <string name="npu_test_failed">Wescomplie không thể kiểm tra trình điều khiển bộ tăng tốc của Android.</string>
+     <string name="npu_no_driver">Không tìm thấy trình điều khiển NNAPI chuyên dụng. Các môi trường thực thi khác vẫn có thể hoạt động.</string>
+     <string name="npu_test_guard">Android không thể xác nhận NPU đang bật. Đã tạm dừng kiểm tra. Chọn ứng dụng hỗ trợ tương thích hoặc tiếp tục chơi bằng CPU và GPU.</string>
+-    <string name="npu_included">Asterwake tích hợp %1$s 0.10.0 dưới dạng ứng dụng riêng. Khi được hỏi, hãy cho phép cài đặt từ Asterwake và xác nhận trên Android. Bạn có thể thu hồi quyền sau đó.</string>
++    <string name="npu_included">Wescomplie tích hợp %1$s 0.10.0 dưới dạng ứng dụng riêng. Khi được hỏi, hãy cho phép cài đặt từ Wescomplie và xác nhận trên Android. Bạn có thể thu hồi quyền sau đó.</string>
+     <string name="npu_risk">Kit cần quyền root và giảm mức bảo vệ hệ thống. Chỉ tiếp tục nếu Check thành công. Sau khi bật, chạy Self-test và Check QNN.</string>
+     <string name="npu_support_note">Cài đặt hỗ trợ NPU tùy chọn (%1$s) một lần cho mọi trò chơi. Bạn có thể tiếp tục chơi bằng GPU.</string>
+     <string name="npu_support_invalid">Không thể xác minh Asterwake NPU. Bạn có thể tiếp tục chơi bằng GPU.</string>
+diff --git a/android/app/src/main/res/values-zh-rCN/strings.xml b/android/app/src/main/res/values-zh-rCN/strings.xml
+index c772397..0039ee8 100644
+--- a/android/app/src/main/res/values-zh-rCN/strings.xml
++++ b/android/app/src/main/res/values-zh-rCN/strings.xml
+@@ -260,7 +260,7 @@
+     <string name="settings_theme">主题</string>
+     <string name="settings_this_launcher_cannot_pin_shortcuts">此启动器无法固定快捷方式。</string>
+     <string name="settings_this_release_has_no_notes">此版本没有更新说明。</string>
+-    <string name="settings_to_install_the_update_allow">要安装更新，请允许 Asterwake 安装应用（“安装未知应用”），然后返回。</string>
++    <string name="settings_to_install_the_update_allow">要安装更新，请允许 Wescomplie 安装应用（“安装未知应用”），然后返回。</string>
+     <string name="settings_ui_sounds">界面声音</string>
+     <string name="settings_update">更新</string>
+     <string name="settings_updates">更新</string>
+@@ -604,7 +604,7 @@
+     <string name="err_save_busy">%1$s 的存档备份或恢复仍在进行：“开始游戏”将等待其完成。</string>
+     <string name="err_pack_busy">%1$s 的游戏包导出或导入仍在进行：“开始游戏”将等待其完成。</string>
+     <string name="err_no_app_can_open">没有应用可以打开 %1$s</string>
+-    <string name="settings_adb_control_warning">开启后，adb 以及这部手机上的任何其他应用都可以通过 Asterwake 的启动器添加游戏、开始准备、安装或选择 GPU 驱动，而无需询问你。GPU 驱动是在游戏内部运行的代码。请仅在使用 adb 时开启，用完后再关闭。</string>
++    <string name="settings_adb_control_warning">开启后，adb 以及这部手机上的任何其他应用都可以通过 Wescomplie 的启动器添加游戏、开始准备、安装或选择 GPU 驱动，而无需询问你。GPU 驱动是在游戏内部运行的代码。请仅在使用 adb 时开启，用完后再关闭。</string>
+     <string name="home_pick_dump_folder_again">重新选择 %1$s 的转储文件夹</string>
+     <string name="err_no_game_in_folder">%1$s 中没有 main.npdm（base/exefs/、updates/&lt;version&gt;/exefs/ 或 exefs/）、没有 .nup 文件，也没有游戏文件夹。请选择游戏自己的文件夹、其 .nup 文件，或存放你游戏的文件夹。</string>
+     <string name="err_nup_rename">%1$s：请重命名，使其名称以“.nup”或“.nsp”结尾（小写）；游戏和工具只读取该名称。</string>
+@@ -717,7 +717,7 @@
+     <string name="game_no_zip_assets">%1$s：其发布版本中没有 .zip 资源</string>
+     <string name="game_not_installed_reason">未安装：%1$s</string>
+     <string name="game_installed_and_picked">已安装并选用 %1$s</string>
+-    <string name="settings_banana_native_version">Asterwake %1$s</string>
++    <string name="settings_banana_native_version">Wescomplie %1$s</string>
+     <string name="settings_version_is_available">版本 %1$s 可用</string>
+     <string name="settings_you_have_install_over">你当前的版本是 %1$s。直接覆盖安装：存档、游戏包和设置都会保留。</string>
+     <string name="settings_apk_size_from">%1$s · %2$s · 来自 %3$s</string>
+@@ -1176,7 +1176,7 @@
+     <string name="prepare_simulated">（模拟）</string>
+     <string name="prepare_starting">正在开始…</string>
+     <string name="prepare_name_is_ready_title">%1$s 已可游玩</string>
+-    <string name="prepare_open_and_tap_play">打开 Asterwake 并点按“开始游戏”。</string>
++    <string name="prepare_open_and_tap_play">打开 Wescomplie 并点按“开始游戏”。</string>
+     <string name="prepare_waiting_name">等待中：%1$s</string>
+     <string name="prepare_could_not_prepare_name">无法准备 %1$s</string>
+     <string name="prepare_paused_name">已暂停：%1$s</string>
+@@ -1211,7 +1211,7 @@
+     <string name="game_by_touch_swipe_or_back">。触屏操作：从右边缘向内滑动，或按返回键</string>
+     <string name="prepare_copying_progress">正在复制 %1$s：%2$s / %3$s GiB（%4$d %%）\n%5$s\n\n请保持应用打开。复制到应用自己的存储空间，因此不需要“所有文件”访问权限。</string>
+     <string name="game_aspect_native_laid_out">（原生：镜头和菜单按 %1$s 布局）</string>
+-    <string name="game_hold60_text">关：游戏无法维持 60 时降到 30 fps，与主机相同。开：游戏始终运行其 60 fps 模式，Asterwake 不会停帧，因此不会降到 30；帧率不够均匀，且低于 60 时游戏会稍慢一些。仅在使用 60 fps 上限时</string>
++    <string name="game_hold60_text">关：游戏无法维持 60 时降到 30 fps，与主机相同。开：游戏始终运行其 60 fps 模式，Wescomplie 不会停帧，因此不会降到 30；帧率不够均匀，且低于 60 时游戏会稍慢一些。仅在使用 60 fps 上限时</string>
+     <string name="game_present_only_note">此游戏为实验性：上限只限制画面显示的频率，不限制游戏本身。可能出现问题（例如游戏变慢或变快）。</string>
+     <string name="prepare_save_default_earlier">（默认：你早期版本的存档，位于游戏旁边。游戏下次启动时会把它复制到应用存储 %1$s 中，并从那里游玩；此文件夹不会被更改）</string>
+     <string name="prepare_save_default_in_app_copied">（默认：在应用存储中；从 %1$s 复制而来，原文件夹保持不变）。</string>
+@@ -1646,12 +1646,12 @@
+     <string name="nx_manage">管理 NX 归档…</string>
+     <string name="nx_pick">选择 NX 存档…</string>
+     <string name="nx_convert_action">在此设备上转换为 NX</string>
+-    <string name="nx_convert_confirm">Asterwake 会创建 NX 副本，并在验证通过后将此游戏切换到 NX。请保留原始 NUP，以便随时切换回来。请保持应用打开，并为临时文件预留空间。</string>
+-    <string name="nx_convert_running">正在转换游戏数据…请保持 Asterwake 打开。</string>
++    <string name="nx_convert_confirm">Wescomplie 会创建 NX 副本，并在验证通过后将此游戏切换到 NX。请保留原始 NUP，以便随时切换回来。请保持应用打开，并为临时文件预留空间。</string>
++    <string name="nx_convert_running">正在转换游戏数据…请保持 Wescomplie 打开。</string>
+     <string name="nx_convert_space">请为转换后的存档和临时文件预留足够的空间。</string>
+     <string name="nx_convert_failed">NX 转换未完成。</string>
+     <string name="nx_remove_action">移除所选 NX</string>
+-    <string name="nx_remove_confirm">使用原始游戏文件，并移除由 Asterwake 创建的 NX 副本。从文件选择器选取的存档会保留在原处。</string>
++    <string name="nx_remove_confirm">使用原始游戏文件，并移除由 Wescomplie 创建的 NX 副本。从文件选择器选取的存档会保留在原处。</string>
+     <string name="nx_checking">正在检查 NX 存档…</string>
+     <string name="nx_pick_again">请在游戏的存储设置中重新选择匹配的 NX 存档。</string>
+     <string name="nx_single_program">NX 运行目前支持单程序运行包。</string>
+@@ -1671,7 +1671,7 @@
+     <string name="npu_first">首次启动游戏前</string>
+     <string name="npu_refused">DSP 会话被拒绝时</string>
+     <string name="npu_kit_auto">需要时打开已验证的 Thor NPU Kit。重启后请在 Kit 中确认启用。</string>
+-    <string name="npu_missing">Asterwake 无法验证此 %1$s。请从 GitHub 获取官方 0.10.0 或更高版本。</string>
++    <string name="npu_missing">Wescomplie 无法验证此 %1$s。请从 GitHub 获取官方 0.10.0 或更高版本。</string>
+     <string name="npu_confirm">Android 隐藏了 DSP 状态。仅当设备在上次重启后显示“NPU on”时才确认。选错可能导致设备重启。</string>
+     <string name="npu_stopped">DSP 已停止。</string>
+     <string name="npu_local">仅使用内置功能</string>
+@@ -1680,19 +1680,19 @@
+     <string name="npu_get">获取套件</string>
+     <string name="npu_open">打开套件</string>
+     <string name="npu_absent">需要设置 NPU\n\n此设备可从 GitHub 安装 %1$s 0.10.0 或更高版本。此应用为可选项。</string>
+-    <string name="npu_switch">已安装 %1$s。运行检查，然后选择“Switch on”。仅在套件显示“NPU on”后才在 Asterwake 中确认。</string>
++    <string name="npu_switch">已安装 %1$s。运行检查，然后选择“Switch on”。仅在套件显示“NPU on”后才在 Wescomplie 中确认。</string>
+     <string name="npu_warning">请先保存游戏。开启 NPU 可能导致设备重启。</string>
+     <string name="npu_graphics">已加载高通 DSP 库。仍需在游戏中验证能否访问。</string>
+     <string name="npu_picture_check">在“%1$s”中选择功能。使用帧生成时，请在游戏内面板中查看运动处理状态。</string>
+     <string name="npu_enable">为此游戏使用 NPU</string>
+-    <string name="npu_enable_note">启动时，Asterwake 会为支持的任务请求使用 NPU。关闭后保留设置。</string>
++    <string name="npu_enable_note">启动时，Wescomplie 会为支持的任务请求使用 NPU。关闭后保留设置。</string>
+     <string name="npu_test">NPU 设置与测试</string>
+-    <string name="npu_builtin">Asterwake 直接使用可用的加速器。检查支持情况或为所有游戏选择辅助应用。</string>
++    <string name="npu_builtin">Wescomplie 直接使用可用的加速器。检查支持情况或为所有游戏选择辅助应用。</string>
+     <string name="npu_result">通过加法测试的 NNAPI 驱动 — %1$d / %2$d</string>
+-    <string name="npu_test_failed">Asterwake 无法检查 Android 加速器驱动程序。</string>
++    <string name="npu_test_failed">Wescomplie 无法检查 Android 加速器驱动程序。</string>
+     <string name="npu_no_driver">未找到专用 NNAPI 驱动。其他运行时仍可能可用。</string>
+     <string name="npu_test_guard">Android 无法确认 NPU 已开启，测试已暂停。请选择兼容的辅助应用，或继续使用 CPU 和 GPU 游玩。</string>
+-    <string name="npu_included">Asterwake 内含独立应用 %1$s 0.10.0。请按提示允许来自 Asterwake 的安装，然后在 Android 中确认。之后可以撤销此权限。</string>
++    <string name="npu_included">Wescomplie 内含独立应用 %1$s 0.10.0。请按提示允许来自 Wescomplie 的安装，然后在 Android 中确认。之后可以撤销此权限。</string>
+     <string name="npu_risk">Kit 需要 root 权限并降低系统防护。仅在 Check 通过后继续。启用后请运行 Self-test 和 Check QNN。</string>
+     <string name="npu_support_note">可选的 NPU 支持组件（%1$s）只需安装一次，所有游戏均可使用。你也可以继续使用 GPU 游玩。</string>
+     <string name="npu_support_invalid">无法验证 Asterwake NPU。你可以继续使用 GPU 游玩。</string>
+diff --git a/android/app/src/main/res/values-zh-rTW/strings.xml b/android/app/src/main/res/values-zh-rTW/strings.xml
+index f4e34f5..2157cf6 100644
+--- a/android/app/src/main/res/values-zh-rTW/strings.xml
++++ b/android/app/src/main/res/values-zh-rTW/strings.xml
+@@ -260,7 +260,7 @@
+     <string name="settings_theme">主題</string>
+     <string name="settings_this_launcher_cannot_pin_shortcuts">此啟動器無法固定快捷方式。</string>
+     <string name="settings_this_release_has_no_notes">此版本沒有更新說明。</string>
+-    <string name="settings_to_install_the_update_allow">要安裝更新，請允許 Asterwake 安裝應用程式（“安裝未知應用程式”），然後返回。</string>
++    <string name="settings_to_install_the_update_allow">要安裝更新，請允許 Wescomplie 安裝應用程式（“安裝未知應用程式”），然後返回。</string>
+     <string name="settings_ui_sounds">界面聲音</string>
+     <string name="settings_update">更新</string>
+     <string name="settings_updates">更新</string>
+@@ -604,7 +604,7 @@
+     <string name="err_save_busy">%1$s 的存檔備份或恢復仍在進行：“開始遊戲”將等待其完成。</string>
+     <string name="err_pack_busy">%1$s 的遊戲包匯出或匯入仍在進行：“開始遊戲”將等待其完成。</string>
+     <string name="err_no_app_can_open">沒有應用程式可以開啟 %1$s</string>
+-    <string name="settings_adb_control_warning">開啟後，adb 以及這部手機上的任何其他應用程式都可以透過 Asterwake 的啟動器新增遊戲、開始準備、安裝或選擇 GPU 驅動，而無需詢問你。GPU 驅動是在遊戲內部執行的程式碼。請僅在使用 adb 時開啟，用完後再關閉。</string>
++    <string name="settings_adb_control_warning">開啟後，adb 以及這部手機上的任何其他應用程式都可以透過 Wescomplie 的啟動器新增遊戲、開始準備、安裝或選擇 GPU 驅動，而無需詢問你。GPU 驅動是在遊戲內部執行的程式碼。請僅在使用 adb 時開啟，用完後再關閉。</string>
+     <string name="home_pick_dump_folder_again">重新選擇 %1$s 的傾印資料夾</string>
+     <string name="err_no_game_in_folder">%1$s 中沒有 main.npdm（base/exefs/、updates/&lt;version&gt;/exefs/ 或 exefs/）、沒有 .nup 檔案，也沒有遊戲資料夾。請選擇遊戲自己的資料夾、其 .nup 檔案，或存放你遊戲的資料夾。</string>
+     <string name="err_nup_rename">%1$s：請重命名，使其名稱以“.nup”或“.nsp”結尾（小寫）；遊戲和工具只讀取該名稱。</string>
+@@ -717,7 +717,7 @@
+     <string name="game_no_zip_assets">%1$s：其發佈版本中沒有 .zip 資源</string>
+     <string name="game_not_installed_reason">未安裝：%1$s</string>
+     <string name="game_installed_and_picked">已安裝並選用 %1$s</string>
+-    <string name="settings_banana_native_version">Asterwake %1$s</string>
++    <string name="settings_banana_native_version">Wescomplie %1$s</string>
+     <string name="settings_version_is_available">版本 %1$s 可用</string>
+     <string name="settings_you_have_install_over">你當前的版本是 %1$s。直接覆蓋安裝：存檔、遊戲包和設定都會保留。</string>
+     <string name="settings_apk_size_from">%1$s · %2$s · 來自 %3$s</string>
+@@ -1174,7 +1174,7 @@
+     <string name="prepare_simulated">（模擬）</string>
+     <string name="prepare_starting">正在開始…</string>
+     <string name="prepare_name_is_ready_title">%1$s 已可遊玩</string>
+-    <string name="prepare_open_and_tap_play">開啟 Asterwake 並點按“開始遊戲”。</string>
++    <string name="prepare_open_and_tap_play">開啟 Wescomplie 並點按“開始遊戲”。</string>
+     <string name="prepare_waiting_name">等待中：%1$s</string>
+     <string name="prepare_could_not_prepare_name">無法準備 %1$s</string>
+     <string name="prepare_paused_name">已暫停：%1$s</string>
+@@ -1209,7 +1209,7 @@
+     <string name="game_by_touch_swipe_or_back">。觸屏操作：從右邊緣向內滑動，或按返回鍵</string>
+     <string name="prepare_copying_progress">正在複製 %1$s：%2$s / %3$s GiB（%4$d %%）\n%5$s\n\n請保持應用程式開啟。複製到應用程式自己的儲存空間，因此不需要“所有檔案”存取權限。</string>
+     <string name="game_aspect_native_laid_out">（原生：鏡頭和選單按 %1$s 佈局）</string>
+-    <string name="game_hold60_text">關：遊戲無法維持 60 時降到 30 fps，與主機相同。開：遊戲始終執行其 60 fps 模式，Asterwake 不會停影格，因此不會降到 30；影格率不夠均勻，且低於 60 時遊戲會稍慢一些。僅在使用 60 fps 上限時</string>
++    <string name="game_hold60_text">關：遊戲無法維持 60 時降到 30 fps，與主機相同。開：遊戲始終執行其 60 fps 模式，Wescomplie 不會停影格，因此不會降到 30；影格率不夠均勻，且低於 60 時遊戲會稍慢一些。僅在使用 60 fps 上限時</string>
+     <string name="game_present_only_note">此遊戲為實驗性：上限只限制畫面顯示的頻率，不限制遊戲本身。可能出現問題（例如遊戲變慢或變快）。</string>
+     <string name="prepare_save_default_earlier">（預設：你早期版本的存檔，位於遊戲旁邊。遊戲下次啟動時會把它複製到應用程式儲存 %1$s 中，並從那裡遊玩；此資料夾不會被更改）</string>
+     <string name="prepare_save_default_in_app_copied">（預設：在應用程式儲存中；從 %1$s 複製而來，原資料夾保持不變）。</string>
+@@ -1647,12 +1647,12 @@
+     <string name="nx_manage">管理 NX 封存檔…</string>
+     <string name="nx_pick">選擇 NX 封存檔…</string>
+     <string name="nx_convert_action">在此裝置上轉換為 NX</string>
+-    <string name="nx_convert_confirm">Asterwake 會建立 NX 副本，並在驗證通過後將遊戲切換至 NX。請保留原始 NUP，以便隨時切換回來。請保持應用程式開啟，並為暫存檔預留空間。</string>
+-    <string name="nx_convert_running">正在轉換遊戲資料…請保持 Asterwake 開啟。</string>
++    <string name="nx_convert_confirm">Wescomplie 會建立 NX 副本，並在驗證通過後將遊戲切換至 NX。請保留原始 NUP，以便隨時切換回來。請保持應用程式開啟，並為暫存檔預留空間。</string>
++    <string name="nx_convert_running">正在轉換遊戲資料…請保持 Wescomplie 開啟。</string>
+     <string name="nx_convert_space">請為轉換後的封存檔和暫存檔保留足夠空間。</string>
+     <string name="nx_convert_failed">NX 轉換未完成。</string>
+     <string name="nx_remove_action">移除選取的 NX</string>
+-    <string name="nx_remove_confirm">使用原始遊戲檔案，並移除由 Asterwake 建立的 NX 副本。從檔案選擇器選取的封存檔會保留在原處。</string>
++    <string name="nx_remove_confirm">使用原始遊戲檔案，並移除由 Wescomplie 建立的 NX 副本。從檔案選擇器選取的封存檔會保留在原處。</string>
+     <string name="nx_checking">正在檢查 NX 封存檔…</string>
+     <string name="nx_pick_again">請在遊戲的儲存空間設定中重新選擇相符的 NX 封存檔。</string>
+     <string name="nx_single_program">NX 執行目前支援單程式套件。</string>
+@@ -1672,7 +1672,7 @@
+     <string name="npu_first">首次啟動遊戲前</string>
+     <string name="npu_refused">DSP 工作階段遭拒時</string>
+     <string name="npu_kit_auto">需要時開啟已驗證的 Thor NPU Kit。重新啟動後請在 Kit 中確認啟用。</string>
+-    <string name="npu_missing">Asterwake 無法驗證此 %1$s。請從 GitHub 取得官方 0.10.0 或更新版本。</string>
++    <string name="npu_missing">Wescomplie 無法驗證此 %1$s。請從 GitHub 取得官方 0.10.0 或更新版本。</string>
+     <string name="npu_confirm">Android 隱藏了 DSP 狀態。僅在裝置於上次重新啟動後顯示「NPU on」時確認。選錯可能會導致裝置重新啟動。</string>
+     <string name="npu_stopped">DSP 已停止。</string>
+     <string name="npu_local">僅使用內建功能</string>
+@@ -1681,19 +1681,19 @@
+     <string name="npu_get">取得套件</string>
+     <string name="npu_open">開啟套件</string>
+     <string name="npu_absent">需要設定 NPU\n\n此裝置可從 GitHub 安裝 %1$s 0.10.0 或更新版本。此應用程式為選用項目。</string>
+-    <string name="npu_switch">已安裝 %1$s。執行檢查後選擇「Switch on」。僅在套件顯示「NPU on」後才在 Asterwake 中確認。</string>
++    <string name="npu_switch">已安裝 %1$s。執行檢查後選擇「Switch on」。僅在套件顯示「NPU on」後才在 Wescomplie 中確認。</string>
+     <string name="npu_warning">請先儲存遊戲。開啟 NPU 可能導致裝置重新啟動。</string>
+     <string name="npu_graphics">已載入高通 DSP 程式庫。仍需在遊戲中驗證存取權限。</string>
+     <string name="npu_picture_check">請在「%1$s」中選擇功能。使用影格生成時，請在遊戲內面板查看動態處理狀態。</string>
+     <string name="npu_enable">為此遊戲使用 NPU</string>
+-    <string name="npu_enable_note">啟動時，Asterwake 會為支援的工作要求使用 NPU。關閉後保留設定。</string>
++    <string name="npu_enable_note">啟動時，Wescomplie 會為支援的工作要求使用 NPU。關閉後保留設定。</string>
+     <string name="npu_test">NPU 設定與測試</string>
+-    <string name="npu_builtin">Asterwake 直接使用可用的加速器。檢查支援狀態或為所有遊戲選擇輔助應用程式。</string>
++    <string name="npu_builtin">Wescomplie 直接使用可用的加速器。檢查支援狀態或為所有遊戲選擇輔助應用程式。</string>
+     <string name="npu_result">通過加法測試的 NNAPI 驅動程式 — %1$d / %2$d</string>
+-    <string name="npu_test_failed">Asterwake 無法檢查 Android 加速器驅動程式。</string>
++    <string name="npu_test_failed">Wescomplie 無法檢查 Android 加速器驅動程式。</string>
+     <string name="npu_no_driver">找不到專用 NNAPI 驅動程式。其他執行環境仍可能可用。</string>
+     <string name="npu_test_guard">Android 無法確認 NPU 已開啟，測試已暫停。請選擇相容的輔助應用程式，或繼續使用 CPU 和 GPU 遊玩。</string>
+-    <string name="npu_included">Asterwake 內含獨立應用程式 %1$s 0.10.0。請依提示允許來自 Asterwake 的安裝，並在 Android 中確認。之後可撤銷此權限。</string>
++    <string name="npu_included">Wescomplie 內含獨立應用程式 %1$s 0.10.0。請依提示允許來自 Wescomplie 的安裝，並在 Android 中確認。之後可撤銷此權限。</string>
+     <string name="npu_risk">Kit 需要 root 權限並降低系統防護。僅在 Check 通過後繼續。啟用後請執行 Self-test 和 Check QNN。</string>
+     <string name="npu_support_note">選用的 NPU 支援元件（%1$s）只需安裝一次，所有遊戲皆可使用。你也可以繼續使用 GPU 遊玩。</string>
+     <string name="npu_support_invalid">無法驗證 Asterwake NPU。你可以繼續使用 GPU 遊玩。</string>
+diff --git a/android/app/src/main/res/values/strings.xml b/android/app/src/main/res/values/strings.xml
+index 50c9b93..56856b8 100644
+--- a/android/app/src/main/res/values/strings.xml
++++ b/android/app/src/main/res/values/strings.xml
+@@ -276,7 +276,7 @@
+     <string name="settings_theme">Theme</string>
+     <string name="settings_this_launcher_cannot_pin_shortcuts">This launcher cannot pin shortcuts.</string>
+     <string name="settings_this_release_has_no_notes">This release has no notes.</string>
+-    <string name="settings_to_install_the_update_allow">To install the update, allow Asterwake to install apps (\"Install unknown apps\"), then come back.</string>
++    <string name="settings_to_install_the_update_allow">To install the update, allow Wescomplie to install apps (\"Install unknown apps\"), then come back.</string>
+     <string name="settings_ui_sounds">UI sounds</string>
+     <string name="settings_update">Update</string>
+     <string name="settings_updates">Updates</string>
+@@ -544,12 +544,12 @@
+     <string name="nx_manage">Manage NX archive…</string>
+     <string name="nx_pick">Choose NX archive…</string>
+     <string name="nx_convert_action">Convert to NX on this device</string>
+-    <string name="nx_convert_confirm">Asterwake will create an NX copy and switch this game to it after validation. Keep the original NUP. You can switch back at any time. Leave room for temporary files and keep the app open.</string>
+-    <string name="nx_convert_running">Converting game data… Keep Asterwake open.</string>
++    <string name="nx_convert_confirm">Wescomplie will create an NX copy and switch this game to it after validation. Keep the original NUP. You can switch back at any time. Leave room for temporary files and keep the app open.</string>
++    <string name="nx_convert_running">Converting game data… Keep Wescomplie open.</string>
+     <string name="nx_convert_space">Leave enough free storage for the converted archive and temporary files.</string>
+     <string name="nx_convert_failed">NX conversion did not complete.</string>
+     <string name="nx_remove_action">Remove NX selection</string>
+-    <string name="nx_remove_confirm">Use the original game files and remove any NX copy made by Asterwake. An archive you selected from the file picker stays where it is.</string>
++    <string name="nx_remove_confirm">Use the original game files and remove any NX copy made by Wescomplie. An archive you selected from the file picker stays where it is.</string>
+     <string name="nx_checking">Checking the NX archive…</string>
+     <string name="nx_pick_again">Choose the matching NX archive again in the game’s Storage settings.</string>
+     <string name="nx_single_program">NX playback currently supports single-program packs.</string>
+@@ -671,7 +671,7 @@
+     <string name="err_no_app_can_open">No app can open %1$s</string>
+ 
+     <!-- placeholders (MainActivity dialogs) -->
+-    <string name="settings_adb_control_warning">While it is on, adb, and any other app on this phone, can add games, start Prepare and install or pick a GPU driver through Asterwake\'s launcher, without asking you. A GPU driver is code that runs inside the game. Turn it on only while you use adb, then off again.</string>
++    <string name="settings_adb_control_warning">While it is on, adb, and any other app on this phone, can add games, start Prepare and install or pick a GPU driver through Wescomplie\'s launcher, without asking you. A GPU driver is code that runs inside the game. Turn it on only while you use adb, then off again.</string>
+     <string name="home_pick_dump_folder_again">Pick the dump folder of %1$s again</string>
+     <string name="err_no_game_in_folder">%1$s has no main.npdm (base/exefs/, updates/&lt;version&gt;/exefs/ or exefs/), no .nup file and no game folder in it. Pick the game\'s own folder, its .nup file, or the folder that holds your games.</string>
+     <string name="err_nup_rename">%1$s: rename it so that its name ends in ".nup" or ".nsp" (lower case); the game and the tools read only that name.</string>
+@@ -800,7 +800,7 @@
+     <string name="game_installed_and_picked">Installed and picked %1$s</string>
+ 
+     <!-- placeholders (update, release page, Ui, controller mapping) -->
+-    <string name="settings_banana_native_version">Asterwake %1$s</string>
++    <string name="settings_banana_native_version">Wescomplie %1$s</string>
+     <string name="settings_version_is_available">Version %1$s is available</string>
+     <string name="settings_you_have_install_over">You have %1$s. Install over it: saves, packs and settings are kept.</string>
+     <string name="settings_apk_size_from">%1$s · %2$s · from %3$s</string>
+@@ -1287,7 +1287,7 @@
+     <string name="prepare_simulated">" (simulated)"</string>
+     <string name="prepare_starting">Starting…</string>
+     <string name="prepare_name_is_ready_title">%1$s is ready to play</string>
+-    <string name="prepare_open_and_tap_play">Open Asterwake and tap Play.</string>
++    <string name="prepare_open_and_tap_play">Open Wescomplie and tap Play.</string>
+     <string name="prepare_waiting_name">Waiting: %1$s</string>
+     <string name="prepare_could_not_prepare_name">Could not prepare %1$s</string>
+     <string name="prepare_paused_name">Paused: %1$s</string>
+@@ -1324,7 +1324,7 @@
+     <string name="game_by_touch_swipe_or_back">. By touch: swipe in from the right edge, or Back</string>
+     <string name="prepare_copying_progress">Copying %1$s: %2$s of %3$s GiB (%4$d %%)\n%5$s\n\nKeep the app open. The copy goes to the app\'s own storage, so it needs no All files access.</string>
+     <string name="game_aspect_native_laid_out">" (native: cameras and menus laid out for %1$s)"</string>
+-    <string name="game_hold60_text">Off: the game drops to 30 fps when it cannot keep 60, as on the console. On: the game always runs its 60 fps mode and Asterwake does not hold frames, so it never drops to 30; the frame rate is less even and the game runs a little slower while under 60. Only with the 60 fps cap</string>
++    <string name="game_hold60_text">Off: the game drops to 30 fps when it cannot keep 60, as on the console. On: the game always runs its 60 fps mode and Wescomplie does not hold frames, so it never drops to 30; the frame rate is less even and the game runs a little slower while under 60. Only with the 60 fps cap</string>
+     <string name="game_present_only_note">Experimental for this game: the cap only limits how often the picture is shown, not the game itself. Expect bugs (for example the game running slower or faster).</string>
+ 
+     <!-- second sweep: folders, packs, mapping, controls, profile -->
+@@ -1765,8 +1765,8 @@
+     <string name="npu_first">Before the first game</string>
+     <string name="npu_refused">If the DSP session is denied</string>
+     <string name="npu_kit_auto">Guides you through setup when needed. The Kit asks before each activation.</string>
+-    <string name="npu_missing">Asterwake can’t verify this copy of %1$s. Get the official release (0.10.0 or later) from GitHub.</string>
+-    <string name="npu_confirm">Android hides the DSP state. Confirm only if you verified “NPU on” since the last reboot. Asterwake will try the NPU now. If it’s off, your device may restart.</string>
++    <string name="npu_missing">Wescomplie can’t verify this copy of %1$s. Get the official release (0.10.0 or later) from GitHub.</string>
++    <string name="npu_confirm">Android hides the DSP state. Confirm only if you verified “NPU on” since the last reboot. Wescomplie will try the NPU now. If it’s off, your device may restart.</string>
+     <string name="npu_stopped">The DSP is stopped.</string>
+     <string name="npu_local">Built-in only</string>
+     <string name="npu_other">Other app…</string>
+@@ -1774,7 +1774,7 @@
+     <string name="npu_get">Get Kit</string>
+     <string name="npu_open">Open Kit</string>
+     <string name="npu_absent">NPU setup needed\n\nFor this device, install %1$s 0.10.0 or later from GitHub. The app is optional.</string>
+-    <string name="npu_switch">%1$s is installed. Run its check, then choose “Switch on”. Confirm in Asterwake only after the Kit shows “NPU on”.</string>
++    <string name="npu_switch">%1$s is installed. Run its check, then choose “Switch on”. Confirm in Wescomplie only after the Kit shows “NPU on”.</string>
+     <string name="npu_warning">Save your game first. Switching on the NPU can restart your device.</string>
+     <string name="npu_graphics">Qualcomm’s DSP library loaded. The game still needs to verify access.</string>
+     <string name="npu_picture_check">Choose a feature in %1$s. For frame generation, open the in-game panel to check motion processing.</string>
+@@ -1795,7 +1795,7 @@
+         <item>Intent</item>
+         <item>URI</item>
+     </string-array>
+-    <string name="npu_included">Install %1$s 0.10.0 from Asterwake. Approve in Android. You can revoke install access afterward.</string>
++    <string name="npu_included">Install %1$s 0.10.0 from Wescomplie. Approve in Android. You can revoke install access afterward.</string>
+     <string name="npu_risk">The Kit needs root and weaker system protection. Stop if Check fails. After activation, run Self-test and Check QNN.</string>
+     <string name="npu_support" translatable="false">Asterwake NPU</string>
+     <string name="npu_support_note">Install optional NPU support (%1$s) once for all games. You can keep playing on the GPU.</string>
+-- 
+2.43.0
+

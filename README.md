@@ -1,7 +1,7 @@
-# RE9 Thor (thử nghiệm)
+# Wescomplie (thử nghiệm)
 
-App Android riêng để chạy Resident Evil Requiem bản Switch 2 (`0400A58024718000`, bản v0) trên AYN Thor (Adreno 740).
-Chưa chạy trên máy thật. Không kèm game, key, firmware hay shader của game.
+App Android riêng để chạy Resident Evil Requiem bản Switch 2 (`0400A58024718000`, bản v0) trên AYN Odin 3 (Adreno 830) và AYN Thor (Adreno 740).
+App đã mở được trên Odin 3, chưa chạy thử game. Không kèm game, key, firmware hay shader của game.
 
 ## Bản này gồm gì
 
@@ -13,14 +13,14 @@ Chưa chạy trên máy thật. Không kèm game, key, firmware hay shader của
 
 1. Tạo một repo mới trên GitHub, để **Public** (repo Private có giới hạn phút build).
 2. Đưa toàn bộ thư mục này lên, gồm cả thư mục ẩn `.github`.
-3. Mở tab **Actions**, chọn **Build RE9 Thor APK**, bấm **Run workflow**.
-4. Khi xong, tải `re9-thor-apk` ở cuối trang của lần chạy đó.
+3. Mở tab **Actions**, chọn **Build Wescomplie APK**, bấm **Run workflow**.
+4. Khi xong, tải `wescomplie-apk` ở cuối trang của lần chạy đó.
 
-## Chạy trên Thor
+## Chạy trên máy
 
-1. Cài APK. App tên "RE9 Thor", mã `dev.nxnative.android.re9thor`, không đụng tới app khác.
-2. Chép `env-0400A58024718000.txt` vào `Android/data/dev.nxnative.android.re9thor/files/`.
-3. Trong app, chọn driver Turnip cho Adreno 740 (file zip AdrenoTools). Đừng dùng driver gốc Qualcomm ở lần thử đầu.
+1. Cài APK. App tên "Wescomplie", mã `dev.nxnative.android.wescomplie`, không đụng tới app khác.
+2. Chép `env-0400A58024718000.txt` vào `Android/data/dev.nxnative.android.wescomplie/files/`.
+3. Trong app, chọn driver Turnip đúng với GPU: Adreno 8xx cho Odin 3, Adreno 7xx cho Thor (file zip AdrenoTools). Đừng dùng driver gốc Qualcomm ở lần thử đầu.
 4. **Add game**, chọn bản dump RE9 của bạn, rồi **Prepare**. Có khoảng 74.000 shader nên bước này rất lâu: cắm sạc và để máy mát.
 5. Bật **Settings › Debug logs**, bấm **Play**. Sau đó vào ⋯ › **Storage › Share log** để lấy log.
 
@@ -33,5 +33,5 @@ Chưa chạy trên máy thật. Không kèm game, key, firmware hay shader của
 
 ## Giấy phép
 
-APK theo GPL-3.0-or-later. Nếu chia sẻ APK, phải kèm mã nguồn (artifact `re9-thor-source`) và ghi công:
+APK theo GPL-3.0-or-later. Nếu chia sẻ APK, phải kèm mã nguồn (artifact `wescomplie-source`) và ghi công:
 Asterwake (Link-248), Nackquack, PRAGMATA Android Lab (sefaydwn), Banana Native, nxnative (seedds), Hokkaido (pavelgajdo), Ryujinx.

@@ -1,4 +1,4 @@
-name: Build RE9 Thor APK
+name: Build Wescomplie APK
 on:
   workflow_dispatch:
 permissions:
@@ -47,20 +47,30 @@ jobs:
         run: rustup target add aarch64-linux-android
       - name: On-device packer and shader translator
         run: zsh src/android/ondevice/build.sh "$RUNNER_TEMP/pack" all
+      - name: Signing key kept between builds (so a new APK installs over the old one)
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: wescomplie-debug-key-v1
+      - name: Make the key the first time
+        run: |
+          mkdir -p ~/.android
+          [ -f ~/.android/debug.keystore ] || keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android \
+            -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
       - name: APK
         working-directory: src/android/app
         run: |
           chmod +x gradlew
-          ./gradlew -PnxGames=0400A58024718000 -PnxApp=re9thor "-PnxLabel=RE9 Thor" \
+          ./gradlew -PnxGames=0400A58024718000 -PnxApp=wescomplie "-PnxLabel=Wescomplie" \
             "-PnxPackStage=$RUNNER_TEMP/pack/stage" apk --no-daemon --console=plain
       - name: Source used (GPL)
         run: tar -C src --exclude=.git --exclude=build --exclude=.gradle --exclude=.cxx --exclude=out -czf "$RUNNER_TEMP/re9-thor-source.tar.gz" .
       - uses: actions/upload-artifact@v4
         with:
-          name: re9-thor-apk
+          name: wescomplie-apk
           path: src/android/app/out/*.apk
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
-          name: re9-thor-source
+          name: wescomplie-source
           path: ${{ runner.temp }}/re9-thor-source.tar.gz
