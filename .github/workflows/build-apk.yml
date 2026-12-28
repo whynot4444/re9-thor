@@ -43,6 +43,8 @@ jobs:
           echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
           echo "ANDROID_NDK_HOME=$SDK/ndk/$NDK" >> "$GITHUB_ENV"
+      - name: Rust for Android
+        run: rustup target add aarch64-linux-android
       - name: On-device packer and shader translator
         run: zsh src/android/ondevice/build.sh "$RUNNER_TEMP/pack" all
       - name: APK
