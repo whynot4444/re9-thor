@@ -1,0 +1,64 @@
+name: Build RE9 Thor APK
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      SOURCE_REPO: Nackquack/asterwake
+      SOURCE_COMMIT: 9a5194005555d6708e78dc412e273985d62f5433
+      NDK: "28.2.13676358"
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: re9 }
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SOURCE_REPO }}
+          ref: ${{ env.SOURCE_COMMIT }}
+          path: src
+      - name: Apply patches
+        working-directory: src
+        run: git apply --verbose ../re9/patches/*.patch
+      - name: Tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends zsh perl cmake ninja-build unzip xz-utils
+          command -v shasum
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python3 -m pip install fonttools
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: "10.0.x" }
+      - name: Android SDK and NDK
+        run: |
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          M="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$M" --licenses >/dev/null || true
+          "$M" "platforms;android-36" "build-tools;36.0.0" "ndk;$NDK" "cmake;3.22.1"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$SDK/ndk/$NDK" >> "$GITHUB_ENV"
+      - name: On-device packer and shader translator
+        run: zsh src/android/ondevice/build.sh "$RUNNER_TEMP/pack" all
+      - name: APK
+        working-directory: src/android/app
+        run: |
+          chmod +x gradlew
+          ./gradlew -PnxGames=0400A58024718000 -PnxApp=re9thor "-PnxLabel=RE9 Thor" \
+            "-PnxPackStage=$RUNNER_TEMP/pack/stage" apk --no-daemon --console=plain
+      - name: Source used (GPL)
+        run: tar -C src --exclude=.git --exclude=build --exclude=.gradle --exclude=.cxx --exclude=out -czf "$RUNNER_TEMP/re9-thor-source.tar.gz" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: re9-thor-apk
+          path: src/android/app/out/*.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: re9-thor-source
+          path: ${{ runner.temp }}/re9-thor-source.tar.gz

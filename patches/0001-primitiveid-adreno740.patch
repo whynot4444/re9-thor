@@ -1,0 +1,611 @@
+From 147a1e4f3c42d522d6621c4ada5a0ad53d751a7d Mon Sep 17 00:00:00 2001
+From: re9-thor <re9@localhost>
+Date: Sun, 27 Dec 2026 23:26:49 -0800
+Subject: [PATCH] android: PrimitiveId for mesh shaders drawn through compute
+ (Adreno 740), from pragmata-android-lab
+
+---
+ dm/gfx/nvn/dmsh_chain.h            |   2 +-
+ dm/gfx/nvn/dmsh_chain_vk.h         |   2 +-
+ dm/gfx/vk_android/vka.h            |   3 +-
+ dm/gfx/vk_android/vka_memu.c       |  20 ++++-
+ dm/gfx/vk_android/vka_memu.h       |   1 +
+ dm/gfx/vk_android/vka_memu_spv.c   |  75 +++++++++++++++---
+ dm/gfx/vk_android/vka_memu_spv.h   |   5 ++
+ dm/gfx/vk_android/vka_pso.c        |   7 +-
+ dm/gfx/vk_android/vka_shader.c     |  10 ++-
+ dm/host/tests/memu/fs_pid.spvasm   |  30 ++++++++
+ dm/host/tests/memu/gen.py          |   3 +-
+ dm/host/tests/memu/memu_fixtures.h |  55 +++++++++++++
+ dm/host/tests/memu/mesh_pid.spvasm | 120 +++++++++++++++++++++++++++++
+ dm/host/tests/t_android_memu.c     |  12 +++
+ 14 files changed, 325 insertions(+), 20 deletions(-)
+ create mode 100644 dm/host/tests/memu/fs_pid.spvasm
+ create mode 100644 dm/host/tests/memu/mesh_pid.spvasm
+
+diff --git a/dm/gfx/nvn/dmsh_chain.h b/dm/gfx/nvn/dmsh_chain.h
+index 5dfc490..0ed112d 100644
+--- a/dm/gfx/nvn/dmsh_chain.h
++++ b/dm/gfx/nvn/dmsh_chain.h
+@@ -1,3 +1,3 @@
+ // Generated file (dm/gfx/tools/dmsh_chain.py --header): the B shader library translation chain version this source tree expects (default options), one for every game;
+ // the host loads only <library dir>/b-<V>/. Run dmsh_chain.py --header after changing the chain's tools and commit this file with the change
+-#define DMSH_CHAIN "639a4ec90bab"
++#define DMSH_CHAIN "af7b6d615c90"
+diff --git a/dm/gfx/nvn/dmsh_chain_vk.h b/dm/gfx/nvn/dmsh_chain_vk.h
+index 83ed8c8..4d8bb24 100644
+--- a/dm/gfx/nvn/dmsh_chain_vk.h
++++ b/dm/gfx/nvn/dmsh_chain_vk.h
+@@ -1,5 +1,5 @@
+ // Generated file (dm/gfx/tools/vk_android_build.py --header): the Android Vulkan shader library version this source tree expects. It covers DMSH_CHAIN
+ // (the translator front half), vk_android_build.py, vk_android_spv.py, vk_android_delta.py and dmsh_abi_vk.h; the replay loads <library dir>/v-<V>/dmsh_vk.lib.
+ // DMSH_VK_ABI: what the replay reads of a library (vk_android_delta.py abi_digest); a library of another version with this ABI is played while its update runs
+-#define DMSH_VK_CHAIN "afeb2fcd504c"
++#define DMSH_VK_CHAIN "05f75864a5c5"
+ #define DMSH_VK_ABI "4e5aa1485a71"
+diff --git a/dm/gfx/vk_android/vka.h b/dm/gfx/vk_android/vka.h
+index 9ef8621..23d424a 100644
+--- a/dm/gfx/vk_android/vka.h
++++ b/dm/gfx/vk_android/vka.h
+@@ -623,6 +623,7 @@ typedef struct vka_shader {
+     uint32_t inst_bind;                 // an instanced variant: the uniform binding it was made for + 1 (the prewarm list records it with the base key)
+     struct vka_gslink *gslink;          // a geometry shader's modules with outputs added for a pixel shader's inputs, by vertex / pixel pair (vka_shader_gs_link_module)
+     uint8_t fcomp[8];                   // a pixel shader: the components of each colour output its module can write (vka_spv_fout_comps), for the write mask; all 0xf when not read
++    _Atomic uint8_t fs_pid;             // a pixel shader: reads BuiltIn PrimitiveId (vka_memu.c vka_memu_primid_loc): 0 not asked, 1 no, 2 yes
+     struct vka_memu_sh *memu_d;         // a task / mesh shader drawn through compute: its layout and compute / vertex forms (vka_memu.c), made at its first draw
+     uint8_t memu;                       // such a form itself: 1 a mesh shader as compute (the arena, records and push constant in its layout), 3 a task shader as compute (those
+                                         // and the occlusion test's buffer, VKA_MEMU_OCC_BINDING), 2 a generated vertex shader (the arena)
+@@ -689,7 +690,7 @@ int vka_shader_gs_passthrough(const prog_t *p, uint64_t key);   // 1: that stage
+ VkShaderModule vka_shader_gs_link_module(vka_shader *gs, vka_shader *vs, vka_shader *fs, int claim);   // with the pixel inputs it does not write added (VK_NULL_HANDLE: none to add)
+ #define VKA_GS_CLAIM_BINDING (DMSH_VK_STAGE_GS * DMSH_VK_STAGE_BINDINGS + DMSH_VK_STAGE_BINDINGS - 1)   // set 0: the claim words of such a shader (the stage's last binding)
+ VkShaderModule vka_shader_fout_module(vka_shader *s, uint32_t umask, uint32_t smask);
+-typedef struct { int variant; uint32_t vin_u, vin_s, fout_u, fout_s; int frz; uint64_t tex_u, tex_s; } vka_texmod_key;   // variant: DMSH_VK_MOD_*; frz: -1 or the folded GL depth
++typedef struct { int variant; uint32_t vin_u, vin_s, fout_u, fout_s; int frz; uint64_t tex_u, tex_s; uint32_t pid1; } vka_texmod_key;   // variant: DMSH_VK_MOD_*; frz: -1 or the folded GL depth; pid1: 1 + the location PrimitiveId is read from (vka_memu_fs_primid), 0 none
+ int vka_shader_tex_ok(vka_shader *s, const vka_texmod_key *k);   // 1 = vka_shader_tex_module has a module for the key (asked without holding one)
+ VkShaderModule vka_shader_tex_module(vka_shader *s, const vka_texmod_key *k);   // that stage module (vin / fout retypes, the fold) with its textures at tex_u / tex_s retyped; VK_NULL_HANDLE = refused (logged)
+ int vka_shader_tex_range(const vka_shader *s);   // the stage's binding range (set 0 bindings range * DMSH_VK_STAGE_BINDINGS + n)
+diff --git a/dm/gfx/vk_android/vka_memu.c b/dm/gfx/vk_android/vka_memu.c
+index d0030d0..2c2eff4 100644
+--- a/dm/gfx/vk_android/vka_memu.c
++++ b/dm/gfx/vk_android/vka_memu.c
+@@ -135,10 +135,26 @@ vka_shader *vka_memu_by_key(uint64_t key) {
+     return NULL;
+ }
+ 
++static vka_memu_sh *memu_of_vs(vka_shader *vs) {   // the mesh shader's description from its generated vertex shader
++    uint64_t mk = vs->key ^ VKA_MEMU_KEY_VS; if (!vka_shader_lib_has(mk) && vka_shader_lib_has(mk ^ VKA_MEMU_KEY_SOA)) mk ^= VKA_MEMU_KEY_SOA;   // (either vertex order; the two forms write the same locations)
++    vka_shader *ms = vka_shader_by_key(mk); return ms ? vka_memu_of(ms) : NULL;
++}
++int vka_memu_primid_loc(vka_shader *vs, vka_shader *fs) {
++    if (!vs || vs->memu != 2 || !fs || !fs->e || fs->e->stage != DMSH_VK_STAGE_FS) return -1;
++    vka_memu_sh *d = memu_of_vs(vs);
++    if (!d || !d->L.prim_id) return -1;
++    int st = atomic_load(&fs->fs_pid);
++    if (!st) {
++        char err[160] = ""; size_t nb = 0, on = 0; uint32_t *w = vka_shader_memu_words(fs, &nb, err, sizeof err);
++        uint32_t *o = w ? vka_memu_fs_primid(w, nb / 4, d->L.prim_id_loc, &on, err, sizeof err) : NULL;
++        st = o || err[0] ? 2 : 1;   // (an error too: the pipeline's own rewrite logs it)
++        free(o); free(w); atomic_store(&fs->fs_pid, (uint8_t)st);
++    }
++    return st == 2 ? (int)d->L.prim_id_loc : -1;
++}
+ int vka_memu_vs_feeds(vka_shader *vs, vka_shader *fs) {
+     if (!vs || vs->memu != 2 || !fs || !fs->e || fs->e->stage != DMSH_VK_STAGE_FS) return 1;
+-    uint64_t mk = vs->key ^ VKA_MEMU_KEY_VS; if (!vka_shader_lib_has(mk) && vka_shader_lib_has(mk ^ VKA_MEMU_KEY_SOA)) mk ^= VKA_MEMU_KEY_SOA;   // (either vertex order; the two forms write the same locations)
+-    vka_shader *ms = vka_shader_by_key(mk); vka_memu_sh *d = ms ? vka_memu_of(ms) : NULL;
++    vka_memu_sh *d = memu_of_vs(vs);
+     if (!d) return 1;
+     char err[128]; size_t nb = 0; uint64_t in = 0;
+     uint32_t *w = vka_shader_memu_words(fs, &nb, err, sizeof err);   // (the pixel shader's base words; their inputs are every module's)
+diff --git a/dm/gfx/vk_android/vka_memu.h b/dm/gfx/vk_android/vka_memu.h
+index 36151d9..acf93e3 100644
+--- a/dm/gfx/vk_android/vka_memu.h
++++ b/dm/gfx/vk_android/vka_memu.h
+@@ -42,6 +42,7 @@ struct vka_shader *vka_memu_by_key(uint64_t key);                // a compute fo
+ // 0 when the generated vertex shader vs (vka_memu_vs_of) leaves an input of pixel shader fs unwritten, a pipeline Vulkan does not allow (VUID-RuntimeSpirv-OpEntryPoint-08743;
+ // Qualcomm's driver answers VK_ERROR_UNKNOWN): no mesh draw pairs them, so a prewarm record of the pair is stale (vka_pso.c). 1 otherwise, or when it cannot tell
+ int vka_memu_vs_feeds(struct vka_shader *vs, struct vka_shader *fs);
++int vka_memu_primid_loc(struct vka_shader *vs, struct vka_shader *fs);   // the location a mesh shader's generated vertex shader writes PrimitiveId to and fs must read it from; -1: not such a vertex shader, or none written or read
+ // The arena of the submission being recorded (acquired at its first emulated draw: its control words cleared in cb), the records of a batch, the helper passes
+ int vka_memu_arena(VkCommandBuffer cb, VkBuffer *buf, VkBuffer *ctl, uint32_t *cap_words);   // 0 = none (logged), 2 = taken now (its control words cleared), 1 = the submission's
+ int vka_memu_batch_cap(void);                                    // the most mesh draws a batch takes now (vka_exec.c memu_walk; 128 unless a batch outgrew the arena's limit)
+diff --git a/dm/gfx/vk_android/vka_memu_spv.c b/dm/gfx/vk_android/vka_memu_spv.c
+index fc9049d..2112881 100644
+--- a/dm/gfx/vk_android/vka_memu_spv.c
++++ b/dm/gfx/vk_android/vka_memu_spv.c
+@@ -41,7 +41,7 @@ enum { DecBlock = 2, DecArrayStride = 6, DecBuiltIn = 11, DecFlat = 14, DecInvar
+        DecOffset = 35, DecNoContraction = 42, DecPerPrimitive = 5271 };
+ // Floating-point arithmetic whose result NoContraction may decorate: OpFNegate, OpFAdd, OpFSub, OpFMul, OpFDiv, OpFRem, OpFMod, the vector and matrix products, OpDot
+ static int fp_arith(uint32_t op) { return op == 127 || op == 129 || op == 131 || op == 133 || op == 136 || op == 140 || op == 141 || (op >= 142 && op <= 148); }
+-enum { BIPosition = 0, BIPointSize = 1, BIClipDistance = 3, BICullDistance = 4, BINumWorkgroups = 24, BIWorkgroupId = 26, BILocalInvocationIndex = 29, BIVertexIndex = 42,
++enum { BIPosition = 0, BIPointSize = 1, BIClipDistance = 3, BICullDistance = 4, BIPrimitiveId = 7, BINumWorkgroups = 24, BIWorkgroupId = 26, BILocalInvocationIndex = 29, BIVertexIndex = 42,
+        BIPrimitivePointIndices = 5294, BIPrimitiveLineIndices = 5295, BIPrimitiveTriangleIndices = 5296, BICullPrimitive = 5299 };
+ enum { EMVertex = 0, EMFragment = 4, EMGLCompute = 5, EMTask = 5364, EMMesh = 5365 };
+ enum { XMOutputVertices = 26, XMOutputPoints = 27, XMLocalSize = 17, XMOutputLines = 5269, XMOutputPrimitives = 5270, XMOutputTriangles = 5298 };
+@@ -150,7 +150,7 @@ static void member_builtins(const mod_t *m, uint32_t st, int32_t out[8]) {
+ 
+ // ---------- The layout ----------
+ // Each output variable of a mesh module: what it holds and where its words go
+-enum { K_POS = 1, K_VLOC, K_PLOC, K_IDX, K_CULL };
++enum { K_POS = 1, K_VLOC, K_PLOC, K_IDX, K_CULL, K_PRIMID };
+ typedef struct { uint32_t id; int kind, k; uint32_t elem; int32_t mb[8]; } outvar;   // k: the location's arena order; mb: the block's member BuiltIns (K_POS)
+ static int cmp_u8(const void *a, const void *b) { return (int)*(const uint8_t *)a - (int)*(const uint8_t *)b; }
+ static int layout_read(const mod_t *m, vka_memu_layout *L, outvar *ov, int *nov, uint32_t *payload, uint32_t *lidvar, uint32_t *wgvar, char *err, size_t errn) {
+@@ -187,6 +187,12 @@ static int layout_read(const mod_t *m, vka_memu_layout *L, outvar *ov, int *nov,
+                 if (b == BIPrimitiveTriangleIndices || b == BIPrimitivePointIndices) o->kind = K_IDX;
+                 else if (b == BIPrimitiveLineIndices) FAIL("line indices");
+                 else if (b == BICullPrimitive) { o->kind = K_CULL; L->cull = 1; }
++                else if (b == BIPrimitiveId) {
++                    int sk = scalar_kind(m, el);
++                    if (sk != 'i' && sk != 'u') FAIL("PrimitiveId output is not an int/uint array");
++                    if (L->prim_id) FAIL("two PrimitiveId outputs");
++                    o->kind = K_PRIMID; L->prim_id = 1;
++                }
+                 else if (b >= 0) FAIL("output built-in %d", b);
+                 else if (m->loc[id] >= 0) {
+                     if (m->loc[id] >= 32) FAIL("output location %d", m->loc[id]);
+@@ -215,9 +221,18 @@ static int layout_read(const mod_t *m, vka_memu_layout *L, outvar *ov, int *nov,
+             uint8_t *a = ov[i].kind == K_VLOC ? L->vloc : ov[i].kind == K_PLOC ? L->ploc : NULL; int n = ov[i].kind == K_VLOC ? L->nvloc : L->nploc;
+             if (a) for (int k = 0; k < n; k++) if (a[k] == (uint8_t)m->loc[ov[i].id]) ov[i].k = k;
+         }
++        if (L->prim_id) {   // a location of its own carries it to the pixel shader (vka_memu_fs_primid): the highest free one below 16, else the first past it
++            uint32_t used = 0; int pick = -1;
++            for (int k = 0; k < L->nvloc; k++) used |= 1u << L->vloc[k];
++            for (int k = 0; k < L->nploc; k++) used |= 1u << L->ploc[k];
++            for (int l = 15; l >= 0 && pick < 0; l--) if (!(used & (1u << l))) pick = l;
++            for (int l = 16; l < 32 && pick < 0; l++) if (!(used & (1u << l))) pick = l;
++            if (pick < 0) FAIL("no free output location for PrimitiveId");
++            L->prim_id_loc = (uint8_t)pick;
++        }
+         L->vw = 4 + (uint32_t)L->point_size + 4 * (uint32_t)L->nvloc;
+-        L->pw = (L->points ? 1u : 3u) + (uint32_t)L->cull + 4 * (uint32_t)L->nploc;
+-        L->indexed = !L->points && !L->nploc && !L->cull;
++        L->pw = (L->points ? 1u : 3u) + (uint32_t)L->cull + (uint32_t)L->prim_id + 4 * (uint32_t)L->nploc;
++        L->indexed = !L->points && !L->nploc && !L->cull && !L->prim_id;
+     }
+     return 1;
+ fail:
+@@ -525,7 +540,7 @@ uint32_t *vka_memu_cs(const uint32_t *win, size_t nw, int soa, size_t *out_nw, c
+             chain_t c = ch[x[1]];
+             if (!c.var || c.n < 1) FAIL("a store into a whole output");
+             fn_t f = {&B, &O};
+-            int prim = o->kind == K_PLOC || o->kind == K_IDX || o->kind == K_CULL;
++            int prim = o->kind == K_PLOC || o->kind == K_IDX || o->kind == K_CULL || o->kind == K_PRIMID;
+             uint32_t stride = prim ? (L.indexed ? 3 : L.pw) : L.vw, off = 0;
+             uint32_t pidx = c.idx[0];
+             int isg = scalar_kind(&m, m.rtype[pidx]) == 'i';
+@@ -537,9 +552,10 @@ uint32_t *vka_memu_cs(const uint32_t *win, size_t nw, int soa, size_t *out_nw, c
+                 if (c.n < 2 || !m.isc[c.idx[1]] || m.cval[c.idx[1]] >= 8) FAIL("a per-vertex block store without a constant member");
+                 int32_t b = o->mb[m.cval[c.idx[1]]]; off = b == BIPosition ? 0 : 4; k = 2; break; }
+             case K_VLOC: off = 4 + (uint32_t)L.point_size + 4 * (uint32_t)o->k; break;
+-            case K_PLOC: off = (L.points ? 1u : 3u) + (uint32_t)L.cull + 4 * (uint32_t)o->k; break;
++            case K_PLOC: off = (L.points ? 1u : 3u) + (uint32_t)L.cull + (uint32_t)L.prim_id + 4 * (uint32_t)o->k; break;
+             case K_IDX: off = 0; break;
+             case K_CULL: off = L.points ? 1 : 3; break;
++            case K_PRIMID: off = (L.points ? 1u : 3u) + (uint32_t)L.cull; break;
+             }
+             if (k < c.n) {   // a component
+                 if (c.n > k + 1) FAIL("an output chain past a component");
+@@ -736,6 +752,7 @@ uint32_t *vka_memu_vs(const vka_memu_layout *L, int soa, size_t *out_nw, char *e
+     uint32_t vo[32], po[32];
+     for (int k = 0; k < L->nvloc; k++) { vo[k] = gvar(&B, p_out_v4, SCOutput); INS(&A, OpDecorate, vo[k], DecLocation, L->vloc[k]); }
+     for (int k = 0; k < L->nploc; k++) { po[k] = gvar(&B, p_out_v4, SCOutput); INS(&A, OpDecorate, po[k], DecLocation, L->ploc[k]); }
++    uint32_t pid = 0; if (L->prim_id) { pid = gvar(&B, ptr(&B, SCOutput, t_i32), SCOutput); INS(&A, OpDecorate, pid, DecLocation, L->prim_id_loc); INS(&A, OpDecorate, pid, DecFlat); }
+     uint32_t c0 = cu(&B, 0), t_fnv = ty(&B, OpTypeFunction, B.t_void, 0, 0, 1), main_ = B.next++;
+     uint32_t f2 = cf(&B, 2.0f), f1 = cf(&B, 1.0f), fh = cf(&B, 0.5f);
+     fn_t f = {&B, &F};
+@@ -760,6 +777,7 @@ uint32_t *vka_memu_vs(const vka_memu_layout *L, int soa, size_t *out_nw, char *e
+         vi = sel(&f, B.t_u32, op2(&f, OpULessThan, B.t_bool, vi, lastv), vi, lastv);
+         vb = op2(&f, OpIAdd, B.t_u32, sb, soa ? vi : op2(&f, OpIMul, B.t_u32, vi, cu(&B, L->vw)));
+         if (L->cull) culled = op2(&f, OpINotEqual, B.t_bool, WORD(op2(&f, OpIAdd, B.t_u32, pb, cu(&B, L->points ? 1 : 3))), c0);
++        if (pid) INS(&F, OpStore, pid, op1(&f, OpBitcast, t_i32, WORD(op2(&f, OpIAdd, B.t_u32, pb, cu(&B, (L->points ? 1u : 3u) + (uint32_t)L->cull)))));
+     }
+     uint32_t pc_[4];
+     for (uint32_t c = 0; c < 4; c++) pc_[c] = FWORD(c ? op2(&f, OpIAdd, B.t_u32, vb, cu(&B, c * vs)) : vb);
+@@ -770,7 +788,7 @@ uint32_t *vka_memu_vs(const vka_memu_layout *L, int soa, size_t *out_nw, char *e
+     { uint32_t v = B.next++; INS(&F, OpCompositeConstruct, B.t_v4f, v, pc_[0], pc_[1], pc_[2], pc_[3]); INS(&F, OpStore, pos, v); }
+     if (psz) INS(&F, OpStore, psz, L->point_size ? FWORD(op2(&f, OpIAdd, B.t_u32, vb, cu(&B, 4 * vs))) : f1);
+     for (int k = 0; k < L->nvloc + L->nploc; k++) {
+-        int prim = k >= L->nvloc; uint32_t base = prim ? pb : vb, o = prim ? (L->points ? 1u : 3u) + (uint32_t)L->cull + 4u * (uint32_t)(k - L->nvloc) : 4u + (uint32_t)L->point_size + 4u * (uint32_t)k;
++        int prim = k >= L->nvloc; uint32_t base = prim ? pb : vb, o = prim ? (L->points ? 1u : 3u) + (uint32_t)L->cull + (uint32_t)L->prim_id + 4u * (uint32_t)(k - L->nvloc) : 4u + (uint32_t)L->point_size + 4u * (uint32_t)k;
+         uint32_t st = prim ? 1 : vs;   // (a primitive's words stay in a row)
+         uint32_t c4[4]; for (uint32_t c = 0; c < 4; c++) c4[c] = FWORD(op2(&f, OpIAdd, B.t_u32, base, cu(&B, (o + c) * st)));
+         uint32_t v = B.next++; INS(&F, OpCompositeConstruct, B.t_v4f, v, c4[0], c4[1], c4[2], c4[3]); INS(&F, OpStore, prim ? po[k - L->nvloc] : vo[k], v);
+@@ -782,7 +800,7 @@ uint32_t *vka_memu_vs(const vka_memu_layout *L, int soa, size_t *out_nw, char *e
+     uint32_t hdr[5] = {0x07230203, 0x00010300, 0, 0, 0}; sb_raw(&O, hdr, 5);
+     INS(&O, OpCapability, CapShader);
+     INS(&O, OpMemoryModel, 0, 1);
+-    { uint32_t ifc[72]; uint32_t ni = 0; ifc[ni++] = vid; ifc[ni++] = pos; if (psz) ifc[ni++] = psz;
++    { uint32_t ifc[72]; uint32_t ni = 0; ifc[ni++] = vid; ifc[ni++] = pos; if (psz) ifc[ni++] = psz; if (pid) ifc[ni++] = pid;
+       for (int k = 0; k < L->nvloc; k++) ifc[ni++] = vo[k]; for (int k = 0; k < L->nploc; k++) ifc[ni++] = po[k];
+       uint32_t pre[2] = {EMVertex, main_}; sb_str_ins(&O, OpEntryPoint, pre, 2, "main", ifc, ni); }
+     sb_raw(&O, A.w, A.n); sb_raw(&O, B.T.w, B.T.n); sb_raw(&O, F.w, F.n);
+@@ -826,8 +844,47 @@ uint32_t *vka_memu_fs_flat(const uint32_t *w, size_t nw, size_t *out_nw, char *e
+     *out_nw = n; return o;
+ }
+ 
++// ---------- The pixel shader reading BuiltIn PrimitiveId from an emulated mesh ----------
++uint32_t *vka_memu_fs_primid(const uint32_t *w, size_t nw, uint32_t loc, size_t *out_nw, char *err, size_t errn) {
++    err[0] = 0;
++    if (nw < 5 || w[0] != 0x07230203) { snprintf(err, errn, "not SPIR-V"); return NULL; }
++    uint32_t bound = w[3];
++    uint8_t *flat = calloc(bound, 1), *is_in = calloc(bound, 1), *pid = calloc(bound, 1);
++    int any = 0, bad = 0;
++    if (!flat || !is_in || !pid) { free(flat); free(is_in); free(pid); snprintf(err, errn, "out of memory"); return NULL; }
++    for (size_t i = 5; i < nw;) {
++        uint32_t op = w[i] & 0xffff, len = w[i] >> 16;
++        if (!len || i + len > nw) { free(flat); free(is_in); free(pid); snprintf(err, errn, "bad instruction at word %zu", i); return NULL; }
++        if (op == OpEntryPoint && w[i + 1] != EMFragment) bad = 1;
++        else if (op == OpVariable && len >= 4 && w[i + 2] < bound && w[i + 3] == SCInput) is_in[w[i + 2]] = 1;
++        else if (op == OpDecorate && len >= 3 && w[i + 1] < bound) {
++            if (w[i + 2] == DecFlat) flat[w[i + 1]] = 1;
++            else if (w[i + 2] == DecBuiltIn && len >= 4 && w[i + 3] == BIPrimitiveId) pid[w[i + 1]] = 1;
++        }
++        i += len;
++    }
++    for (uint32_t id = 0; id < bound; id++) if (pid[id] && is_in[id]) any = 1;
++    if (!any) { free(flat); free(is_in); free(pid); return NULL; }
++    if (bad) { free(flat); free(is_in); free(pid); snprintf(err, errn, "not a pixel shader"); return NULL; }
++    uint32_t *o = malloc((nw + 64) * 4); size_t n = 5;
++    if (!o) { free(flat); free(is_in); free(pid); snprintf(err, errn, "out of memory"); return NULL; }
++    memcpy(o, w, 20);
++    for (size_t i = 5; i < nw;) {
++        uint32_t op = w[i] & 0xffff, len = w[i] >> 16;
++        if (op == OpDecorate && len == 4 && w[i + 1] < bound && pid[w[i + 1]] && is_in[w[i + 1]] && w[i + 2] == DecBuiltIn && w[i + 3] == BIPrimitiveId) {
++            uint32_t t = w[i + 1];
++            o[n++] = 4u << 16 | OpDecorate; o[n++] = t; o[n++] = DecLocation; o[n++] = loc;
++            if (!flat[t]) { o[n++] = 3u << 16 | OpDecorate; o[n++] = t; o[n++] = DecFlat; flat[t] = 1; }
++            i += len; continue;
++        }
++        memcpy(o + n, w + i, len * 4); n += len; i += len;
++    }
++    free(flat); free(is_in); free(pid);
++    *out_nw = n; return o;
++}
++
+ // ---------- What a vertex shader of a layout writes, what a pixel shader reads ----------
+-uint64_t vka_memu_vs_locs(const vka_memu_layout *L) {
++uint64_t vka_memu_vs_locs(const vka_memu_layout *L) {   // (not prim_id_loc: a pixel shader reading that location as a varying of its own is not fed)
+     uint64_t m = 0;
+     for (int k = 0; k < L->nvloc; k++) m |= 1ull << L->vloc[k];
+     for (int k = 0; k < L->nploc; k++) m |= 1ull << L->ploc[k];
+diff --git a/dm/gfx/vk_android/vka_memu_spv.h b/dm/gfx/vk_android/vka_memu_spv.h
+index 9125efa..d7e3be0 100644
+--- a/dm/gfx/vk_android/vka_memu_spv.h
++++ b/dm/gfx/vk_android/vka_memu_spv.h
+@@ -18,6 +18,8 @@ typedef struct {
+     uint32_t max_v, max_p;          // mesh: OutputVertices, OutputPrimitivesEXT
+     int points;                     // mesh: OutputPoints (else OutputTrianglesEXT)
+     int point_size, cull;           // mesh: the per-vertex block has PointSize; the CullPrimitiveEXT array is there
++    int prim_id;                    // mesh: a per-primitive BuiltIn PrimitiveId array is there: one word of the primitive, after the cull word
++    uint8_t prim_id_loc;            // the generic location (none of the module's) that carries it from vka_memu_vs to the pixel shader, flat int (vka_memu_fs_primid)
+     uint8_t vloc[32], ploc[32];     // mesh: the per-vertex and per-primitive generic locations, in arena order (ascending)
+     int nvloc, nploc;
+     uint32_t vw, pw;                // mesh: words per vertex, words per primitive (the expanded form's)
+@@ -69,6 +71,9 @@ static inline int vka_memu_soa_fits(const vka_memu_layout *L, uint32_t cap, uint
+ // A pixel shader of per-primitive inputs (PerPrimitiveEXT, made Flat by the library build) for a vertex pipeline: the decoration, MeshShadingEXT and SPV_EXT_mesh_shader
+ // dropped, every such input flat. malloc'd (*out_nw words); NULL with err empty when the module has none
+ uint32_t *vka_memu_fs_flat(const uint32_t *w, size_t nw, size_t *out_nw, char *err, size_t errn);
++// A pixel shader that reads BuiltIn PrimitiveId behind a mesh shader drawn through compute: that input read from the flat location loc instead, as the generated vertex
++// shader writes it (the hardware's own id would be the arena primitive's). malloc'd (*out_nw words); NULL with err empty when the module reads none
++uint32_t *vka_memu_fs_primid(const uint32_t *w, size_t nw, uint32_t loc, size_t *out_nw, char *err, size_t errn);
+ // The locations a mesh layout's vertex shader (vka_memu_vs) writes: bit L for location L (per-vertex and per-primitive ones)
+ uint64_t vka_memu_vs_locs(const vka_memu_layout *L);
+ // The user input locations a pixel shader reads (bit L for location L; an array takes one location per element) into *mask: 1, or 0 when it cannot tell (a block of
+diff --git a/dm/gfx/vk_android/vka_pso.c b/dm/gfx/vk_android/vka_pso.c
+index 8180898..4a0fcd6 100644
+--- a/dm/gfx/vk_android/vka_pso.c
++++ b/dm/gfx/vk_android/vka_pso.c
+@@ -608,11 +608,14 @@ static int pstate_fill(pstate *P, vka_shader *const sh[VKA_NSTAGE], const vka_la
+         if (frz) mod = frz;
+         // Float textures and images bound to integer texture views (vka_draw.c tex_masks): the module above with them retyped (vka_shader_tex_module); not with the geometry claim
+         int rg = vka_shader_tex_range(s);
+-        if (!capture && rg >= 0 && rg < 5 && (k->tex_u[rg] | k->tex_s[rg])) {
++        // and a pixel shader behind a mesh shader drawn through compute that writes PrimitiveId reads it from the vertex shader's location (vka_memu_fs_primid)
++        int want_tex = rg >= 0 && rg < 5 && (k->tex_u[rg] | k->tex_s[rg]), pid = fs ? vka_memu_primid_loc(sh[0], s) : -1;
++        if (!capture && (want_tex || pid >= 0)) {
+             vka_texmod_key tk = {fs ? (k->fs_variant == VKA_FS_RETYPE ? DMSH_VK_MOD_BASE : k->fs_variant) : DMSH_VK_MOD_BASE, order[i] == 0 ? k->vin_u : 0, order[i] == 0 ? k->vin_s : 0,
+-                                 fu, fsm, frz ? gl : -1, k->tex_u[rg], k->tex_s[rg]};
++                                 fu, fsm, frz ? gl : -1, want_tex ? k->tex_u[rg] : 0, want_tex ? k->tex_s[rg] : 0, pid >= 0 ? (uint32_t)pid + 1 : 0};
+             VkShaderModule t = order[i] == 2 && k->gs_fx ? VK_NULL_HANDLE : vka_shader_tex_module(s, &tk);
+             if (t) mod = t;
++            else if (!want_tex) return 0;   // (its PrimitiveId would be the arena primitive's: no pipeline rather than wrong pixels; logged)
+             else VRED_ONCE("%016llx: a stage module with its textures retyped was not made: its integer texture views are read as floats", (unsigned long long)s->key);
+         }
+         // A pixel module that reports its pool reads was given early depth tests where they give the late ones' result; alpha to coverage, or its alpha test on, takes the
+diff --git a/dm/gfx/vk_android/vka_shader.c b/dm/gfx/vk_android/vka_shader.c
+index 12d12b7..bc3d1b9 100644
+--- a/dm/gfx/vk_android/vka_shader.c
++++ b/dm/gfx/vk_android/vka_shader.c
+@@ -1027,7 +1027,7 @@ struct vka_texmod { struct vka_texmod *next; vka_texmod_key k; vka_mh h; };
+ static struct vka_texmod *tex_find(struct vka_texmod *l, const vka_texmod_key *k) { for (; l; l = l->next) if (!memcmp(&l->k, k, sizeof *k)) break; return l; }
+ static vka_texmod_key tex_key(const vka_texmod_key *key) {   // (every byte set: the keys are compared whole)
+     vka_texmod_key k; memset(&k, 0, sizeof k); k.variant = key->variant; k.vin_u = key->vin_u; k.vin_s = key->vin_s; k.fout_u = key->fout_u; k.fout_s = key->fout_s;
+-    k.frz = key->frz; k.tex_u = key->tex_u; k.tex_s = key->tex_s;
++    k.frz = key->frz; k.tex_u = key->tex_u; k.tex_s = key->tex_s; k.pid1 = key->pid1;
+     return k;
+ }
+ int vka_shader_tex_range(const vka_shader *s) {
+@@ -1050,11 +1050,15 @@ VkShaderModule vka_shader_tex_module(vka_shader *s, const vka_texmod_key *key) {
+     if (w && (k.vin_u | k.vin_s)) { o = vka_spv_vin_retype(w, nb / 4, k.vin_u, k.vin_s, &on, err, sizeof err); free(w); w = o; nb = on * 4; }
+     if (w && (k.fout_u | k.fout_s)) { o = vka_spv_fout_retype(w, nb / 4, k.fout_u, k.fout_s, &on, err, sizeof err); free(w); w = o; nb = on * 4; }
+     if (w && k.frz >= 0) { o = vka_spv_spec_freeze(w, nb / 4, DMSH_VK_SPEC_GL_DEPTH, (uint32_t)k.frz, &on); if (o) { free(w); w = o; nb = on * 4; } }
+-    o = w ? vka_spv_img_retype(w, nb / 4, (uint32_t)vka_shader_tex_range(s) * DMSH_VK_STAGE_BINDINGS, k.tex_u, k.tex_s, &on, err, sizeof err) : NULL;
++    int tex = (k.tex_u | k.tex_s) != 0;
++    if (w && k.pid1) { o = vka_memu_fs_primid(w, nb / 4, k.pid1 - 1, &on, err, sizeof err); if (o || err[0]) { free(w); w = o; nb = on * 4; } }   // (NULL with no reason: it reads none)
++    if (w && !tex) { o = w; on = nb / 4; w = NULL; }
++    else o = w ? vka_spv_img_retype(w, nb / 4, (uint32_t)vka_shader_tex_range(s) * DMSH_VK_STAGE_BINDINGS, k.tex_u, k.tex_s, &on, err, sizeof err) : NULL;
+     if (o) { VkShaderModuleCreateInfo ci = {VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO, .codeSize = on * 4, .pCode = o};
+              VkResult r = vk.vkCreateShaderModule(V.dev, &ci, NULL, &mod); if (r) { snprintf(err, sizeof err, "vkCreateShaderModule %d", r); mod = VK_NULL_HANDLE; } }
+     free(w); free(o);
+-    if (!again || !mod) { static _Atomic int n; if (atomic_fetch_add(&n, 1) < 32) {
++    if (!tex && !mod) VRED_ONCE("pixel shader %016llx: PrimitiveId not read from location %u of its mesh shader drawn through compute: %s", (unsigned long long)s->key, k.pid1 - 1, err);
++    if (tex && (!again || !mod)) { static _Atomic int n; if (atomic_fetch_add(&n, 1) < 32) {
+         if (mod) VLOGQ(shader, "%s shader %016llx: textures at bindings %#llx (uint) / %#llx (int) of its range retyped for the integer texture views bound there (variant %d; their bits read as they are)",
+                       stage_name(s->e->stage), (unsigned long long)s->key, (unsigned long long)k.tex_u, (unsigned long long)k.tex_s, k.variant);
+         else VRED("%s shader %016llx: textures at bindings %#llx (uint) / %#llx (int) not retyped for their integer texture views: %s; read through float views of the same size, which convert them",
+diff --git a/dm/host/tests/memu/fs_pid.spvasm b/dm/host/tests/memu/fs_pid.spvasm
+new file mode 100644
+index 0000000..abcd8e9
+--- /dev/null
++++ b/dm/host/tests/memu/fs_pid.spvasm
+@@ -0,0 +1,30 @@
++; A pixel shader that reads BuiltIn PrimitiveId (written by hand in the translator's form, no game code): colour = in0 with x = float(id)
++               OpCapability Shader
++               OpCapability Geometry
++               OpMemoryModel Logical GLSL450
++               OpEntryPoint Fragment %main "main" %in0 %pid %col
++               OpExecutionMode %main OriginUpperLeft
++               OpDecorate %in0 Location 0
++               OpDecorate %pid BuiltIn PrimitiveId
++               OpDecorate %pid Flat
++               OpDecorate %col Location 0
++       %void = OpTypeVoid
++         %fn = OpTypeFunction %void
++      %float = OpTypeFloat 32
++        %int = OpTypeInt 32 1
++    %v4float = OpTypeVector %float 4
++     %p_in_v4 = OpTypePointer Input %v4float
++      %p_in_i = OpTypePointer Input %int
++    %p_out_v4 = OpTypePointer Output %v4float
++        %in0 = OpVariable %p_in_v4 Input
++        %pid = OpVariable %p_in_i Input
++        %col = OpVariable %p_out_v4 Output
++       %main = OpFunction %void None %fn
++      %entry = OpLabel
++          %a = OpLoad %v4float %in0
++          %b = OpLoad %int %pid
++          %c = OpConvertSToF %float %b
++          %d = OpCompositeInsert %v4float %c %a 0
++               OpStore %col %d
++               OpReturn
++               OpFunctionEnd
+diff --git a/dm/host/tests/memu/gen.py b/dm/host/tests/memu/gen.py
+index 7aedc28..1773099 100644
+--- a/dm/host/tests/memu/gen.py
++++ b/dm/host/tests/memu/gen.py
+@@ -4,7 +4,8 @@
+ import os, subprocess, sys, tempfile
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-FIXTURES = [('mesh_tri', 'MEMU_MESH_TRI'), ('mesh_pts', 'MEMU_MESH_PTS'), ('task', 'MEMU_TASK'), ('fs_prim', 'MEMU_FS_PRIM'), ('sink', 'MEMU_SINK')]
++FIXTURES = [('mesh_tri', 'MEMU_MESH_TRI'), ('mesh_pts', 'MEMU_MESH_PTS'), ('task', 'MEMU_TASK'), ('fs_prim', 'MEMU_FS_PRIM'), ('sink', 'MEMU_SINK'),
++            ('mesh_pid', 'MEMU_MESH_PID'), ('fs_pid', 'MEMU_FS_PID')]
+ 
+ 
+ def main():
+diff --git a/dm/host/tests/memu/memu_fixtures.h b/dm/host/tests/memu/memu_fixtures.h
+index 0944bde..82c32ba 100644
+--- a/dm/host/tests/memu/memu_fixtures.h
++++ b/dm/host/tests/memu/memu_fixtures.h
+@@ -151,3 +151,58 @@ static const uint32_t MEMU_SINK[] = {
+     0x00000020, 0x00000057, 0x00000004, 0x00000016, 0x00000013, 0x0003003e, 0x00000057, 0x00000056, 0x000100fd, 0x00010038, 0x00050036, 0x00000008,
+     0x00000001, 0x00000000, 0x00000009, 0x000200f8, 0x00000058, 0x00040039, 0x00000008, 0x00000059, 0x00000038, 0x000100fd, 0x00010038,
+ };
++static const uint32_t MEMU_MESH_PID[] = {
++    0x07230203, 0x00010400, 0x00070000, 0x00000054, 0x00000000, 0x00020011, 0x00000001, 0x00020011, 0x000014a3, 0x0006000a, 0x5f565053, 0x5f545845,
++    0x6873656d, 0x6168735f, 0x00726564, 0x0003000e, 0x00000000, 0x00000001, 0x000e000f, 0x000014f5, 0x00000001, 0x6e69616d, 0x00000000, 0x00000002,
++    0x00000003, 0x00000004, 0x00000005, 0x00000006, 0x00000007, 0x00000008, 0x00000009, 0x0000000a, 0x00060010, 0x00000001, 0x00000011, 0x00000020,
++    0x00000001, 0x00000001, 0x00040010, 0x00000001, 0x0000001a, 0x00000040, 0x00040010, 0x00000001, 0x00001496, 0x0000007e, 0x00030010, 0x00000001,
++    0x000014b2, 0x00040005, 0x00000001, 0x6e69616d, 0x00000000, 0x00060005, 0x00000004, 0x6873656d, 0x736f705f, 0x6f697469, 0x0000006e, 0x00040047,
++    0x00000002, 0x0000000b, 0x0000001a, 0x00040047, 0x00000003, 0x0000000b, 0x0000001d, 0x00030047, 0x0000000b, 0x00000002, 0x00050048, 0x0000000b,
++    0x00000000, 0x0000000b, 0x00000000, 0x00040048, 0x0000000b, 0x00000000, 0x00000012, 0x00040047, 0x00000005, 0x0000001e, 0x00000000, 0x00040047,
++    0x00000006, 0x0000001e, 0x00000002, 0x00040047, 0x00000007, 0x0000000b, 0x000014b0, 0x00040047, 0x00000008, 0x0000000b, 0x00000007, 0x00030047,
++    0x00000008, 0x00001497, 0x00040047, 0x00000009, 0x0000001e, 0x0000000f, 0x00030047, 0x00000009, 0x00001497, 0x00030047, 0x0000000c, 0x0000002a,
++    0x00020013, 0x0000000d, 0x00030021, 0x0000000e, 0x0000000d, 0x00040015, 0x0000000f, 0x00000020, 0x00000000, 0x00040015, 0x00000010, 0x00000020,
++    0x00000001, 0x00030016, 0x00000011, 0x00000020, 0x00020014, 0x00000012, 0x00040017, 0x00000013, 0x0000000f, 0x00000003, 0x00040017, 0x00000014,
++    0x00000011, 0x00000004, 0x0004002b, 0x0000000f, 0x00000015, 0x00000000, 0x0004002b, 0x0000000f, 0x00000016, 0x00000001, 0x0004002b, 0x0000000f,
++    0x00000017, 0x00000002, 0x0004002b, 0x0000000f, 0x00000018, 0x00000003, 0x0004002b, 0x0000000f, 0x00000019, 0x00000008, 0x0004002b, 0x0000000f,
++    0x0000001a, 0x00000020, 0x0004002b, 0x0000000f, 0x0000001b, 0x00000040, 0x0004002b, 0x0000000f, 0x0000001c, 0x0000007e, 0x0004002b, 0x0000000f,
++    0x0000001d, 0x00000108, 0x0004002b, 0x00000010, 0x0000001e, 0x00000000, 0x0004002b, 0x00000011, 0x0000001f, 0x3f800000, 0x0003001e, 0x0000000b,
++    0x00000014, 0x0004001c, 0x00000020, 0x0000000b, 0x0000001b, 0x0004001c, 0x00000021, 0x00000014, 0x0000001b, 0x0004001c, 0x00000022, 0x00000013,
++    0x0000001c, 0x0004001c, 0x00000023, 0x00000010, 0x0000001c, 0x0004001c, 0x00000024, 0x00000014, 0x0000001c, 0x0004002b, 0x0000000f, 0x00000025,
++    0x00000005, 0x0004002b, 0x0000000f, 0x00000026, 0x00000007, 0x0004001c, 0x00000027, 0x0000000f, 0x00000019, 0x00040020, 0x00000028, 0x00000001,
++    0x00000013, 0x00040020, 0x00000029, 0x00000001, 0x0000000f, 0x00040020, 0x0000002a, 0x00000003, 0x00000020, 0x00040020, 0x0000002b, 0x00000003,
++    0x00000021, 0x00040020, 0x0000002c, 0x00000003, 0x00000022, 0x00040020, 0x0000002d, 0x00000003, 0x00000014, 0x00040020, 0x0000002e, 0x00000003,
++    0x00000011, 0x00040020, 0x0000002f, 0x00000003, 0x00000013, 0x00040020, 0x00000030, 0x0000151a, 0x00000027, 0x00040020, 0x00000031, 0x0000151a,
++    0x0000000f, 0x00040020, 0x00000032, 0x00000003, 0x00000023, 0x00040020, 0x00000033, 0x00000003, 0x00000024, 0x00040020, 0x00000034, 0x00000003,
++    0x00000010, 0x0004003b, 0x00000032, 0x00000008, 0x00000003, 0x0004003b, 0x00000033, 0x00000009, 0x00000003, 0x0004003b, 0x00000028, 0x00000002,
++    0x00000001, 0x0004003b, 0x00000029, 0x00000003, 0x00000001, 0x0004003b, 0x0000002a, 0x00000004, 0x00000003, 0x0004003b, 0x0000002b, 0x00000005,
++    0x00000003, 0x0004003b, 0x0000002b, 0x00000006, 0x00000003, 0x0004003b, 0x0000002c, 0x00000007, 0x00000003, 0x0004003b, 0x00000030, 0x0000000a,
++    0x0000151a, 0x00050036, 0x0000000d, 0x00000001, 0x00000000, 0x0000000e, 0x000200f8, 0x00000035, 0x000314af, 0x0000001b, 0x0000001c, 0x0004003d,
++    0x0000000f, 0x00000036, 0x00000003, 0x00050041, 0x00000029, 0x00000037, 0x00000002, 0x0000001e, 0x0004003d, 0x0000000f, 0x00000038, 0x00000037,
++    0x00050041, 0x00000031, 0x00000039, 0x0000000a, 0x00000016, 0x0004003d, 0x0000000f, 0x0000003a, 0x00000039, 0x00050041, 0x00000031, 0x0000003b,
++    0x0000000a, 0x00000017, 0x0004003d, 0x0000000f, 0x0000003c, 0x0000003b, 0x000400e0, 0x00000017, 0x00000017, 0x0000001d, 0x00040070, 0x00000011,
++    0x0000003d, 0x00000038, 0x00040070, 0x00000011, 0x0000003e, 0x0000003a, 0x00050085, 0x00000011, 0x0000003f, 0x0000003e, 0x0000001f, 0x00040070,
++    0x00000011, 0x00000040, 0x00000036, 0x00050081, 0x00000011, 0x0000000c, 0x00000040, 0x0000001f, 0x00070050, 0x00000014, 0x00000041, 0x0000003d,
++    0x0000003f, 0x00000040, 0x0000001f, 0x00060041, 0x0000002d, 0x00000042, 0x00000004, 0x00000036, 0x00000015, 0x0003003e, 0x00000042, 0x00000041,
++    0x00070041, 0x0000002e, 0x00000043, 0x00000004, 0x00000036, 0x0000001e, 0x00000017, 0x0003003e, 0x00000043, 0x00000040, 0x00050041, 0x0000002d,
++    0x00000044, 0x00000005, 0x00000036, 0x0003003e, 0x00000044, 0x00000041, 0x000500c7, 0x0000000f, 0x00000045, 0x00000036, 0x00000018, 0x00060041,
++    0x0000002e, 0x00000046, 0x00000006, 0x00000036, 0x00000045, 0x0003003e, 0x00000046, 0x0000003d, 0x00050080, 0x0000000f, 0x00000047, 0x00000036,
++    0x00000016, 0x00050080, 0x0000000f, 0x00000048, 0x00000036, 0x00000017, 0x00060050, 0x00000013, 0x00000049, 0x00000036, 0x00000047, 0x00000048,
++    0x000500b0, 0x00000012, 0x0000004a, 0x00000036, 0x0000003c, 0x00060050, 0x00000013, 0x0000004b, 0x00000015, 0x00000015, 0x00000015, 0x000600a9,
++    0x00000013, 0x0000004c, 0x0000004a, 0x00000049, 0x0000004b, 0x00050041, 0x0000002f, 0x0000004d, 0x00000007, 0x00000036, 0x0003003e, 0x0000004d,
++    0x0000004c, 0x00050084, 0x0000000f, 0x0000004e, 0x00000036, 0x00000026, 0x00050080, 0x0000000f, 0x0000004f, 0x0000004e, 0x00000025, 0x0004007c,
++    0x00000010, 0x00000050, 0x0000004f, 0x00050041, 0x00000034, 0x00000051, 0x00000008, 0x00000036, 0x0003003e, 0x00000051, 0x00000050, 0x00070050,
++    0x00000014, 0x00000052, 0x00000040, 0x00000040, 0x00000040, 0x00000040, 0x00050041, 0x0000002d, 0x00000053, 0x00000009, 0x00000036, 0x0003003e,
++    0x00000053, 0x00000052, 0x000100fd, 0x00010038,
++};
++static const uint32_t MEMU_FS_PID[] = {
++    0x07230203, 0x00010400, 0x00070000, 0x00000012, 0x00000000, 0x00020011, 0x00000001, 0x00020011, 0x00000002, 0x0003000e, 0x00000000, 0x00000001,
++    0x0008000f, 0x00000004, 0x00000001, 0x6e69616d, 0x00000000, 0x00000002, 0x00000003, 0x00000004, 0x00030010, 0x00000001, 0x00000007, 0x00040047,
++    0x00000002, 0x0000001e, 0x00000000, 0x00040047, 0x00000003, 0x0000000b, 0x00000007, 0x00030047, 0x00000003, 0x0000000e, 0x00040047, 0x00000004,
++    0x0000001e, 0x00000000, 0x00020013, 0x00000005, 0x00030021, 0x00000006, 0x00000005, 0x00030016, 0x00000007, 0x00000020, 0x00040015, 0x00000008,
++    0x00000020, 0x00000001, 0x00040017, 0x00000009, 0x00000007, 0x00000004, 0x00040020, 0x0000000a, 0x00000001, 0x00000009, 0x00040020, 0x0000000b,
++    0x00000001, 0x00000008, 0x00040020, 0x0000000c, 0x00000003, 0x00000009, 0x0004003b, 0x0000000a, 0x00000002, 0x00000001, 0x0004003b, 0x0000000b,
++    0x00000003, 0x00000001, 0x0004003b, 0x0000000c, 0x00000004, 0x00000003, 0x00050036, 0x00000005, 0x00000001, 0x00000000, 0x00000006, 0x000200f8,
++    0x0000000d, 0x0004003d, 0x00000009, 0x0000000e, 0x00000002, 0x0004003d, 0x00000008, 0x0000000f, 0x00000003, 0x0004006f, 0x00000007, 0x00000010,
++    0x0000000f, 0x00060052, 0x00000009, 0x00000011, 0x00000010, 0x0000000e, 0x00000000, 0x0003003e, 0x00000004, 0x00000011, 0x000100fd, 0x00010038,
++};
+diff --git a/dm/host/tests/memu/mesh_pid.spvasm b/dm/host/tests/memu/mesh_pid.spvasm
+new file mode 100644
+index 0000000..676bfc6
+--- /dev/null
++++ b/dm/host/tests/memu/mesh_pid.spvasm
+@@ -0,0 +1,120 @@
++; mesh_tri.spvasm with a per-primitive BuiltIn PrimitiveId as the translator writes it (SpirvMeshEntry.cs mesh_prim_id; no game code): primitive t has id 7 t + 5,
++; and a per-primitive vec4 at location 15 (t in every component), so the id has to take location 14
++               OpCapability Shader
++               OpCapability MeshShadingEXT
++               OpExtension "SPV_EXT_mesh_shader"
++               OpMemoryModel Logical GLSL450
++               OpEntryPoint MeshEXT %main "main" %wg %lid %pos %out0 %out2 %idx %pid %pp15 %payload
++               OpExecutionMode %main LocalSize 32 1 1
++               OpExecutionMode %main OutputVertices 64
++               OpExecutionMode %main OutputPrimitivesEXT 126
++               OpExecutionMode %main OutputTrianglesEXT
++               OpName %main "main"
++               OpName %pos "mesh_position"
++               OpDecorate %wg BuiltIn WorkgroupId
++               OpDecorate %lid BuiltIn LocalInvocationIndex
++               OpDecorate %pv Block
++               OpMemberDecorate %pv 0 BuiltIn Position
++               OpMemberDecorate %pv 0 Invariant
++               OpDecorate %out0 Location 0
++               OpDecorate %out2 Location 2
++               OpDecorate %idx BuiltIn PrimitiveTriangleIndicesEXT
++               OpDecorate %pid BuiltIn PrimitiveId
++               OpDecorate %pid PerPrimitiveEXT
++               OpDecorate %pp15 Location 15
++               OpDecorate %pp15 PerPrimitiveEXT
++               OpDecorate %fz1 NoContraction
++       %void = OpTypeVoid
++         %fn = OpTypeFunction %void
++       %uint = OpTypeInt 32 0
++        %int = OpTypeInt 32 1
++      %float = OpTypeFloat 32
++       %bool = OpTypeBool
++     %v3uint = OpTypeVector %uint 3
++    %v4float = OpTypeVector %float 4
++     %uint_0 = OpConstant %uint 0
++     %uint_1 = OpConstant %uint 1
++     %uint_2 = OpConstant %uint 2
++     %uint_3 = OpConstant %uint 3
++     %uint_8 = OpConstant %uint 8
++    %uint_32 = OpConstant %uint 32
++    %uint_64 = OpConstant %uint 64
++   %uint_126 = OpConstant %uint 126
++   %uint_264 = OpConstant %uint 264
++      %int_0 = OpConstant %int 0
++    %float_1 = OpConstant %float 1
++         %pv = OpTypeStruct %v4float
++     %pv_arr = OpTypeArray %pv %uint_64
++     %v4_arr = OpTypeArray %v4float %uint_64
++    %idx_arr = OpTypeArray %v3uint %uint_126
++    %pid_arr = OpTypeArray %int %uint_126
++   %pp15_arr = OpTypeArray %v4float %uint_126
++     %uint_5 = OpConstant %uint 5
++     %uint_7 = OpConstant %uint 7
++     %pl_arr = OpTypeArray %uint %uint_8
++   %p_in_v3u = OpTypePointer Input %v3uint
++   %p_in_u32 = OpTypePointer Input %uint
++   %p_out_pv = OpTypePointer Output %pv_arr
++   %p_out_v4a = OpTypePointer Output %v4_arr
++   %p_out_idx = OpTypePointer Output %idx_arr
++   %p_out_v4 = OpTypePointer Output %v4float
++    %p_out_f = OpTypePointer Output %float
++  %p_out_v3u = OpTypePointer Output %v3uint
++     %p_pl_a = OpTypePointer TaskPayloadWorkgroupEXT %pl_arr
++     %p_pl_u = OpTypePointer TaskPayloadWorkgroupEXT %uint
++  %p_out_pid = OpTypePointer Output %pid_arr
++ %p_out_pp15 = OpTypePointer Output %pp15_arr
++    %p_out_i = OpTypePointer Output %int
++        %pid = OpVariable %p_out_pid Output
++       %pp15 = OpVariable %p_out_pp15 Output
++         %wg = OpVariable %p_in_v3u Input
++        %lid = OpVariable %p_in_u32 Input
++        %pos = OpVariable %p_out_pv Output
++       %out0 = OpVariable %p_out_v4a Output
++       %out2 = OpVariable %p_out_v4a Output
++        %idx = OpVariable %p_out_idx Output
++    %payload = OpVariable %p_pl_a TaskPayloadWorkgroupEXT
++       %main = OpFunction %void None %fn
++      %entry = OpLabel
++               OpSetMeshOutputsEXT %uint_64 %uint_126
++          %l = OpLoad %uint %lid
++        %wgp = OpAccessChain %p_in_u32 %wg %int_0
++        %wgx = OpLoad %uint %wgp
++        %pp1 = OpAccessChain %p_pl_u %payload %uint_1
++        %pw1 = OpLoad %uint %pp1
++        %pp2 = OpAccessChain %p_pl_u %payload %uint_2
++        %pw2 = OpLoad %uint %pp2
++               OpControlBarrier %uint_2 %uint_2 %uint_264
++         %fx = OpConvertUToF %float %wgx
++        %fy0 = OpConvertUToF %float %pw1
++         %fy = OpFMul %float %fy0 %float_1
++         %fz = OpConvertUToF %float %l
++        %fz1 = OpFAdd %float %fz %float_1
++          %v = OpCompositeConstruct %v4float %fx %fy %fz %float_1
++         %p0 = OpAccessChain %p_out_v4 %pos %l %uint_0
++               OpStore %p0 %v
++         %p1 = OpAccessChain %p_out_f %pos %l %int_0 %uint_2
++               OpStore %p1 %fz
++         %p2 = OpAccessChain %p_out_v4 %out0 %l
++               OpStore %p2 %v
++         %dc = OpBitwiseAnd %uint %l %uint_3
++         %p3 = OpAccessChain %p_out_f %out2 %l %dc
++               OpStore %p3 %fx
++         %a1 = OpIAdd %uint %l %uint_1
++         %a2 = OpIAdd %uint %l %uint_2
++          %t = OpCompositeConstruct %v3uint %l %a1 %a2
++       %used = OpULessThan %bool %l %pw2
++       %zero = OpCompositeConstruct %v3uint %uint_0 %uint_0 %uint_0
++         %ts = OpSelect %v3uint %used %t %zero
++         %p4 = OpAccessChain %p_out_v3u %idx %l
++               OpStore %p4 %ts
++         %q0 = OpIMul %uint %l %uint_7
++         %q1 = OpIAdd %uint %q0 %uint_5
++         %q2 = OpBitcast %int %q1
++         %q3 = OpAccessChain %p_out_i %pid %l
++               OpStore %q3 %q2
++         %q4 = OpCompositeConstruct %v4float %fz %fz %fz %fz
++         %q5 = OpAccessChain %p_out_v4 %pp15 %l
++               OpStore %q5 %q4
++               OpReturn
++               OpFunctionEnd
+diff --git a/dm/host/tests/t_android_memu.c b/dm/host/tests/t_android_memu.c
+index 21d3242..826f17a 100644
+--- a/dm/host/tests/t_android_memu.c
++++ b/dm/host/tests/t_android_memu.c
+@@ -450,6 +450,18 @@ int main(void) {
+         o = vka_memu_fs_flat(MEMU_MESH_TRI, sizeof MEMU_MESH_TRI / 4, &on, err, sizeof err);
+         CHECK(!o && !err[0], "a module without per-primitive inputs: nothing to do");
+     }
++    {   // a per-primitive PrimitiveId: a word of the primitive after its indices, a flat location of its own to the pixel shader
++        CHECK(vka_memu_layout_of(MEMU_MESH_PID, sizeof MEMU_MESH_PID / 4, &L, err, sizeof err), "PrimitiveId mesh layout (%s)", err);
++        CHECK(L.prim_id && L.prim_id_loc == 14 && L.pw == 8 && !L.indexed && L.nploc == 1 && !(vka_memu_vs_locs(&L) >> 14 & 1), "PrimitiveId: location 14 (15 is taken), 8 words a primitive, expanded (loc %u pw %u idx %d)", L.prim_id_loc, L.pw, L.indexed);
++        convert(MEMU_MESH_PID, sizeof MEMU_MESH_PID / 4, 0, "mesh_pid", &L);
++        t_vaddr(&L, "mesh_pid");
++        uint32_t *o = vka_memu_fs_primid(MEMU_FS_PID, sizeof MEMU_FS_PID / 4, 14, &on, err, sizeof err);
++        int bi = 0, loc = 0; for (size_t i = 5; o && i < on; i += o[i] >> 16) if ((o[i] & 0xffff) == 71) { bi += o[i + 2] == 11; loc += o[i + 2] == 30 && o[i + 3] == 14; }
++        CHECK(o && !bi && loc == 1 && count_dec(o, on, 14) == 1 && validate(o, on, "fs_pid"), "the pixel shader reads location 14, flat, no built-in (%s)", err);
++        free(o);
++        o = vka_memu_fs_primid(MEMU_FS_PRIM, sizeof MEMU_FS_PRIM / 4, 14, &on, err, sizeof err);
++        CHECK(!o && !err[0], "a pixel shader without PrimitiveId: nothing to do");
++    }
+     // A real library (DM_VK_MEMU_LIB)
+     const char *lp = getenv("DM_VK_MEMU_LIB"); g_out = getenv("DM_VK_MEMU_OUT");
+     if (lp) {
+-- 
+2.43.0
+
