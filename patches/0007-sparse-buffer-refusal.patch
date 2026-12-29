@@ -1,0 +1,84 @@
+From 1edc2b2f5ea02c09247de8f010baf0f2d2459d2a Mon Sep 17 00:00:00 2001
+From: re9-thor <re9@localhost>
+Date: Mon, 28 Dec 2026 19:36:53 -0800
+Subject: [PATCH] vk: remember a refused sparse virtual buffer
+
+vka_buffer_run made and destroyed a 1 GiB sparse VkBuffer at every GPU-only
+operand when the driver's sparse buffers take no guest memory type (Qualcomm,
+Adreno 830): 300-420 ms a frame on the replay thread.
+---
+ dm/gfx/vk_android/vka_mem.c | 29 +++++++++++++++++++++++++----
+ 1 file changed, 25 insertions(+), 4 deletions(-)
+
+diff --git a/dm/gfx/vk_android/vka_mem.c b/dm/gfx/vk_android/vka_mem.c
+index 8b697e5..41c09a6 100644
+--- a/dm/gfx/vk_android/vka_mem.c
++++ b/dm/gfx/vk_android/vka_mem.c
+@@ -1372,16 +1372,31 @@ static int g_nvbuf;
+ static pthread_mutex_t g_vb_mu = PTHREAD_MUTEX_INITIALIZER;
+ static _Atomic uint64_t g_vb_synced_gen;
+ static _Atomic int g_vb_count;
++// A refusal is remembered: vka_buffer_run asks at every GPU-only operand, and a sparse VkBuffer of a whole pool (1 GiB) made and destroyed each time cost the replay thread
++// hundreds of ms a frame on Qualcomm's driver (Adreno 830), whose sparse buffers take no host-visible memory type. The memory types follow from the buffer's flags and usage, not from
++// its size, so that refusal turns the path off for the process (g_vb_off); any other one is kept per pool (g_vb_bad, under g_vb_mu) until the pool goes (vka_vbuf_drop)
++static _Atomic int g_vb_off;
++static struct { uint64_t base, len; } g_vb_bad[MAX_VBUF];
++static int g_nvb_bad;
+ 
+ static int vbuf_enabled(void) {
+     static int on = -1;
+     if (on < 0) on = V.sparse_buf && VKA_ENV("DM_VK_SPARSE_BUF", 1) != 0;
+-    return on;
++    return on && !atomic_load_explicit(&g_vb_off, memory_order_relaxed);
++}
++static vbuf_t *vbuf_refuse_locked(uint64_t base, uint64_t len) {
++    if (g_nvb_bad < MAX_VBUF) { g_vb_bad[g_nvb_bad].base = base; g_vb_bad[g_nvb_bad++].len = len; }
++    else atomic_store_explicit(&g_vb_off, 1, memory_order_relaxed);   // (more refused pools than the table holds: stop asking)
++    return NULL;
++}
++static void vbuf_forget_locked(uint64_t base) {
++    for (int i = 0; i < g_nvb_bad; i++) if (g_vb_bad[i].base == base) g_vb_bad[i--] = g_vb_bad[--g_nvb_bad];
+ }
+ 
+ static vbuf_t *vbuf_ensure_locked(uint64_t base, uint64_t len) {
+     for (int i = 0; i < g_nvbuf; i++) if (g_vbuf[i].base == base) return g_vbuf[i].buf ? &g_vbuf[i] : NULL;
+-    if (g_nvbuf >= MAX_VBUF || !len) return NULL;
++    if (g_nvbuf >= MAX_VBUF || !len || atomic_load_explicit(&g_vb_off, memory_order_relaxed)) return NULL;
++    for (int i = 0; i < g_nvb_bad; i++) if (g_vb_bad[i].base == base && g_vb_bad[i].len == len) return NULL;
+     uint64_t maxsz = V.props.limits.sparseAddressSpaceSize;
+     if (maxsz && len > maxsz / 4) return NULL;
+     VkBufferUsageFlags usage = VK_BUFFER_USAGE_STORAGE_BUFFER_BIT | VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT |
+@@ -1397,7 +1412,7 @@ static vbuf_t *vbuf_ensure_locked(uint64_t base, uint64_t len) {
+     };
+     VkBuffer buf = VK_NULL_HANDLE;
+     VkResult r = vk.vkCreateBuffer(V.dev, &bi, NULL, &buf);
+-    if (r) { VRED_ONCE("sparse virtual buffer %#llx+%#llx: vkCreateBuffer %d", (unsigned long long)base, (unsigned long long)len, r); return NULL; }
++    if (r) { VRED_ONCE("sparse virtual buffer %#llx+%#llx: vkCreateBuffer %d", (unsigned long long)base, (unsigned long long)len, r); return vbuf_refuse_locked(base, len); }
+     VkMemoryRequirements mr;
+     vk.vkGetBufferMemoryRequirements(V.dev, buf, &mr);
+     uint64_t align = mr.alignment ? mr.alignment : 65536;
+@@ -1406,7 +1421,12 @@ static vbuf_t *vbuf_ensure_locked(uint64_t base, uint64_t len) {
+         VRED_ONCE("sparse virtual buffer %#llx+%#llx: incompatible memoryTypeBits %#x (guest %u) or align %llu",
+                   (unsigned long long)base, (unsigned long long)len, mr.memoryTypeBits, V.guest_type, (unsigned long long)align);
+         vk.vkDestroyBuffer(V.dev, buf, NULL);
+-        return NULL;
++        if (V.guest_type == UINT32_MAX || !(mr.memoryTypeBits >> V.guest_type & 1)) {
++            atomic_store_explicit(&g_vb_off, 1, memory_order_relaxed);
++            VLOG("sparse virtual buffers off: this driver's take no memory type the guest's pools use; buffers in virtual pools are bound per physical run");
++            return NULL;
++        }
++        return vbuf_refuse_locked(base, len);
+     }
+     VkDeviceAddress bda = 0;
+     if (V.bda) {
+@@ -1433,6 +1453,7 @@ static void vbuf_pool_snap_cb(uint64_t base, uint64_t len, void *arg) {
+ }
+ 
+ void vka_vbuf_drop(uint64_t base) {
++    pthread_mutex_lock(&g_vb_mu); vbuf_forget_locked(base); pthread_mutex_unlock(&g_vb_mu);
+     if (!atomic_load_explicit(&g_vb_count, memory_order_acquire)) return;
+     VkBuffer old_buf = VK_NULL_HANDLE;
+     VkDeviceMemory *old_bm = NULL, *old_pm = NULL;
+-- 
+2.43.0
+
