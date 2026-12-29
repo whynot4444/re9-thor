@@ -1,0 +1,35 @@
+From 7471cb617a10e07e3c127ae2745af7635fc2ac80 Mon Sep 17 00:00:00 2001
+From: re9-thor <re9@localhost>
+Date: Mon, 28 Dec 2026 19:03:07 -0800
+Subject: [PATCH] RE9: background compiles keep the host's own memory floors
+
+---
+ .../app/src/main/assets/env-default/0400A58024718000-16gb.txt   | 2 --
+ android/app/src/main/assets/env-default/0400A58024718000.txt    | 2 --
+ 2 files changed, 4 deletions(-)
+
+diff --git a/android/app/src/main/assets/env-default/0400A58024718000-16gb.txt b/android/app/src/main/assets/env-default/0400A58024718000-16gb.txt
+index fbe46e2..2c92c05 100644
+--- a/android/app/src/main/assets/env-default/0400A58024718000-16gb.txt
++++ b/android/app/src/main/assets/env-default/0400A58024718000-16gb.txt
+@@ -12,6 +12,4 @@ DM_VK_CS_CAP_GROUPS=8
+ DM_VK_CS_CAP_KEY=6e9beab8951c1c7f:1
+ DM_VK_SPARSE_BUF=1
+ DM_VK_GPL=0
+-DM_VK_PREWARM_MEM_MB=3072
+-DM_VK_PSO_PREP_MIN_AVAIL_MB=2048
+ DM_MEM_RSSLOG=30
+diff --git a/android/app/src/main/assets/env-default/0400A58024718000.txt b/android/app/src/main/assets/env-default/0400A58024718000.txt
+index 8df28ca..9429cd4 100644
+--- a/android/app/src/main/assets/env-default/0400A58024718000.txt
++++ b/android/app/src/main/assets/env-default/0400A58024718000.txt
+@@ -13,6 +13,4 @@ DM_VK_CS_CAP_GROUPS=8
+ DM_VK_CS_CAP_KEY=6e9beab8951c1c7f:1
+ DM_VK_SPARSE_BUF=1
+ DM_VK_GPL=0
+-DM_VK_PREWARM_MEM_MB=3072
+-DM_VK_PSO_PREP_MIN_AVAIL_MB=2048
+ DM_MEM_RSSLOG=30
+-- 
+2.43.0
+
