@@ -1,0 +1,48 @@
+From 5a85671acf8864e500ed0f59254a85cd38350949 Mon Sep 17 00:00:00 2001
+From: re9-thor <re9@localhost>
+Date: Tue, 29 Dec 2026 11:47:35 -0800
+Subject: [PATCH] RE9 on 8 GB: the start-up compile ends after 90 s, four at
+ once
+
+---
+ .../src/main/assets/env-default/0400A58024718000-8gb.txt    | 3 ++-
+ dm/gfx/vk_android/vka_pso.c                                 | 6 ++++--
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/android/app/src/main/assets/env-default/0400A58024718000-8gb.txt b/android/app/src/main/assets/env-default/0400A58024718000-8gb.txt
+index 341175f..c4415d1 100644
+--- a/android/app/src/main/assets/env-default/0400A58024718000-8gb.txt
++++ b/android/app/src/main/assets/env-default/0400A58024718000-8gb.txt
+@@ -3,7 +3,8 @@ DM_VK_LOW_RAM=1
+ DM_VK_RAM_SAVER=2
+ DM_VK_RAM_BUDGET_MB=4000
+ DM_VK_RAM_SAVER_KEEP_FRAMES=120
+-DM_VK_PREPARE_SLOTS=2
++DM_VK_PREPARE_SLOTS=4
++DM_VK_PREPARE_MAX_S=90
+ DM_FPS_TARGET=30
+ DM_FPS_LIMIT=30
+ DM_VK_HANG_S=15
+diff --git a/dm/gfx/vk_android/vka_pso.c b/dm/gfx/vk_android/vka_pso.c
+index 340098e..b53c624 100644
+--- a/dm/gfx/vk_android/vka_pso.c
++++ b/dm/gfx/vk_android/vka_pso.c
+@@ -2255,11 +2255,13 @@ static int pred_enter(void); static void pred_leave(void);
+ // the pass), malloc_trim gave none of it back, and Android closed the game seconds after the hold. What play needs is made at its first use. DM_VK_HOLD_COMPUTE_DEVICE=0
+ // asks for the game device by name and still gets it
+ static int hc_left_to_import(void) {
+-    return V.driver_id != VK_DRIVER_ID_MESA_TURNIP && vka_low_ram() && VKA_ENV("DM_VK_HOLD_COMPUTE_DEVICE", 1);
++    // (Turnip on 9 GiB or less too: its disposable device gives the memory back, but the whole library in the hold keeps the player waiting for many minutes)
++    uint64_t total = vka_mem_total();
++    return (V.driver_id != VK_DRIVER_ID_MESA_TURNIP || (total && total <= 9ull << 30)) && vka_low_ram() && VKA_ENV("DM_VK_HOLD_COMPUTE_DEVICE", 1);
+ }
+ static void hc_list(void) {
+     if (!g_pw_load_n) return;
+-    if (hc_left_to_import()) { VLOG("hold compute: left to the import (low-RAM device, a driver without a disposable device)"); return; }
++    if (hc_left_to_import()) { VLOG("hold compute: left to the import (low-RAM device)"); return; }
+     g_hc_n = vka_compute_pass_list(&g_hc_keys, &g_hc_resume, &g_hc_skipped);
+     if (!g_hc_n) return;
+     g_hc_result = malloc(g_hc_n);
+-- 
+2.43.0
+
