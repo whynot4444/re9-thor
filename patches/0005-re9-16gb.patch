@@ -1,0 +1,65 @@
+From ce36fbe3b450958cd97700e18a21192a3561ef75 Mon Sep 17 00:00:00 2001
+From: re9-thor <re9@localhost>
+Date: Mon, 28 Dec 2026 17:53:29 -0800
+Subject: [PATCH] RE9: separate switches for devices over 12 GB (AYN Thor 16
+ GB)
+
+---
+ .../env-default/0400A58024718000-16gb.txt       | 17 +++++++++++++++++
+ .../java/dev/nxnative/android/GameActivity.java | 14 +++++++++++---
+ 2 files changed, 28 insertions(+), 3 deletions(-)
+ create mode 100644 android/app/src/main/assets/env-default/0400A58024718000-16gb.txt
+
+diff --git a/android/app/src/main/assets/env-default/0400A58024718000-16gb.txt b/android/app/src/main/assets/env-default/0400A58024718000-16gb.txt
+new file mode 100644
+index 0000000..fbe46e2
+--- /dev/null
++++ b/android/app/src/main/assets/env-default/0400A58024718000-16gb.txt
+@@ -0,0 +1,17 @@
++DM_OPMODE=0
++DM_APP_POOL_MB=7168
++DM_VK_RAM_SAVER=1
++DM_VK_RAM_BUDGET_MB=8500
++DM_VK_TEX_SOFT=0
++DM_FPS_TARGET=30
++DM_FPS_LIMIT=30
++DM_VK_HANG_S=15
++DM_VK_QUAD_BFLY=0
++DM_VK_CS_COHERENT=1
++DM_VK_CS_CAP_GROUPS=8
++DM_VK_CS_CAP_KEY=6e9beab8951c1c7f:1
++DM_VK_SPARSE_BUF=1
++DM_VK_GPL=0
++DM_VK_PREWARM_MEM_MB=3072
++DM_VK_PSO_PREP_MIN_AVAIL_MB=2048
++DM_MEM_RSSLOG=30
+diff --git a/android/app/src/main/java/dev/nxnative/android/GameActivity.java b/android/app/src/main/java/dev/nxnative/android/GameActivity.java
+index b1326b6..9150380 100644
+--- a/android/app/src/main/java/dev/nxnative/android/GameActivity.java
++++ b/android/app/src/main/java/dev/nxnative/android/GameActivity.java
+@@ -845,11 +845,19 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
+     }
+     private volatile boolean probeDone;
+ 
+-    /** assets/env-default/<title ID>.txt: the switches this build starts the game with (none without the file) */
++    /** assets/env-default/<title ID>.txt, or <title ID>-16gb.txt on a device over 12 GiB: the switches this build starts the game with (none without the file) */
+     private List<String> defaultEnv(String id) {
+-        try (java.io.InputStream in = getAssets().open("env-default/" + id + ".txt")) {
++        android.app.ActivityManager.MemoryInfo m = new android.app.ActivityManager.MemoryInfo();
++        getSystemService(android.app.ActivityManager.class).getMemoryInfo(m);
++        List<String> env = m.totalMem > 12L << 30 ? assetEnv("env-default/" + id + "-16gb.txt") : null;
++        if (env == null) env = assetEnv("env-default/" + id + ".txt");
++        return env != null ? env : new ArrayList<>();
++    }
++
++    private List<String> assetEnv(String name) {
++        try (java.io.InputStream in = getAssets().open(name)) {
+             return envLines(new String(in.readAllBytes(), StandardCharsets.UTF_8));
+-        } catch (IOException e) { return new ArrayList<>(); }
++        } catch (IOException e) { return null; }
+     }
+ 
+     private List<String> quietEnv(File f) {
+-- 
+2.43.0
+
