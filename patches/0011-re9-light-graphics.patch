@@ -1,0 +1,23 @@
+From 8df31e5004cbf517e058718599ee018b1ac784d0 Mon Sep 17 00:00:00 2001
+From: re9-thor <re9@localhost>
+Date: Tue, 29 Dec 2026 19:29:05 -0800
+Subject: [PATCH] RE9 on 8 GB: the game's smallest graphics scale, a GPU
+ profile every 600 frames
+
+---
+ .../app/src/main/assets/env-default/0400A58024718000-8gb.txt    | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/android/app/src/main/assets/env-default/0400A58024718000-8gb.txt b/android/app/src/main/assets/env-default/0400A58024718000-8gb.txt
+index 19d862f..04c8180 100644
+--- a/android/app/src/main/assets/env-default/0400A58024718000-8gb.txt
++++ b/android/app/src/main/assets/env-default/0400A58024718000-8gb.txt
+@@ -17,3 +17,5 @@ DM_VK_GPL=0
+ DM_MEM_RSSLOG=30
+ DM_VK_HALF_BCAST=241
+ DM_VK_CS_ASYNC=0
++DM_GRAPHICS_SCALE=2
++DM_VK_GPUPROF=600
+-- 
+2.43.0
+
