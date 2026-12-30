@@ -1,0 +1,32 @@
+From 911b731835729dc861840c51ace0775c4837dd7c Mon Sep 17 00:00:00 2001
+From: re9-thor <re9@localhost>
+Date: Wed, 30 Dec 2026 05:53:00 -0800
+Subject: [PATCH] RE9 over 12 GB (AYN Thor): the hang, start-up and lighter
+ graphics settings from the 8 GB runs
+
+---
+ .../src/main/assets/env-default/0400A58024718000-16gb.txt   | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/android/app/src/main/assets/env-default/0400A58024718000-16gb.txt b/android/app/src/main/assets/env-default/0400A58024718000-16gb.txt
+index f25498b..a47ab46 100644
+--- a/android/app/src/main/assets/env-default/0400A58024718000-16gb.txt
++++ b/android/app/src/main/assets/env-default/0400A58024718000-16gb.txt
+@@ -8,9 +8,13 @@ DM_FPS_LIMIT=30
+ DM_VK_HANG_S=15
+ DM_VK_QUAD_BFLY=0
+ DM_VK_CS_COHERENT=1
+-DM_VK_CS_CAP_GROUPS=8
++DM_VK_CS_CAP_GROUPS=1
+ DM_VK_CS_CAP_KEY=6e9beab8951c1c7f:1
+ DM_VK_SPARSE_BUF=1
+ DM_VK_GPL=0
+ DM_MEM_RSSLOG=30
+ DM_VK_HALF_BCAST=241
++DM_VK_CS_ASYNC=0
++DM_VK_PREPARE_MAX_S=90
++DM_GRAPHICS_SCALE=2
++DM_VK_CRUMBS=2
+-- 
+2.43.0
+
