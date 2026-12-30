@@ -1,0 +1,22 @@
+From 7271b3c5231576702c82466168505d3cee1c7417 Mon Sep 17 00:00:00 2001
+From: re9-thor <re9@localhost>
+Date: Wed, 30 Dec 2026 02:01:07 -0800
+Subject: [PATCH] RE9 on 8 GB: Turnip renders to system memory (tiled rendering
+ hung the Adreno 830 in earlier Gen8 releases)
+
+---
+ android/app/src/main/assets/env-default/0400A58024718000-8gb.txt | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/android/app/src/main/assets/env-default/0400A58024718000-8gb.txt b/android/app/src/main/assets/env-default/0400A58024718000-8gb.txt
+index 5b0b055..bdceba0 100644
+--- a/android/app/src/main/assets/env-default/0400A58024718000-8gb.txt
++++ b/android/app/src/main/assets/env-default/0400A58024718000-8gb.txt
+@@ -19,3 +19,4 @@ DM_VK_HALF_BCAST=241
+ DM_VK_CS_ASYNC=0
+ DM_GRAPHICS_SCALE=2
+ DM_VK_CRUMBS=2
++TU_DEBUG=sysmem
+-- 
+2.43.0
+
