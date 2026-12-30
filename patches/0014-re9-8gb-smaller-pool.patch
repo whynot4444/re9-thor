@@ -1,0 +1,32 @@
+From 63e9b8c1ad1ccddcd13b06a243da628f32f543d4 Mon Sep 17 00:00:00 2001
+From: re9-thor <re9@localhost>
+Date: Wed, 30 Dec 2026 03:31:47 -0800
+Subject: [PATCH] RE9 on 8 GB: a smaller reported pool and texture budget
+
+---
+ .../app/src/main/assets/env-default/0400A58024718000-8gb.txt | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/android/app/src/main/assets/env-default/0400A58024718000-8gb.txt b/android/app/src/main/assets/env-default/0400A58024718000-8gb.txt
+index bdceba0..30333cf 100644
+--- a/android/app/src/main/assets/env-default/0400A58024718000-8gb.txt
++++ b/android/app/src/main/assets/env-default/0400A58024718000-8gb.txt
+@@ -1,8 +1,8 @@
+ DM_OPMODE=0
+ DM_VK_LOW_RAM=1
+ DM_VK_RAM_SAVER=2
+-DM_VK_RAM_BUDGET_MB=4000
+-DM_VK_RAM_SAVER_KEEP_FRAMES=120
++DM_VK_RAM_BUDGET_MB=3600
++DM_VK_RAM_SAVER_KEEP_FRAMES=60
+ DM_VK_PREPARE_SLOTS=4
+ DM_VK_PREPARE_MAX_S=90
+ DM_FPS_TARGET=30
+@@ -20,3 +20,4 @@ DM_VK_CS_ASYNC=0
+ DM_GRAPHICS_SCALE=2
+ DM_VK_CRUMBS=2
+ TU_DEBUG=sysmem
++DM_APP_POOL_MB=5120
+-- 
+2.43.0
+
