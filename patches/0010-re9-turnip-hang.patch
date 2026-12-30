@@ -1,0 +1,43 @@
+From 3f3b30b18626d2cd023f4f7997522e12cef57700 Mon Sep 17 00:00:00 2001
+From: re9-thor <re9@localhost>
+Date: Tue, 29 Dec 2026 19:11:31 -0800
+Subject: [PATCH] RE9: HALF_BCAST as in the tested setup; 8 GB waits for
+ compute pipelines
+
+---
+ .../app/src/main/assets/env-default/0400A58024718000-16gb.txt   | 1 +
+ .../app/src/main/assets/env-default/0400A58024718000-8gb.txt    | 2 ++
+ android/app/src/main/assets/env-default/0400A58024718000.txt    | 1 +
+ 3 files changed, 4 insertions(+)
+
+diff --git a/android/app/src/main/assets/env-default/0400A58024718000-16gb.txt b/android/app/src/main/assets/env-default/0400A58024718000-16gb.txt
+index 2c92c05..f25498b 100644
+--- a/android/app/src/main/assets/env-default/0400A58024718000-16gb.txt
++++ b/android/app/src/main/assets/env-default/0400A58024718000-16gb.txt
+@@ -13,3 +13,4 @@ DM_VK_CS_CAP_KEY=6e9beab8951c1c7f:1
+ DM_VK_SPARSE_BUF=1
+ DM_VK_GPL=0
+ DM_MEM_RSSLOG=30
++DM_VK_HALF_BCAST=241
+diff --git a/android/app/src/main/assets/env-default/0400A58024718000-8gb.txt b/android/app/src/main/assets/env-default/0400A58024718000-8gb.txt
+index c4415d1..19d862f 100644
+--- a/android/app/src/main/assets/env-default/0400A58024718000-8gb.txt
++++ b/android/app/src/main/assets/env-default/0400A58024718000-8gb.txt
+@@ -15,3 +15,5 @@ DM_VK_CS_CAP_KEY=6e9beab8951c1c7f:1
+ DM_VK_SPARSE_BUF=1
+ DM_VK_GPL=0
+ DM_MEM_RSSLOG=30
++DM_VK_HALF_BCAST=241
++DM_VK_CS_ASYNC=0
+diff --git a/android/app/src/main/assets/env-default/0400A58024718000.txt b/android/app/src/main/assets/env-default/0400A58024718000.txt
+index 9429cd4..dd85ee4 100644
+--- a/android/app/src/main/assets/env-default/0400A58024718000.txt
++++ b/android/app/src/main/assets/env-default/0400A58024718000.txt
+@@ -14,3 +14,4 @@ DM_VK_CS_CAP_KEY=6e9beab8951c1c7f:1
+ DM_VK_SPARSE_BUF=1
+ DM_VK_GPL=0
+ DM_MEM_RSSLOG=30
++DM_VK_HALF_BCAST=241
+-- 
+2.43.0
+
