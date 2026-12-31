@@ -1,6 +1,11 @@
 name: Build Wescomplie APK
 on:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (empty: build only)"
+        required: false
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -81,3 +86,24 @@ jobs:
         with:
           name: wescomplie-source
           path: ${{ runner.temp }}/re9-thor-source.tar.gz
+  release:
+    needs: apk
+    if: inputs.tag != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: dl }
+      - name: Publish the APK with its source
+        run: |
+          mkdir out
+          cp dl/wescomplie-apk/*.apk "out/wescomplie-$TAG.apk"
+          cp dl/wescomplie-source/*.tar.gz "out/wescomplie-source-$TAG.tar.gz"
+          (cd out && sha256sum * | tee SHA256SUMS.txt)
+          sed '1,2d' README.md > notes.md
+          gh release create "$TAG" out/* --target "$GITHUB_SHA" --prerelease --title "Wescomplie $TAG" --notes-file notes.md
