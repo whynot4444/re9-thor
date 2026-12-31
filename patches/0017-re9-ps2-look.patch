@@ -1,0 +1,363 @@
+From bad9efc84c873dab6fc7dd26aa7d4d47f395ea77 Mon Sep 17 00:00:00 2001
+From: re9-thor <re9@localhost>
+Date: Wed, 30 Dec 2026 23:59:54 -0800
+Subject: [PATCH] A PS2-like pixel look (DM_VK_RETRO, DM_VK_RETRO_LOD); on for
+ RE9 on the AYN Thor
+
+---
+ .../env-default/0400A58024718000-16gb.txt     |   2 +
+ dm/gfx/vk_android/present/present_retro.frag  |  22 +++
+ dm/gfx/vk_android/vka_present.c               |  27 ++--
+ dm/gfx/vk_android/vka_present_retro.h         | 146 ++++++++++++++++++
+ dm/gfx/vk_android/vka_switches.h              |   3 +
+ dm/gfx/vk_android/vka_tex.c                   |   6 +
+ docs/advanced_settings.tsv                    |   3 +
+ docs/env_switches.tsv                         |   3 +
+ 8 files changed, 202 insertions(+), 10 deletions(-)
+ create mode 100644 dm/gfx/vk_android/present/present_retro.frag
+ create mode 100644 dm/gfx/vk_android/vka_present_retro.h
+
+diff --git a/android/app/src/main/assets/env-default/0400A58024718000-16gb.txt b/android/app/src/main/assets/env-default/0400A58024718000-16gb.txt
+index 9448592..2bbe96e 100644
+--- a/android/app/src/main/assets/env-default/0400A58024718000-16gb.txt
++++ b/android/app/src/main/assets/env-default/0400A58024718000-16gb.txt
+@@ -20,3 +20,5 @@ DM_GRAPHICS_SCALE=2
+ TU_DEBUG=nolrz
+ DM_VK_VRS=1
+ DM_VK_VRS_COARSE=2
++DM_VK_RETRO=216
++DM_VK_RETRO_LOD=2
+diff --git a/dm/gfx/vk_android/present/present_retro.frag b/dm/gfx/vk_android/present/present_retro.frag
+new file mode 100644
+index 0000000..7e88532
+--- /dev/null
++++ b/dm/gfx/vk_android/present/present_retro.frag
+@@ -0,0 +1,22 @@
++#version 450
++#extension GL_GOOGLE_include_directive : require
++// The pixel look of a sixth-generation console (vka_present.c, DM_VK_RETRO=<rows>): square cells of pc.pad.x screen pixels, each one colour (four bilinear fetches of the
++// picture inside the cell), at pc.pad.y steps a channel with a 4x4 ordered dither, the frame buffer format those consoles showed. Straight into the swapchain image
++layout(set = 0, binding = 0) uniform sampler2D tex;
++layout(location = 0) out vec4 o;
++#include "present_uv.h"
++const float bayer[16] = float[16](0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0, 3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0);
++void main() {
++    ivec2 q = ivec2(gl_FragCoord.xy);
++    vec2 p = vec2(q.x * pc.m.xy + q.y * pc.m.zw + pc.t);     // the picture's pixel on the screen
++    ivec2 c = ivec2(floor(p / pc.pad.x));
++    vec2 mid = (vec2(c) + 0.5) * pc.pad.x;
++    float d = pc.pad.x * 0.25;
++    vec3 s = vec3(0.0);
++    for (int i = 0; i < 4; i++) {
++        vec2 a = mid + vec2((i & 1) == 0 ? -d : d, (i & 2) == 0 ? -d : d);
++        s += textureLod(tex, a * pc.uv.xy + pc.uv.zw, 0.0).rgb;
++    }
++    float t = (bayer[(c.y & 3) * 4 + (c.x & 3)] + 0.5) / 16.0;
++    o = vec4(floor(clamp(s * 0.25, 0.0, 1.0) * pc.pad.y + t) / pc.pad.y, 1.0);
++}
+diff --git a/dm/gfx/vk_android/vka_present.c b/dm/gfx/vk_android/vka_present.c
+index 9413f6f..efba94c 100644
+--- a/dm/gfx/vk_android/vka_present.c
++++ b/dm/gfx/vk_android/vka_present.c
+@@ -16,6 +16,7 @@
+ #include "vka_present_rot.h"
+ #include "vka_present_fsr.h"
+ #include "vka_present_scale.h"
++#include "vka_present_retro.h"
+ #if __has_include("game_profile.h")
+ #include "game_profile.h"
+ #endif
+@@ -197,8 +198,8 @@ static const VkComponentMapping g_swz_rb = {.r = VK_COMPONENT_SWIZZLE_B, .g = VK
+ // on its own. Bicubic (Catmull-Rom) and SGSR 1 are one pass each into the swapchain image (scale_copy), FSR 1 its EASU and RCAS passes (fsr_copy); all three only for a
+ // picture scaled up on either axis, as FSR has always been: a picture the same size or smaller is blitted or drawn bilinear (the rotated copy), nearest only for nearest.
+ // device: the display hardware scales instead (see "Device scaling" at swap_create). Present thread only
+-enum { PS_NEAREST, PS_BILINEAR, PS_BICUBIC, PS_FSR1, PS_SGSR1, PS_DEVICE, PS_N };
+-static const char *const g_ps_names[PS_N] = {"nearest", "bilinear", "bicubic", "fsr1", "sgsr1", "device"};
++enum { PS_NEAREST, PS_BILINEAR, PS_BICUBIC, PS_FSR1, PS_SGSR1, PS_DEVICE, PS_N, PS_RETRO = PS_N };   // PS_RETRO: DM_VK_RETRO, not a name of DM_VK_PRESENT_SCALE
++static const char *const g_ps_names[PS_N + 1] = {"nearest", "bilinear", "bicubic", "fsr1", "sgsr1", "device", "retro"};
+ static int present_scale(void) {   // a PS_ value, or -1: unset (or not one of the names)
+     static uint32_t gen; static int v = -1, told = -1;
+     uint32_t g = atomic_load_explicit(&vka_env_gen, memory_order_relaxed);
+@@ -212,9 +213,11 @@ static int present_scale(void) {   // a PS_ value, or -1: unset (or not one of t
+     if (v != told) { told = v; if (v >= 0) VLOGQ(present, "present scaling: %s (DM_VK_PRESENT_SCALE)", g_ps_names[v]); else VLOGQ(present, "present scaling: DM_VK_FSR and DM_VK_PRESENT_NEAREST (DM_VK_PRESENT_SCALE unset)"); }
+     return v;
+ }
+-static int fsr_wanted(void) { int ps = present_scale(); return ps < 0 ? VKA_ENV("DM_VK_FSR", 0) != 0 : ps == PS_FSR1; }
++// DM_VK_RETRO=<rows> (live, 0 = off): the pixel look (present/present_retro.frag), over every other choice of scaling
++static int retro_rows(void) { int r = VKA_ENV("DM_VK_RETRO", 0); return r < 0 ? 0 : r; }
++static int fsr_wanted(void) { if (retro_rows()) return 0; int ps = present_scale(); return ps < 0 ? VKA_ENV("DM_VK_FSR", 0) != 0 : ps == PS_FSR1; }
+ static int nearest_wanted(void) { int ps = present_scale(); return ps < 0 ? VKA_ENV("DM_VK_PRESENT_NEAREST", 0) != 0 : ps == PS_NEAREST; }
+-static int one_pass_wanted(void) { int ps = present_scale(); return ps == PS_BICUBIC || ps == PS_SGSR1 ? ps : -1; }   // scale_copy's scaler, or -1
++static int one_pass_wanted(void) { if (retro_rows()) return PS_RETRO; int ps = present_scale(); return ps == PS_BICUBIC || ps == PS_SGSR1 ? ps : -1; }   // scale_copy's scaler, or -1
+ 
+ // The letterboxed picture [dx, dx + dw) x [dy, dy + dh) of the display (what the user sees, g_ext turned back by g_pre) from the texture's crop, drawn into swapchain image idx
+ // turned by g_pre: the preTransform is the turn applied to the content before presentation, so ROTATE_90 draws the picture a quarter turn clockwise, and the display's
+@@ -439,13 +442,13 @@ static int fsr_copy(VkCommandBuffer cb, unsigned k, uint32_t idx, vka_img *im, i
+ // DM_VK_PRESENT_SCALE=bicubic (Catmull-Rom, 9 bilinear fetches) or sgsr1 (Qualcomm's SGSR 1, the neural upscaler's filter as a fragment pass): one draw over the letterbox of
+ // the swapchain image, the bars cleared by the same pass, turned for pre-rotation as RCAS is; no intermediate image. The FSR passes' layout, sets and sampler (fsr_base);
+ // a pipeline per scaler and swapchain format. A pipeline that cannot be made is logged once and leaves the bilinear path for that scaler
+-static struct { VkPipeline pipe[2]; VkFormat fmt[2]; int bad[2], told; } g_one = {.told = -1};   // [0] bicubic, [1] SGSR 1
++static struct { VkPipeline pipe[3]; VkFormat fmt[3]; int bad[3], told; } g_one = {.told = -1};   // [0] bicubic, [1] SGSR 1, [2] DM_VK_RETRO
+ static VkPipeline one_ready(int which, VkFormat fmt) {
+-    int w = which == PS_SGSR1;
++    int w = which == PS_RETRO ? 2 : which == PS_SGSR1;
+     if (g_one.bad[w] || !fsr_base()) return VK_NULL_HANDLE;
+     if (g_one.pipe[w] && g_one.fmt[w] == fmt) return g_one.pipe[w];
+     if (g_one.pipe[w]) { vka_queue_idle(); rk.vkDestroyPipeline(V.dev, g_one.pipe[w], NULL); g_one.pipe[w] = VK_NULL_HANDLE; }   // a new swapchain format: no pass in flight
+-    g_one.pipe[w] = w ? fsr_pipe(vka_present_sgsr_frag, sizeof vka_present_sgsr_frag, fmt) : fsr_pipe(vka_present_bicubic_frag, sizeof vka_present_bicubic_frag, fmt);
++    g_one.pipe[w] = w == 2 ? fsr_pipe(vka_present_retro_frag, sizeof vka_present_retro_frag, fmt) : w ? fsr_pipe(vka_present_sgsr_frag, sizeof vka_present_sgsr_frag, fmt) : fsr_pipe(vka_present_bicubic_frag, sizeof vka_present_bicubic_frag, fmt);
+     if (!g_one.pipe[w]) { g_one.bad[w] = 1; VRED("present scaling %s: no pipeline; the picture is drawn bilinear", g_ps_names[which]); return VK_NULL_HANDLE; }
+     g_one.fmt[w] = fmt;
+     return g_one.pipe[w];
+@@ -458,7 +461,7 @@ static int scale_copy(VkCommandBuffer cb, unsigned k, uint32_t idx, vka_img *im,
+     if (!pipe) return 0;
+     VkImageView src = vka_view(im, g_pfmt ? g_pfmt : raw_unorm_twin(im->f.vk), VK_IMAGE_VIEW_TYPE_2D, VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1, vka_swap_rb() ? &g_swz_rb : NULL);
+     if (!src) { VRED_ONCE("present scaling: window texture serial %llu (format %#x) has no view to sample: drawn bilinear", (unsigned long long)im->serial, im->d.format); return 0; }
+-    if (g_one.told != which) { g_one.told = which; VLOGQ(present, "present scaling %s on: one pass into the swapchain image", which == PS_SGSR1 ? "SGSR 1" : "bicubic (Catmull-Rom)"); }
++    if (g_one.told != which) { g_one.told = which; VLOGQ(present, "present scaling %s on: one pass into the swapchain image", which == PS_RETRO ? "retro pixels (DM_VK_RETRO)" : which == PS_SGSR1 ? "SGSR 1" : "bicubic (Catmull-Rom)"); }
+     vka_barrier(cb);   // the replay's writes to the window texture (earlier submissions, in submission order)
+     VkDescriptorImageInfo ii = {g_fsr.samp, src, VK_IMAGE_LAYOUT_GENERAL};
+     VkWriteDescriptorSet wr = {VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, .dstSet = g_fsr.set[k][0], .descriptorCount = 1, .descriptorType = VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, .pImageInfo = &ii};
+@@ -476,6 +479,10 @@ static int scale_copy(VkCommandBuffer cb, unsigned k, uint32_t idx, vka_img *im,
+     pc.uv[0] = (float)cw / dw / tw; pc.uv[1] = (float)ch / dh / th; pc.uv[2] = cx / tw; pc.uv[3] = cy / th;
+     if (vka_origin_ll()) { pc.uv[1] = -pc.uv[1]; pc.uv[3] = (cy + ch) / th; }   // stored bottom-up: the picture's rows read from the crop's bottom
+     pc.tex[0] = 1.0f / tw; pc.tex[1] = 1.0f / th; pc.tex[2] = tw; pc.tex[3] = th;
++    if (which == PS_RETRO) {   // whole screen pixels a cell, so that every cell is the same size; steps a channel: 31 (15-bit colour)
++        int rows = retro_rows(), cell = (dh + rows / 2) / rows; if (cell < 1) cell = 1;
++        int st = VKA_ENV("DM_VK_RETRO_STEPS", 31); pc.pad[0] = (float)cell; pc.pad[1] = (float)(st < 1 ? 1 : st > 255 ? 255 : st);
++    }
+     _Static_assert(sizeof pc == 16 * sizeof(uint32_t), "present_uv.h's P");
+     VkRect2D sc = {{0, 0}, g_ext};
+     vka_img_barrier(cb, g_simg[idx], VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL);
+@@ -928,7 +935,7 @@ static int present_one(const pq_item *it, int generated) {
+     // A generated frame takes its game frame's rectangle: placed by its own size (the picture's on screen, vka_framegen.c), the rounding of its shape could differ by a pixel
+     picture_win(dev ? g_win_ew : ew, dev ? g_win_eh : eh, it->fit_w > 0 ? it->fit_w : cw, it->fit_h > 0 ? it->fit_h : ch, fr);   // device scaling: placed on the whole window, then carried into the buffer
+     {   // Device scaling: the buffer the picture would fill 1:1, asked for when it differs by more than 2 pixels (a new swapchain at the next present); off: back to the window's size
+-        int want = present_scale() == PS_DEVICE && im && !g_dev_refused, wwin = dev ? g_win_ew : ew, hwin = dev ? g_win_eh : eh;
++        int want = present_scale() == PS_DEVICE && !retro_rows() && im && !g_dev_refused, wwin = dev ? g_win_ew : ew, hwin = dev ? g_win_eh : eh;
+         uint32_t bw = 0, bh = 0;
+         if (want && (fr[2] > cw || fr[3] > ch)) {   // scaled up: a smaller buffer; the same size or smaller: the window's own, the present scales as bilinear does
+             double sx = fr[2] > cw ? (double)cw / fr[2] : 1, sy = fr[3] > ch ? (double)ch / fr[3] : 1;
+@@ -950,7 +957,7 @@ static int present_one(const pq_item *it, int generated) {
+     // attachment views yet: blitted once, and the next swapchain has them. A view that failed on a swapchain made for FSR is not asked for again: each present would make a
+     // new swapchain (a queue idle) and fail the same way
+     int one = one_pass_wanted(), scaler = fsr_wanted() || one >= 0;
+-    int fsr = blit > 0 && scaler && (dw > cw || dh > ch) && (im->usage & VK_IMAGE_USAGE_SAMPLED_BIT)
++    int fsr = blit > 0 && scaler && (one == PS_RETRO || dw > cw || dh > ch) && (im->usage & VK_IMAGE_USAGE_SAMPLED_BIT)
+               && (fp.optimalTilingFeatures & VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT);
+     if (!fsr && scaler && im) { static int told; if (!told++) VLOGQ(present, "%s wanted but not used: blit %d, picture %dx%d -> %dx%d, usage %#x, linear filter %d", one >= 0 ? g_ps_names[one] : "FSR", blit, cw, ch, dw, dh,
+                                                            (unsigned)im->usage, (fp.optimalTilingFeatures & VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT) != 0); }
+diff --git a/dm/gfx/vk_android/vka_present_retro.h b/dm/gfx/vk_android/vka_present_retro.h
+new file mode 100644
+index 0000000..6bc6306
+--- /dev/null
++++ b/dm/gfx/vk_android/vka_present_retro.h
+@@ -0,0 +1,146 @@
++// SPIR-V of present/present_retro.frag (vka_present.c scale_copy, DM_VK_RETRO), made with:
++//   glslangValidator -V --target-env vulkan1.1 -Idm/gfx/vk_android/present dm/gfx/vk_android/present/present_retro.frag
++#pragma once
++#include <stdint.h>
++static const uint32_t vka_present_retro_frag[] = {
++0x07230203,0x00010300,0x0008000b,0x000000c3,0x00000000,0x00020011,0x00000001,0x0006000b,
++0x00000001,0x4c534c47,0x6474732e,0x3035342e,0x00000000,0x0003000e,0x00000000,0x00000001,
++0x0007000f,0x00000004,0x00000004,0x6e69616d,0x00000000,0x0000000d,0x000000ae,0x00030010,
++0x00000004,0x00000007,0x00030003,0x00000002,0x000001c2,0x000a0004,0x475f4c47,0x4c474f4f,
++0x70635f45,0x74735f70,0x5f656c79,0x656e696c,0x7269645f,0x69746365,0x00006576,0x00080004,
++0x475f4c47,0x4c474f4f,0x6e695f45,0x64756c63,0x69645f65,0x74636572,0x00657669,0x00040005,
++0x00000004,0x6e69616d,0x00000000,0x00030005,0x00000009,0x00000071,0x00060005,0x0000000d,
++0x465f6c67,0x43676172,0x64726f6f,0x00000000,0x00030005,0x00000013,0x00000070,0x00030005,
++0x0000001a,0x00000050,0x00040006,0x0000001a,0x00000000,0x0000006d,0x00040006,0x0000001a,
++0x00000001,0x00000074,0x00040006,0x0000001a,0x00000002,0x00646170,0x00040006,0x0000001a,
++0x00000003,0x00007675,0x00040006,0x0000001a,0x00000004,0x00786574,0x00030005,0x0000001c,
++0x00006370,0x00030005,0x00000033,0x00000063,0x00030005,0x0000003d,0x0064696d,0x00030005,
++0x00000047,0x00000064,0x00030005,0x0000004e,0x00000073,0x00030005,0x00000051,0x00000069,
++0x00030005,0x0000005b,0x00000061,0x00030005,0x00000078,0x00786574,0x00030005,0x0000008b,
++0x00000074,0x00050005,0x000000a7,0x65646e69,0x6c626178,0x00000065,0x00030005,0x000000ae,
++0x0000006f,0x00040047,0x0000000d,0x0000000b,0x0000000f,0x00030047,0x0000001a,0x00000002,
++0x00050048,0x0000001a,0x00000000,0x00000023,0x00000000,0x00050048,0x0000001a,0x00000001,
++0x00000023,0x00000010,0x00050048,0x0000001a,0x00000002,0x00000023,0x00000018,0x00050048,
++0x0000001a,0x00000003,0x00000023,0x00000020,0x00050048,0x0000001a,0x00000004,0x00000023,
++0x00000030,0x00040047,0x00000078,0x00000021,0x00000000,0x00040047,0x00000078,0x00000022,
++0x00000000,0x00040047,0x000000ae,0x0000001e,0x00000000,0x00020013,0x00000002,0x00030021,
++0x00000003,0x00000002,0x00040015,0x00000006,0x00000020,0x00000001,0x00040017,0x00000007,
++0x00000006,0x00000002,0x00040020,0x00000008,0x00000007,0x00000007,0x00030016,0x0000000a,
++0x00000020,0x00040017,0x0000000b,0x0000000a,0x00000004,0x00040020,0x0000000c,0x00000001,
++0x0000000b,0x0004003b,0x0000000c,0x0000000d,0x00000001,0x00040017,0x0000000e,0x0000000a,
++0x00000002,0x00040020,0x00000012,0x00000007,0x0000000e,0x00040015,0x00000014,0x00000020,
++0x00000000,0x0004002b,0x00000014,0x00000015,0x00000000,0x00040020,0x00000016,0x00000007,
++0x00000006,0x00040017,0x00000019,0x00000006,0x00000004,0x0007001e,0x0000001a,0x00000019,
++0x00000007,0x0000000e,0x0000000b,0x0000000b,0x00040020,0x0000001b,0x00000009,0x0000001a,
++0x0004003b,0x0000001b,0x0000001c,0x00000009,0x0004002b,0x00000006,0x0000001d,0x00000000,
++0x00040020,0x0000001e,0x00000009,0x00000019,0x0004002b,0x00000014,0x00000024,0x00000001,
++0x0004002b,0x00000006,0x0000002d,0x00000001,0x00040020,0x0000002e,0x00000009,0x00000007,
++0x0004002b,0x00000006,0x00000035,0x00000002,0x00040020,0x00000036,0x00000009,0x0000000a,
++0x0004002b,0x0000000a,0x00000040,0x3f000000,0x00040020,0x00000046,0x00000007,0x0000000a,
++0x0004002b,0x0000000a,0x0000004a,0x3e800000,0x00040017,0x0000004c,0x0000000a,0x00000003,
++0x00040020,0x0000004d,0x00000007,0x0000004c,0x0004002b,0x0000000a,0x0000004f,0x00000000,
++0x0006002c,0x0000004c,0x00000050,0x0000004f,0x0000004f,0x0000004f,0x0004002b,0x00000006,
++0x00000058,0x00000004,0x00020014,0x00000059,0x00090019,0x00000075,0x0000000a,0x00000001,
++0x00000000,0x00000000,0x00000000,0x00000001,0x00000000,0x0003001b,0x00000076,0x00000075,
++0x00040020,0x00000077,0x00000000,0x00000076,0x0004003b,0x00000077,0x00000078,0x00000000,
++0x0004002b,0x00000006,0x0000007b,0x00000003,0x00040020,0x0000007c,0x00000009,0x0000000b,
++0x0004002b,0x00000014,0x0000008c,0x00000010,0x0004001c,0x0000008d,0x0000000a,0x0000008c,
++0x0004002b,0x0000000a,0x0000008e,0x41000000,0x0004002b,0x0000000a,0x0000008f,0x40000000,
++0x0004002b,0x0000000a,0x00000090,0x41200000,0x0004002b,0x0000000a,0x00000091,0x41400000,
++0x0004002b,0x0000000a,0x00000092,0x40800000,0x0004002b,0x0000000a,0x00000093,0x41600000,
++0x0004002b,0x0000000a,0x00000094,0x40c00000,0x0004002b,0x0000000a,0x00000095,0x40400000,
++0x0004002b,0x0000000a,0x00000096,0x41300000,0x0004002b,0x0000000a,0x00000097,0x3f800000,
++0x0004002b,0x0000000a,0x00000098,0x41100000,0x0004002b,0x0000000a,0x00000099,0x41700000,
++0x0004002b,0x0000000a,0x0000009a,0x40e00000,0x0004002b,0x0000000a,0x0000009b,0x41500000,
++0x0004002b,0x0000000a,0x0000009c,0x40a00000,0x0013002c,0x0000008d,0x0000009d,0x0000004f,
++0x0000008e,0x0000008f,0x00000090,0x00000091,0x00000092,0x00000093,0x00000094,0x00000095,
++0x00000096,0x00000097,0x00000098,0x00000099,0x0000009a,0x0000009b,0x0000009c,0x00040020,
++0x000000a6,0x00000007,0x0000008d,0x0004002b,0x0000000a,0x000000ab,0x41800000,0x00040020,
++0x000000ad,0x00000003,0x0000000b,0x0004003b,0x000000ad,0x000000ae,0x00000003,0x00050036,
++0x00000002,0x00000004,0x00000000,0x00000003,0x000200f8,0x00000005,0x0004003b,0x00000008,
++0x00000009,0x00000007,0x0004003b,0x00000012,0x00000013,0x00000007,0x0004003b,0x00000008,
++0x00000033,0x00000007,0x0004003b,0x00000012,0x0000003d,0x00000007,0x0004003b,0x00000046,
++0x00000047,0x00000007,0x0004003b,0x0000004d,0x0000004e,0x00000007,0x0004003b,0x00000016,
++0x00000051,0x00000007,0x0004003b,0x00000012,0x0000005b,0x00000007,0x0004003b,0x00000046,
++0x00000060,0x00000007,0x0004003b,0x00000046,0x0000006b,0x00000007,0x0004003b,0x00000046,
++0x0000008b,0x00000007,0x0004003b,0x000000a6,0x000000a7,0x00000007,0x0004003d,0x0000000b,
++0x0000000f,0x0000000d,0x0007004f,0x0000000e,0x00000010,0x0000000f,0x0000000f,0x00000000,
++0x00000001,0x0004006e,0x00000007,0x00000011,0x00000010,0x0003003e,0x00000009,0x00000011,
++0x00050041,0x00000016,0x00000017,0x00000009,0x00000015,0x0004003d,0x00000006,0x00000018,
++0x00000017,0x00050041,0x0000001e,0x0000001f,0x0000001c,0x0000001d,0x0004003d,0x00000019,
++0x00000020,0x0000001f,0x0007004f,0x00000007,0x00000021,0x00000020,0x00000020,0x00000000,
++0x00000001,0x00050050,0x00000007,0x00000022,0x00000018,0x00000018,0x00050084,0x00000007,
++0x00000023,0x00000022,0x00000021,0x00050041,0x00000016,0x00000025,0x00000009,0x00000024,
++0x0004003d,0x00000006,0x00000026,0x00000025,0x00050041,0x0000001e,0x00000027,0x0000001c,
++0x0000001d,0x0004003d,0x00000019,0x00000028,0x00000027,0x0007004f,0x00000007,0x00000029,
++0x00000028,0x00000028,0x00000002,0x00000003,0x00050050,0x00000007,0x0000002a,0x00000026,
++0x00000026,0x00050084,0x00000007,0x0000002b,0x0000002a,0x00000029,0x00050080,0x00000007,
++0x0000002c,0x00000023,0x0000002b,0x00050041,0x0000002e,0x0000002f,0x0000001c,0x0000002d,
++0x0004003d,0x00000007,0x00000030,0x0000002f,0x00050080,0x00000007,0x00000031,0x0000002c,
++0x00000030,0x0004006f,0x0000000e,0x00000032,0x00000031,0x0003003e,0x00000013,0x00000032,
++0x0004003d,0x0000000e,0x00000034,0x00000013,0x00060041,0x00000036,0x00000037,0x0000001c,
++0x00000035,0x00000015,0x0004003d,0x0000000a,0x00000038,0x00000037,0x00050050,0x0000000e,
++0x00000039,0x00000038,0x00000038,0x00050088,0x0000000e,0x0000003a,0x00000034,0x00000039,
++0x0006000c,0x0000000e,0x0000003b,0x00000001,0x00000008,0x0000003a,0x0004006e,0x00000007,
++0x0000003c,0x0000003b,0x0003003e,0x00000033,0x0000003c,0x0004003d,0x00000007,0x0000003e,
++0x00000033,0x0004006f,0x0000000e,0x0000003f,0x0000003e,0x00050050,0x0000000e,0x00000041,
++0x00000040,0x00000040,0x00050081,0x0000000e,0x00000042,0x0000003f,0x00000041,0x00060041,
++0x00000036,0x00000043,0x0000001c,0x00000035,0x00000015,0x0004003d,0x0000000a,0x00000044,
++0x00000043,0x0005008e,0x0000000e,0x00000045,0x00000042,0x00000044,0x0003003e,0x0000003d,
++0x00000045,0x00060041,0x00000036,0x00000048,0x0000001c,0x00000035,0x00000015,0x0004003d,
++0x0000000a,0x00000049,0x00000048,0x00050085,0x0000000a,0x0000004b,0x00000049,0x0000004a,
++0x0003003e,0x00000047,0x0000004b,0x0003003e,0x0000004e,0x00000050,0x0003003e,0x00000051,
++0x0000001d,0x000200f9,0x00000052,0x000200f8,0x00000052,0x000400f6,0x00000054,0x00000055,
++0x00000000,0x000200f9,0x00000056,0x000200f8,0x00000056,0x0004003d,0x00000006,0x00000057,
++0x00000051,0x000500b1,0x00000059,0x0000005a,0x00000057,0x00000058,0x000400fa,0x0000005a,
++0x00000053,0x00000054,0x000200f8,0x00000053,0x0004003d,0x0000000e,0x0000005c,0x0000003d,
++0x0004003d,0x00000006,0x0000005d,0x00000051,0x000500c7,0x00000006,0x0000005e,0x0000005d,
++0x0000002d,0x000500aa,0x00000059,0x0000005f,0x0000005e,0x0000001d,0x000300f7,0x00000062,
++0x00000000,0x000400fa,0x0000005f,0x00000061,0x00000065,0x000200f8,0x00000061,0x0004003d,
++0x0000000a,0x00000063,0x00000047,0x0004007f,0x0000000a,0x00000064,0x00000063,0x0003003e,
++0x00000060,0x00000064,0x000200f9,0x00000062,0x000200f8,0x00000065,0x0004003d,0x0000000a,
++0x00000066,0x00000047,0x0003003e,0x00000060,0x00000066,0x000200f9,0x00000062,0x000200f8,
++0x00000062,0x0004003d,0x0000000a,0x00000067,0x00000060,0x0004003d,0x00000006,0x00000068,
++0x00000051,0x000500c7,0x00000006,0x00000069,0x00000068,0x00000035,0x000500aa,0x00000059,
++0x0000006a,0x00000069,0x0000001d,0x000300f7,0x0000006d,0x00000000,0x000400fa,0x0000006a,
++0x0000006c,0x00000070,0x000200f8,0x0000006c,0x0004003d,0x0000000a,0x0000006e,0x00000047,
++0x0004007f,0x0000000a,0x0000006f,0x0000006e,0x0003003e,0x0000006b,0x0000006f,0x000200f9,
++0x0000006d,0x000200f8,0x00000070,0x0004003d,0x0000000a,0x00000071,0x00000047,0x0003003e,
++0x0000006b,0x00000071,0x000200f9,0x0000006d,0x000200f8,0x0000006d,0x0004003d,0x0000000a,
++0x00000072,0x0000006b,0x00050050,0x0000000e,0x00000073,0x00000067,0x00000072,0x00050081,
++0x0000000e,0x00000074,0x0000005c,0x00000073,0x0003003e,0x0000005b,0x00000074,0x0004003d,
++0x00000076,0x00000079,0x00000078,0x0004003d,0x0000000e,0x0000007a,0x0000005b,0x00050041,
++0x0000007c,0x0000007d,0x0000001c,0x0000007b,0x0004003d,0x0000000b,0x0000007e,0x0000007d,
++0x0007004f,0x0000000e,0x0000007f,0x0000007e,0x0000007e,0x00000000,0x00000001,0x00050085,
++0x0000000e,0x00000080,0x0000007a,0x0000007f,0x00050041,0x0000007c,0x00000081,0x0000001c,
++0x0000007b,0x0004003d,0x0000000b,0x00000082,0x00000081,0x0007004f,0x0000000e,0x00000083,
++0x00000082,0x00000082,0x00000002,0x00000003,0x00050081,0x0000000e,0x00000084,0x00000080,
++0x00000083,0x00070058,0x0000000b,0x00000085,0x00000079,0x00000084,0x00000002,0x0000004f,
++0x0008004f,0x0000004c,0x00000086,0x00000085,0x00000085,0x00000000,0x00000001,0x00000002,
++0x0004003d,0x0000004c,0x00000087,0x0000004e,0x00050081,0x0000004c,0x00000088,0x00000087,
++0x00000086,0x0003003e,0x0000004e,0x00000088,0x000200f9,0x00000055,0x000200f8,0x00000055,
++0x0004003d,0x00000006,0x00000089,0x00000051,0x00050080,0x00000006,0x0000008a,0x00000089,
++0x0000002d,0x0003003e,0x00000051,0x0000008a,0x000200f9,0x00000052,0x000200f8,0x00000054,
++0x00050041,0x00000016,0x0000009e,0x00000033,0x00000024,0x0004003d,0x00000006,0x0000009f,
++0x0000009e,0x000500c7,0x00000006,0x000000a0,0x0000009f,0x0000007b,0x00050084,0x00000006,
++0x000000a1,0x000000a0,0x00000058,0x00050041,0x00000016,0x000000a2,0x00000033,0x00000015,
++0x0004003d,0x00000006,0x000000a3,0x000000a2,0x000500c7,0x00000006,0x000000a4,0x000000a3,
++0x0000007b,0x00050080,0x00000006,0x000000a5,0x000000a1,0x000000a4,0x0003003e,0x000000a7,
++0x0000009d,0x00050041,0x00000046,0x000000a8,0x000000a7,0x000000a5,0x0004003d,0x0000000a,
++0x000000a9,0x000000a8,0x00050081,0x0000000a,0x000000aa,0x000000a9,0x00000040,0x00050088,
++0x0000000a,0x000000ac,0x000000aa,0x000000ab,0x0003003e,0x0000008b,0x000000ac,0x0004003d,
++0x0000004c,0x000000af,0x0000004e,0x0005008e,0x0000004c,0x000000b0,0x000000af,0x0000004a,
++0x00060050,0x0000004c,0x000000b1,0x0000004f,0x0000004f,0x0000004f,0x00060050,0x0000004c,
++0x000000b2,0x00000097,0x00000097,0x00000097,0x0008000c,0x0000004c,0x000000b3,0x00000001,
++0x0000002b,0x000000b0,0x000000b1,0x000000b2,0x00060041,0x00000036,0x000000b4,0x0000001c,
++0x00000035,0x00000024,0x0004003d,0x0000000a,0x000000b5,0x000000b4,0x0005008e,0x0000004c,
++0x000000b6,0x000000b3,0x000000b5,0x0004003d,0x0000000a,0x000000b7,0x0000008b,0x00060050,
++0x0000004c,0x000000b8,0x000000b7,0x000000b7,0x000000b7,0x00050081,0x0000004c,0x000000b9,
++0x000000b6,0x000000b8,0x0006000c,0x0000004c,0x000000ba,0x00000001,0x00000008,0x000000b9,
++0x00060041,0x00000036,0x000000bb,0x0000001c,0x00000035,0x00000024,0x0004003d,0x0000000a,
++0x000000bc,0x000000bb,0x00060050,0x0000004c,0x000000bd,0x000000bc,0x000000bc,0x000000bc,
++0x00050088,0x0000004c,0x000000be,0x000000ba,0x000000bd,0x00050051,0x0000000a,0x000000bf,
++0x000000be,0x00000000,0x00050051,0x0000000a,0x000000c0,0x000000be,0x00000001,0x00050051,
++0x0000000a,0x000000c1,0x000000be,0x00000002,0x00070050,0x0000000b,0x000000c2,0x000000bf,
++0x000000c0,0x000000c1,0x00000097,0x0003003e,0x000000ae,0x000000c2,0x000100fd,0x00010038,
++};
+diff --git a/dm/gfx/vk_android/vka_switches.h b/dm/gfx/vk_android/vka_switches.h
+index d37d888..7494df0 100644
+--- a/dm/gfx/vk_android/vka_switches.h
++++ b/dm/gfx/vk_android/vka_switches.h
+@@ -444,6 +444,9 @@
+     X(DM_VK_REPLAY_NICE,         -8, live, sync, "", 0, "=<nice>: the replay thread's priority, as the command encoder's and the completion thread's; 0 leaves it as...") \
+     X(DM_VK_RESOLVE_FIT,         1, live, tex, "", 0, "Fit color resolves to both image rectangles and mip extents") \
+     X(DM_VK_REUP_LOG,            0, live, tex, "64", 0, "=<n>: the first n re-uploads of tracked images whose pages the CPU wrote, one reup log: line each: the image,...") \
++    X(DM_VK_RETRO,               0, live, present, "", 0, "=<rows>: the picture shown as that many rows of square pixels in 15-bit dithered colour...") \
++    X(DM_VK_RETRO_LOD,           0, restart, tex, "", 0, "=<levels>: surface textures read that many mip levels coarser, without anisotropic filtering...") \
++    X(DM_VK_RETRO_STEPS,         31, live, present, "", 0, "=<n>: the colour steps a channel of DM_VK_RETRO") \
+     X(DM_VK_ROWS,                1, live, tex, "", 0, "0: a tracked linear 2D texture whose storage the CPU wrote is re-uploaded whole instead of only the rows...") \
+     X(DM_VK_RP_AREA,             1, live, draw, "", 0, "0: a pass that loads attachments of at least 16M pixels (Splatoon Raiders' 6400x6400 ink map) and draws...") \
+     X(DM_VK_RP_SHARED,           0, restart, draw, "", 0, "1: with classic render passes (DM_VK_CLASSIC_RP), graphics pipelines are made against the same VkRenderPass...") \
+diff --git a/dm/gfx/vk_android/vka_tex.c b/dm/gfx/vk_android/vka_tex.c
+index b733729..96b55e5 100644
+--- a/dm/gfx/vk_android/vka_tex.c
++++ b/dm/gfx/vk_android/vka_tex.c
+@@ -4923,6 +4923,12 @@ static samp_ent *sampler_entry(const samp_par *p, int expanded) {
+     int mip = p->minf >= NVN_MIN_FILTER_NEAREST_MIPMAP_NEAREST;
+     float aniso = p->aniso > 1 ? (p->aniso < V.props.limits.maxSamplerAnisotropy ? p->aniso : V.props.limits.maxSamplerAnisotropy) : 1;
+     float bias = p->lod_bias, bl = V.props.limits.maxSamplerLodBias; if (bias > bl) bias = bl; if (bias < -bl) bias = -bl;
++    // DM_VK_RETRO_LOD=<levels> (restart, 0 = off): the surface textures (both axes repeat, filtered between mip levels) that much coarser and without anisotropic filtering:
++    // the look of small textures, and fewer texels read
++    float rl = VKA_ENVF("DM_VK_RETRO_LOD", 0);
++    if (rl > 0 && p->minf == NVN_MIN_FILTER_LINEAR_MIPMAP_LINEAR && p->ws == NVN_WRAP_MODE_REPEAT && p->wt == NVN_WRAP_MODE_REPEAT && !p->reduction && p->cmp_mode != NVN_COMPARE_MODE_COMPARE_R_TO_TEXTURE) {
++        bias = bias + rl > bl ? bl : bias + rl; aniso = 1;
++    }
+     int white = p->border[0] > 0.5f && p->border[3] > 0.5f, opaque = p->border[3] > 0.5f;
+     VkSamplerCreateInfo ci = {VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO,
+         .magFilter = p->magf == NVN_MAG_FILTER_LINEAR ? VK_FILTER_LINEAR : VK_FILTER_NEAREST,
+diff --git a/docs/advanced_settings.tsv b/docs/advanced_settings.tsv
+index c8ffbca..cfefee4 100644
+--- a/docs/advanced_settings.tsv
++++ b/docs/advanced_settings.tsv
+@@ -897,6 +897,9 @@ DM_VK_REMAP_SPV	internal	Diagnostics			text			both						test harness
+ DM_VK_REPLAY_HOT	developer	Performance			text			both							
+ DM_VK_REPLAY_NICE	developer	Graphics			text			both							
+ DM_VK_RESOLVE_FIT	advanced	Graphics	Fit MSAA resolves	Menus or scenes appear garbled when resolving into a smaller image.	choice	Off=0;On=1	On	both							live
++DM_VK_RETRO	developer	Graphics			text			both							
++DM_VK_RETRO_LOD	developer	Graphics			text			both							
++DM_VK_RETRO_STEPS	developer	Graphics			text			both							
+ DM_VK_REUP_LOG	developer	Diagnostics			text			both							
+ DM_VK_ROWS	developer	Graphics			text			both							
+ DM_VK_RP_AREA	developer	Graphics			text			both							
+diff --git a/docs/env_switches.tsv b/docs/env_switches.tsv
+index f6ba5ab..ce6d59b 100644
+--- a/docs/env_switches.tsv
++++ b/docs/env_switches.tsv
+@@ -903,6 +903,9 @@ DM_VK_REMAP_SPV	test	`=<pixel module .spv>:<map, 16 hex digits>` (`dm/host/tests
+ DM_VK_REPLAY_HOT	switch	`=1` (Android, restart, 0) the replay hot path takes fewer locks (`vka_fence_last`), compares pushed descriptors with less work (`push_same`) and scans attachments less often (`in_fb`)
+ DM_VK_REPLAY_NICE	switch	`=<nice>` (Android, live: the next submission, -8; -20..19) the replay thread's priority, as the command encoder's and the completion thread's; `0` leaves it as the thread was made (as before: the priority of the game thread that started it, -4 for a guest thread)
+ DM_VK_RESOLVE_FIT	switch	Intersect color MSAA resolve rectangles with both mip extents and write back the resolved area. Set to 0 to use the source rectangle size. Android, live, default 1.
++DM_VK_RETRO	player	`=<rows>` (Android, live, 0 = off) the look of a sixth-generation console: the finished picture shown as about that many rows of square pixels (a whole number of screen pixels each) in 15-bit colour with ordered dither, one pass at the present (`vka_present.c` scale_copy); in place of every other choice of scaling; the launcher's overlay stays sharp. No faster by itself
++DM_VK_RETRO_LOD	player	`=<levels>` (Android, restart, 0 = off) surface textures (repeating, mip-filtered) read that many mip levels coarser and without anisotropic filtering (`vka_tex.c` sampler_entry); effect on speed not measured
++DM_VK_RETRO_STEPS	switch	`=<n>` (Android, live, 31) the colour steps a channel of `DM_VK_RETRO`
+ DM_VK_REUP_LOG	diagnostic	`=<n>` (Android, live, 0 = off) the first n re-uploads of tracked images whose pages the CPU wrote, one `reup log:` line each: the image, the written range, frames since its last use and how many registered texture IDs name it (`vka_tex.c` `reup_log`): who the write-protection faults of the `packaged textures:` line come from
+ DM_VK_ROWS	switch	`0` (Android, live: the next re-upload, 1) a tracked linear 2D texture whose storage the CPU wrote is re-uploaded whole instead of only the rows between the written bytes
+ DM_VK_RP_AREA	switch	`0` (Android, live, 1) a pass that loads attachments of at least 16M pixels (Splatoon Raiders' 6400x6400 ink map) and draws inside a scissor covering at most half the target opens over the whole target instead of bounding its render area to the scissor
+-- 
+2.43.0
+
